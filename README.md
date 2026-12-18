@@ -17,7 +17,7 @@ An example video planned, scripted and produced in VideoExpress with this skill.
 
 ## Platforms
 
-The skill follows the open Agent Skills standard, so the same core method runs in Claude, ChatGPT, Grok, Gemini and DeepSeek's agent tools. This repo ships one build per platform, each with its own install guide; Grok, Gemini and DeepSeek use the platform-neutral ChatGPT build. The repo root is also a DeepSeek Harness (dsh) plugin bundle that serves both skills. The repo is also a plugin marketplace for both: add `ratava/wesdev-pp-software-skills` once (Claude Desktop: Customize → Personal plugins → Add Marketplace; ChatGPT: Settings → Plugins → Add a Marketplace) and install the skill from there. Walkthroughs with screenshots: [Install in Claude Desktop](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-Claude-Desktop) · [Install in ChatGPT](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-ChatGPT).
+The skill follows the open Agent Skills standard, so the same core method runs in Claude, ChatGPT, Grok, Gemini and DeepSeek's agent tools. This repo ships one build per platform, each with its own install guide; Grok, Gemini and DeepSeek use the platform-neutral ChatGPT build. The repo root is also a DeepSeek Harness (dsh) plugin bundle that serves all three skills. The repo is also a plugin marketplace for all of them: add `ratava/wesdev-pp-software-skills` once (Claude Desktop: Customize → Personal plugins → Add Marketplace; ChatGPT: Settings → Plugins → Add a Marketplace) and install the skill from there. Walkthroughs with screenshots: [Install in Claude Desktop](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-Claude-Desktop) · [Install in ChatGPT](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-ChatGPT).
 
 | Platform | Folder | Guide | Release package |
 |---|---|---|---|
@@ -25,13 +25,21 @@ The skill follows the open Agent Skills standard, so the same core method runs i
 | ChatGPT | [`chatgpt/`](chatgpt/) | [Install in ChatGPT](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-ChatGPT) (wiki, with screenshots) · [chatgpt/README.md](chatgpt/README.md) | Add the repo as a plugin marketplace (`ratava/wesdev-pp-software-skills`), or `videoexpress-scripting-chatgpt.zip` |
 | Grok | [`chatgpt/`](chatgpt/) | [Install in Grok](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-Grok) (wiki) · [chatgpt/README.md](chatgpt/README.md#installing) | Ask Grok to install it from the `chatgpt/skills/videoexpress-scripting` folder link (free trial and paid plans only) |
 | Gemini (web, Mac, CLI) | [`chatgpt/`](chatgpt/) | [Install in Gemini](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-Gemini) (wiki) · [chatgpt/README.md](chatgpt/README.md#installing) | Unzip `videoexpress-scripting-chatgpt.zip` and upload the folder under Customize → Skills at gemini.google.com, or `gemini skills install` with `--path chatgpt/skills/videoexpress-scripting` |
-| DeepSeek (Harness, Deep Code) | [`chatgpt/`](chatgpt/) | [Install in DeepSeek](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-DeepSeek) (wiki, with screenshots) · [chatgpt/README.md](chatgpt/README.md#installing) | Plugins → add `github:ratava/wesdev-pp-software-skills` (installs both skills), or unzip `videoexpress-scripting-chatgpt.zip` into `~/.agents/skills/` |
+| DeepSeek (Harness, Deep Code) | [`chatgpt/`](chatgpt/) | [Install in DeepSeek](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-DeepSeek) (wiki, with screenshots) · [chatgpt/README.md](chatgpt/README.md#installing) | Plugins → add `github:ratava/wesdev-pp-software-skills` (installs all three skills), or unzip `videoexpress-scripting-chatgpt.zip` into `~/.agents/skills/` |
 
 The two builds share the same method, bible rules, prompt template, style sheets and failure fixes. They differ only in wording (which assistant is being addressed), the platform notes in the browser workflow, and platform metadata (`agents/openai.yaml` in the ChatGPT build).
 
 ## Companion skill: VideoExpress Prompt
 
 **VideoExpress Prompt** is a step-by-step wizard for **one** prompt: a start image, a clip, or an image and its clip, or an improved version of a prompt you already have. It uses the same prompt rules, styles and lip-sync methods, and installs from the same marketplace (Claude Desktop, ChatGPT) or the same way in Grok and Gemini, and the DeepSeek Harness plugin installs it alongside the main skill: [Install VideoExpress Prompt](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-VideoExpress-Prompt). Builds: [`claude-prompt/`](claude-prompt/) and [`chatgpt-prompt/`](chatgpt-prompt/) (also used by Grok and Gemini).
+
+## Companion skill: Artistly Picture Book
+
+**Artistly Picture Book** turns a story script into an illustrated children's picture book with pictures made in [Artistly](https://artistly.ai) (PaulPonna.com), and builds the Amazon KDP files: the paperback interior and wrap cover, the hardcover cover and a fixed-layout Kindle EPUB with alt text. It plans the pages with room for the text, writes the character bible and a paste-ready Artistly prompt for every page in the same 67 style sheets, and keeps characters consistent with Artistly's Consistent Characters. The book builder is a page that runs in any web browser with nothing to install. It installs from the same marketplace (Claude Desktop, ChatGPT), the same way in Grok and Gemini, and comes with the DeepSeek Harness plugin. Builds: [`claude-artistly/`](claude-artistly/) and [`chatgpt-artistly/`](chatgpt-artistly/) (also used by Grok, Gemini and DeepSeek).
+
+## All three skills in one plugin
+
+The Claude marketplace also has **wesdev-pp-software-skills**: VideoExpress Scripting, VideoExpress Prompt and Artistly Picture Book in one install. Install it instead of the separate plugins, not as well, or you get two copies of each skill.
 
 ## What's new
 
@@ -74,10 +82,11 @@ chatgpt/                             Codex plugin root
         └── references/
 
 claude-prompt/, chatgpt-prompt/      the VideoExpress Prompt plugin roots, same layout
+claude-artistly/, chatgpt-artistly/  the Artistly Picture Book plugin roots, same layout plus scripts/ (the book builder)
 
-CHANGELOG.md                         release notes for both skills
+CHANGELOG.md                         release notes for all three skills
 package.json, cordis.patch.yml       make the repo root a DeepSeek Harness (dsh) plugin bundle
-lib/index.js                         the dsh skill provider (serves the two ChatGPT-build skills)
+lib/index.js                         the dsh skill provider (serves the three ChatGPT-build skills)
 .claude-plugin/marketplace.json      makes this repo a Claude plugin marketplace (Claude Desktop)
 .agents/plugins/marketplace.json     makes this repo a Codex plugin marketplace
 .codex/config.toml                   enables the plugins when the repo is opened as a project

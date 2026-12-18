@@ -1,0 +1,21 @@
+{
+  "name": "artistly-picture-book",
+  "version": "0.2.0",
+  "description": "Turn a story script into a KDP picture book: page plan, character bible, Artistly image prompts in 67 VideoExpress Scripting styles, Consistent Characters, and a layout script for the paperback, hardcover and Kindle eBook files.",
+  "author": {
+    "name": "Brent Wesley",
+    "url": "https://github.com/ratava"
+  },
+  "homepage": "https://github.com/ratava/wesdev-pp-software-skills/blob/main/CHANGELOG.md",
+  "repository": "https://github.com/ratava/wesdev-pp-software-skills",
+  "license": "CC-BY-NC-4.0",
+  "keywords": [
+    "artistly",
+    "picture-book",
+    "childrens-book",
+    "kdp",
+    "kindle",
+    "illustration",
+    "prompting"
+  ]
+}

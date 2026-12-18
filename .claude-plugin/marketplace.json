@@ -1,15 +1,44 @@
 {
   "name": "wesdev-pp-software-skills",
-  "description": "VideoExpress Scripting and VideoExpress Prompt plugins for Claude: plan, script and produce multi-clip AI videos, or write single prompts, in VideoExpress 3.5 and later.",
+  "description": "VideoExpress Scripting, VideoExpress Prompt and Artistly Picture Book plugins for Claude: plan, script and produce multi-clip AI videos or single prompts in VideoExpress 3.5 and later, and turn a story script into a KDP picture book with Artistly images.",
   "owner": {
     "name": "Brent Wesley",
     "url": "https://github.com/ratava"
   },
   "metadata": {
-    "description": "Community plugin marketplace for the VideoExpress Scripting and VideoExpress Prompt skills. Not affiliated with VideoExpress or PaulPonna.com.",
-    "version": "2.8.1"
+    "description": "Community plugin marketplace for the VideoExpress Scripting, VideoExpress Prompt and Artistly Picture Book skills. Not affiliated with VideoExpress, Artistly or PaulPonna.com.",
+    "version": "3.0.0"
   },
   "plugins": [
+    {
+      "name": "wesdev-pp-software-skills",
+      "source": "./",
+      "strict": false,
+      "description": "All three skills in one plugin: VideoExpress Scripting (multi-clip VideoExpress videos), VideoExpress Prompt (one image or clip prompt) and Artistly Picture Book (script to KDP picture book with Artistly images). Install this instead of the three separate plugins, not as well.",
+      "version": "3.0.0",
+      "author": {
+        "name": "Brent Wesley",
+        "url": "https://github.com/ratava"
+      },
+      "homepage": "https://github.com/ratava/wesdev-pp-software-skills/blob/main/CHANGELOG.md",
+      "repository": "https://github.com/ratava/wesdev-pp-software-skills",
+      "license": "CC-BY-NC-4.0",
+      "keywords": [
+        "videoexpress",
+        "artistly",
+        "video",
+        "ai-video",
+        "picture-book",
+        "kdp",
+        "prompting"
+      ],
+      "category": "productivity",
+      "skills": [
+        "./claude/skills/videoexpress-scripting",
+        "./claude-prompt/skills/videoexpress-prompt",
+        "./claude-artistly/skills/artistly-picture-book"
+      ]
+    },
     {
       "name": "videoexpress-scripting",
       "source": "./claude",
@@ -51,6 +80,29 @@
         "prompting",
         "image-prompt",
         "multishot"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "artistly-picture-book",
+      "source": "./claude-artistly",
+      "description": "Turn a story script into a KDP picture book: page plan, character bible, Artistly image prompts in 67 VideoExpress Scripting styles, Consistent Characters, and a browser book builder for the paperback, hardcover and Kindle eBook files.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Brent Wesley",
+        "url": "https://github.com/ratava"
+      },
+      "homepage": "https://github.com/ratava/wesdev-pp-software-skills/blob/main/CHANGELOG.md",
+      "repository": "https://github.com/ratava/wesdev-pp-software-skills",
+      "license": "CC-BY-NC-4.0",
+      "keywords": [
+        "artistly",
+        "picture-book",
+        "childrens-book",
+        "kdp",
+        "kindle",
+        "illustration",
+        "prompting"
       ],
       "category": "productivity"
     }

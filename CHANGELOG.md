@@ -4,6 +4,26 @@ Release notes for the skills in this repo. Full notes for each release are on th
 
 Each skill also carries its latest notes in `references/changelog.md`, and offers a short summary of what's new the first time it's used in a conversation.
 
+## 3.0.0: Artistly Picture Book 0.2.0 and the combined plugin (2026-12-18)
+
+Releases now carry one number for the whole repo, the combined plugin's version. Each skill keeps its own version; VideoExpress Scripting stays 2.8.1 and VideoExpress Prompt 1.4.1, unchanged.
+
+### New skill: Artistly Picture Book 0.2.0
+
+- **A story script to a KDP picture book** (paperback, hardcover and Kindle eBook) with pictures made in Artistly, in the VideoExpress Scripting style sheets or a style matched from your own artwork.
+- **Intake and planning:** KDP feasibility check (trims, page minimums, hardcover's higher minimum), style test, page plan with text-safe composition, character, outfit and location bible, checked reference sheets.
+- **Artistly guide:** which designer for which page, the two character routes (Consistent Characters, or v6 Create From Prompt with the bible blocks), aspect ratios per trim, and how the shared VideoExpress references apply. Untested Artistly behaviour is marked untested.
+- **The book builder** (`book-builder.html`): runs in any web browser with nothing to install; you choose the book folder and it makes the interior PDF with bleed, the paperback wrap cover with spine, the hardcover cover from the KDP calculator's sizes, the review copy, the eBook cover and a fixed-layout Kindle EPUB with alt text and accessibility metadata. `build_book.py` makes the same print files and Kindle Create pages with Python.
+- **Driving Artistly in the browser** with Claude in Chrome.
+
+### New: wesdev-pp-software-skills (Claude marketplace)
+
+- All three skills in one plugin. Install it instead of the separate plugins, not as well. The separate plugins stay listed.
+
+### Also
+
+- The DeepSeek Harness plugin now serves Artistly Picture Book too, and the ChatGPT (Codex) marketplace lists it.
+
 ## VideoExpress Scripting 2.8.1 and VideoExpress Prompt 1.4.1 (2026-12-06)
 
 ### New (both skills)

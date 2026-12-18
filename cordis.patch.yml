@@ -1,5 +1,5 @@
 # DeepSeek Harness bundle patch: mount the VideoExpress skill provider
-# (lib/index.js) as a host row, so every agent preset sees both skills.
+# (lib/index.js) as a host row, so every agent preset sees all three skills.
 - insert:
     - id: videoexpress-skills
       name: 'videoexpress-scripting'

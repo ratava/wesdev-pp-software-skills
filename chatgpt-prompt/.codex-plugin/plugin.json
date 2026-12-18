@@ -6,8 +6,8 @@
     "name": "Brent Wesley",
     "url": "https://github.com/ratava"
   },
-  "homepage": "https://github.com/ratava/videoexpress-scripting-skill/blob/main/CHANGELOG.md",
-  "repository": "https://github.com/ratava/videoexpress-scripting-skill",
+  "homepage": "https://github.com/ratava/wesdev-pp-software-skills/blob/main/CHANGELOG.md",
+  "repository": "https://github.com/ratava/wesdev-pp-software-skills",
   "license": "CC-BY-NC-4.0",
   "keywords": [
     "videoexpress",
@@ -27,7 +27,7 @@
     "capabilities": [
       "Read"
     ],
-    "websiteURL": "https://github.com/ratava/videoexpress-scripting-skill",
+    "websiteURL": "https://github.com/ratava/wesdev-pp-software-skills",
     "defaultPrompt": [
       "Help me write a VideoExpress prompt for one clip.",
       "Here's my VideoExpress prompt. Can you improve it?",

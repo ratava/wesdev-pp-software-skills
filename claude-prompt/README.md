@@ -7,7 +7,7 @@ A sister skill to [VideoExpress Scripting](../README.md), packaged as a **Claude
 Claude asks about one aspect of the shot at a time, with a suggested answer each step:
 
 0. What you have already (an image, an image prompt, a clip prompt, or nothing) and what you want out of it
-1. Look: style (with links to the [style catalogue](https://github.com/ratava/videoexpress-scripting-skill/wiki/Styles)), aspect ratio, characters and Consistent Character, location
+1. Look: style (with links to the [style catalogue](https://github.com/ratava/wesdev-pp-software-skills/wiki/Styles)), aspect ratio, characters and Consistent Character, location
 2. What happens
 3. Any talking, and what is said
 4. Sound
@@ -19,7 +19,7 @@ Then it gives each prompt in a code block with the VideoExpress dialog settings 
 
 ## Installing
 
-Add the marketplace `ratava/videoexpress-scripting-skill` in Claude Desktop (Customize → Personal plugins → **+** → Browse plugins → Add Marketplace) and install **VideoExpress Prompt**. For Claude web, mobile or the Free plan, zip the `skills/videoexpress-prompt` folder (so the zip contains the folder itself) and upload it under **Customize → Skills**.
+Add the marketplace `ratava/wesdev-pp-software-skills` in Claude Desktop (Customize → Personal plugins → **+** → Browse plugins → Add Marketplace) and install **VideoExpress Prompt**. For Claude web, mobile or the Free plan, zip the `skills/videoexpress-prompt` folder (so the zip contains the folder itself) and upload it under **Customize → Skills**.
 
 ## Contents
 

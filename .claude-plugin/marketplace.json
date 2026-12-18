@@ -1,5 +1,5 @@
 {
-  "name": "videoexpress-scripting",
+  "name": "wesdev-pp-software-skills",
   "description": "VideoExpress Scripting and VideoExpress Prompt plugins for Claude: plan, script and produce multi-clip AI videos, or write single prompts, in VideoExpress 3.5 and later.",
   "owner": {
     "name": "Brent Wesley",
@@ -19,8 +19,8 @@
         "name": "Brent Wesley",
         "url": "https://github.com/ratava"
       },
-      "homepage": "https://github.com/ratava/videoexpress-scripting-skill/blob/main/CHANGELOG.md",
-      "repository": "https://github.com/ratava/videoexpress-scripting-skill",
+      "homepage": "https://github.com/ratava/wesdev-pp-software-skills/blob/main/CHANGELOG.md",
+      "repository": "https://github.com/ratava/wesdev-pp-software-skills",
       "license": "CC-BY-NC-4.0",
       "keywords": [
         "videoexpress",
@@ -41,8 +41,8 @@
         "name": "Brent Wesley",
         "url": "https://github.com/ratava"
       },
-      "homepage": "https://github.com/ratava/videoexpress-scripting-skill/blob/main/CHANGELOG.md",
-      "repository": "https://github.com/ratava/videoexpress-scripting-skill",
+      "homepage": "https://github.com/ratava/wesdev-pp-software-skills/blob/main/CHANGELOG.md",
+      "repository": "https://github.com/ratava/wesdev-pp-software-skills",
       "license": "CC-BY-NC-4.0",
       "keywords": [
         "videoexpress",

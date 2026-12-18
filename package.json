@@ -18,10 +18,10 @@
   ],
   "author": "Brent Wesley",
   "license": "CC-BY-NC-4.0",
-  "homepage": "https://github.com/ratava/videoexpress-scripting-skill#readme",
+  "homepage": "https://github.com/ratava/wesdev-pp-software-skills#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ratava/videoexpress-scripting-skill.git"
+    "url": "git+https://github.com/ratava/wesdev-pp-software-skills.git"
   },
   "keywords": [
     "dsh",

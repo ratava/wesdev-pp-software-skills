@@ -1,0 +1,132 @@
+{
+  "title": "Mia and the Lost Kite",
+  "author": "Jane Example",
+  "trim": [
+    8.5,
+    8.5
+  ],
+  "paper": "premium-color",
+  "formats": [
+    "paperback",
+    "ebook",
+    "review"
+  ],
+  "font": {
+    "file": "C:/Windows/Fonts/georgia.ttf",
+    "size_pt": 20,
+    "line_spacing": 1.3,
+    "text_color": "#1f1f1f",
+    "align": "center",
+    "heading_size_pt": 26,
+    "bold_file": "C:/Windows/Fonts/georgiab.ttf"
+  },
+  "text_margin_in": 0.5,
+  "pages": [
+    {
+      "kind": "spot",
+      "image": "images/title-spot.png",
+      "image_box": "top",
+      "image_height": 0.55,
+      "text": "Mia and the Lost Kite\n\nby Jane Example",
+      "size_pt": 28,
+      "toc": "Title page"
+    },
+    {
+      "kind": "text",
+      "text": "Text copyright © 2027 Jane Example.\nIllustrations created with AI (Artistly).\nAll rights reserved.",
+      "size_pt": 9,
+      "text_box": "bottom",
+      "ebook": false
+    },
+    {
+      "kind": "image",
+      "image": "images/page-03.png",
+      "text": "Mia had a red kite with a long blue tail.",
+      "text_box": "top",
+      "heading": "A Red Kite",
+      "status": "approved",
+      "alt": "Mia, a small girl in a yellow raincoat, holds up a red diamond kite with a long blue tail in a green field.",
+      "toc": "The story"
+    },
+    {
+      "kind": "spread",
+      "image": "images/spread-04-05.png",
+      "text": "One windy morning, the kite pulled free\nand sailed away over the hill.",
+      "text_box": "top",
+      "text_half": "left",
+      "text_area_y": [
+        0.06,
+        0.3
+      ],
+      "alt": "The red kite flies away over a grassy hill, its blue tail streaming, while Mia runs after it with her arms out.",
+      "alt_continued": "The kite climbs over the hill into the clouds."
+    },
+    {
+      "kind": "image",
+      "image": "images/page-06.png",
+      "text": "That night, the stars came out to help.",
+      "text_box": "top",
+      "text_color": "#FFFFFF",
+      "band": true,
+      "band_color": "#00000066",
+      "status": "awaiting",
+      "alt": "Mia looks up from her bedroom window at a sky full of bright stars."
+    },
+    {
+      "kind": "split",
+      "image": "images/page-07.png",
+      "image_side": "left",
+      "image_frac": 0.45,
+      "heading": "Mia's Kite Biscuits",
+      "size_pt": 13,
+      "status": "current",
+      "note": "Client asked for a bigger kite",
+      "text": "**What you'll need:**\n- 2 cups flour\n- 1/2 cup honey\n- 1 egg\n\n1. Wash your hands.\n2. Mix the honey and flour.\n\n**Little helper's job:** choose the kite shapes.",
+      "alt": "A plate of kite-shaped biscuits with blue icing tails."
+    },
+    {
+      "kind": "blank"
+    }
+  ],
+  "cover": {
+    "front": "images/cover-front.png",
+    "back": null,
+    "back_color": "#F4E9D8",
+    "spine_color": null,
+    "title_box": "top",
+    "title_size_pt": 54,
+    "title_color": "#FFFFFF",
+    "title_stroke_px": 4,
+    "title_stroke_color": "#3A2A1A",
+    "title_glow": false,
+    "title_glow_color": "#FBF6EAE6",
+    "title_glow_in": 0.14,
+    "author_box": "bottom",
+    "author_align": "center",
+    "author_size_pt": 24,
+    "ebook_author_box": "under_title",
+    "ebook_author_size_pt": 30,
+    "blurb": "When the wind steals Mia's favourite kite, she sets off over the hill to find it, and makes some unexpected friends along the way.",
+    "blurb_size_pt": 14,
+    "override": null,
+    "hardcover": null,
+    "status": "approved",
+    "back_alt": "Mia waves from the top of the hill as the red kite floats down towards her."
+  },
+  "ebook": {
+    "long_side_px": 2560,
+    "cover": null,
+    "back_cover": true,
+    "epub_long_side_px": 2048,
+    "epub_quality": 88
+  },
+  "heading_font": {
+    "file": "C:/Windows/Fonts/georgiab.ttf"
+  },
+  "review": {
+    "footer": "Current illustration and manuscript review - Not for publication",
+    "size_pt": 12
+  },
+  "language": "en",
+  "copyright": "Copyright 2027 Jane Example"
+}

@@ -1,55 +1,71 @@
-# VideoExpress Scripting — an Agent Skill
+# wesdev AI skills for PaulPonna.com software
 
-An [Agent Skill](https://agentskills.io) for planning and scripting multi-clip AI videos in **VideoExpress 3.5 and later** by [PaulPonna.com](https://paulponna.com). It turns a song, story or narration into a clip-by-clip prompt pack: start-image prompts, VE multishot video prompts, timing, and a generation QC checklist.
+Three [Agent Skills](https://agentskills.io) that teach your AI assistant to plan, script and prompt in **VideoExpress 3.5 and later** and **Artistly**, both by [PaulPonna.com](https://paulponna.com). They run in Claude, ChatGPT, Grok, Gemini and DeepSeek.
+
+- **About the skills:** [wesdev.com.au/skills](https://wesdev.com.au/skills)
+- **Documentation:** [docs.wesdev.com.au](https://docs.wesdev.com.au/): install guides with screenshots, the how-to and the style catalogue
+
+| Skill | What it does | Docs |
+|---|---|---|
+| **VideoExpress Scripting** | Plans, scripts and produces multi-clip videos in VideoExpress from an idea, a script or a song: intake, a Core Bible, a clip-by-clip prompt pack, chaining, Consistent Character, lip-synced dialogue, and driving VideoExpress in the browser. | [How-To](https://docs.wesdev.com.au/videoexpress/guide/) |
+| **VideoExpress Prompt** | A question-by-question wizard for **one** prompt: a start image, a clip, or an image and its clip, or a better version of a prompt you already have. | [Install and use](https://docs.wesdev.com.au/install/videoexpress-prompt/) |
+| **Artistly Picture Book** (beta) | Turns a story into an illustrated children's picture book made in Artistly, and builds the Amazon KDP files: paperback, hardcover and Kindle eBook. | [Install and use](https://docs.wesdev.com.au/install/artistly-picture-book/) |
+
+All three share one set of tested style sheets: **75 Creative mode styles plus 3 seasonal add-ons** ([style catalogue](https://docs.wesdev.com.au/videoexpress/styles/)).
 
 ## See it in action
 
 [![Watch the example video on YouTube](https://img.youtube.com/vi/Ckht6Nc49Y8/hqdefault.jpg)](https://youtu.be/Ckht6Nc49Y8)
 
-An example video planned, scripted and produced in VideoExpress with this skill. Click the image to watch on YouTube.
+An example video planned, scripted and produced in VideoExpress with VideoExpress Scripting. Click the image to watch on YouTube.
 
-## Documentation: how-to and style catalogue
+## Install
 
-- **Install walkthroughs** with screenshots: [Claude Desktop](https://docs.wesdev.com.au/install/claude-desktop/) · [ChatGPT](https://docs.wesdev.com.au/install/chatgpt/) · [Grok](https://docs.wesdev.com.au/install/grok/) · [Gemini](https://docs.wesdev.com.au/install/gemini/) · [DeepSeek](https://docs.wesdev.com.au/install/deepseek/). Claude Desktop and ChatGPT add this repo as a plugin marketplace; Grok installs the skill from its GitHub folder; Gemini takes the unzipped skill folder as an upload, or installs it in Gemini CLI; DeepSeek Harness installs this repo as a plugin.
-- **[How-To](https://docs.wesdev.com.au/videoexpress/guide/)**: install, start methods (concept, script, existing images), intake, the prompt pack, the three operating modes (manual, automated with Claude driving VideoExpress, shared), fixing problems and finishing, with flow diagrams for each step.
-- **[Style catalogue](https://docs.wesdev.com.au/videoexpress/styles/)**: 75 Creative mode styles, each with its own style sheet, page and demo clip.
-- **See all styles:** [existing presets reel](https://youtu.be/FGaEioxNt3Y) · [v2.2 new styles reel](https://youtu.be/HKx2000WEyc) · [full playlist](https://www.youtube.com/playlist?list=PLGPXytdy02o0)
+This repo is a plugin marketplace. Add `ratava/wesdev-pp-software-skills` once and install any of the skills from it:
 
-## Platforms
+- **Claude Desktop:** Customize → Personal plugins → Add Marketplace. [Walkthrough](https://docs.wesdev.com.au/install/claude-desktop/)
+- **ChatGPT:** Settings → Plugins → Add a Marketplace. [Walkthrough](https://docs.wesdev.com.au/install/chatgpt/)
 
-The skill follows the open Agent Skills standard, so the same core method runs in Claude, ChatGPT, Grok, Gemini and DeepSeek's agent tools. This repo ships one build per platform, each with its own install guide; Grok, Gemini and DeepSeek use the platform-neutral ChatGPT build. The repo root is also a DeepSeek Harness (dsh) plugin bundle that serves all three skills. The repo is also a plugin marketplace for all of them: add `ratava/wesdev-pp-software-skills` once (Claude Desktop: Customize → Personal plugins → Add Marketplace; ChatGPT: Settings → Plugins → Add a Marketplace) and install the skill from there. Walkthroughs with screenshots: [Install in Claude Desktop](https://docs.wesdev.com.au/install/claude-desktop/) · [Install in ChatGPT](https://docs.wesdev.com.au/install/chatgpt/).
+On Claude, the marketplace also has **wesdev-pp-software-skills**: all three skills in one plugin. Install it *instead of* the separate plugins, not as well, or you get two copies of each skill.
 
-| Platform | Folder | Guide | Release package |
-|---|---|---|---|
-| Claude (desktop, web, mobile) | [`claude/`](claude/) | [Install in Claude Desktop](https://docs.wesdev.com.au/install/claude-desktop/) (docs, with screenshots) · [claude/README.md](claude/README.md) | Add the repo as a plugin marketplace (`ratava/wesdev-pp-software-skills`) in Claude Desktop, or `videoexpress-scripting-claude.zip` |
-| ChatGPT | [`chatgpt/`](chatgpt/) | [Install in ChatGPT](https://docs.wesdev.com.au/install/chatgpt/) (docs, with screenshots) · [chatgpt/README.md](chatgpt/README.md) | Add the repo as a plugin marketplace (`ratava/wesdev-pp-software-skills`), or `videoexpress-scripting-chatgpt.zip` |
-| Grok | [`chatgpt/`](chatgpt/) | [Install in Grok](https://docs.wesdev.com.au/install/grok/) (docs) · [chatgpt/README.md](chatgpt/README.md#installing) | Ask Grok to install it from the `chatgpt/skills/videoexpress-scripting` folder link (free trial and paid plans only) |
-| Gemini (web, Mac, CLI) | [`chatgpt/`](chatgpt/) | [Install in Gemini](https://docs.wesdev.com.au/install/gemini/) (docs) · [chatgpt/README.md](chatgpt/README.md#installing) | Unzip `videoexpress-scripting-chatgpt.zip` and upload the folder under Customize → Skills at gemini.google.com, or `gemini skills install` with `--path chatgpt/skills/videoexpress-scripting` |
-| DeepSeek (Harness, Deep Code) | [`chatgpt/`](chatgpt/) | [Install in DeepSeek](https://docs.wesdev.com.au/install/deepseek/) (docs, with screenshots) · [chatgpt/README.md](chatgpt/README.md#installing) | Plugins → add `github:ratava/wesdev-pp-software-skills` (installs all three skills), or unzip `videoexpress-scripting-chatgpt.zip` into `~/.agents/skills/` |
+Every skill has a Claude build and a platform-neutral ChatGPT build; Grok, Gemini and DeepSeek use the ChatGPT build.
 
-The two builds share the same method, bible rules, prompt template, style sheets and failure fixes. They differ only in wording (which assistant is being addressed), the platform notes in the browser workflow, and platform metadata (`agents/openai.yaml` in the ChatGPT build).
+| Platform | How to install | Guide |
+|---|---|---|
+| Claude (desktop, web, mobile) | The plugin marketplace, or upload the `<skill>-claude.zip` from the [latest release](https://github.com/ratava/wesdev-pp-software-skills/releases/latest) | [Claude Desktop](https://docs.wesdev.com.au/install/claude-desktop/) |
+| ChatGPT | The plugin marketplace, or the `<skill>-chatgpt.zip` | [ChatGPT](https://docs.wesdev.com.au/install/chatgpt/) |
+| Grok | Ask Grok to install the skill from its ChatGPT-build folder link, e.g. `chatgpt/skills/videoexpress-scripting` (free trial and paid plans only) | [Grok](https://docs.wesdev.com.au/install/grok/) |
+| Gemini (web, Mac, CLI) | Unzip the `<skill>-chatgpt.zip` and upload the folder under Customize → Skills at gemini.google.com, or `gemini skills install` with `--path` set to the skill's ChatGPT-build folder | [Gemini](https://docs.wesdev.com.au/install/gemini/) |
+| DeepSeek (Harness, Deep Code) | Plugins → add `github:ratava/wesdev-pp-software-skills` (installs all three skills), or unzip a `<skill>-chatgpt.zip` into `~/.agents/skills/` | [DeepSeek](https://docs.wesdev.com.au/install/deepseek/) |
 
-## Companion skill: VideoExpress Prompt
+Release zips: `videoexpress-scripting-`, `videoexpress-prompt-` and `artistly-picture-book-` + `claude.zip` / `chatgpt.zip`. What each assistant needs (plans, browser control): [Requirements](https://docs.wesdev.com.au/videoexpress/requirements/).
 
-**VideoExpress Prompt** is a step-by-step wizard for **one** prompt: a start image, a clip, or an image and its clip, or an improved version of a prompt you already have. It uses the same prompt rules, styles and lip-sync methods, and installs from the same marketplace (Claude Desktop, ChatGPT) or the same way in Grok and Gemini, and the DeepSeek Harness plugin installs it alongside the main skill: [Install VideoExpress Prompt](https://docs.wesdev.com.au/install/videoexpress-prompt/). Builds: [`claude-prompt/`](claude-prompt/) and [`chatgpt-prompt/`](chatgpt-prompt/) (also used by Grok and Gemini).
+## Styles
 
-## Companion skill: Artistly Picture Book
+**75 Creative mode styles**, one sheet each, every one tested in VideoExpress with a demo clip, plus **3 seasonal add-ons** that work with any style ([catalogue](https://docs.wesdev.com.au/videoexpress/styles/)):
 
-**Artistly Picture Book** turns a story script into an illustrated children's picture book with pictures made in [Artistly](https://artistly.ai) (PaulPonna.com), and builds the Amazon KDP files: the paperback interior and wrap cover, the hardcover cover and a fixed-layout Kindle EPUB with alt text. It plans the pages with room for the text, writes the character bible and a paste-ready Artistly prompt for every page in the same 75 style sheets, and keeps characters consistent with Artistly's Consistent Characters. The book builder is a page that runs in any web browser with nothing to install. It installs from the same marketplace (Claude Desktop, ChatGPT), the same way in Grok and Gemini, and comes with the DeepSeek Harness plugin. Builds: [`claude-artistly/`](claude-artistly/) and [`chatgpt-artistly/`](chatgpt-artistly/) (also used by Grok, Gemini and DeepSeek).
+- **10 Create Mode presets:** 3D animation, claymation, 8-bit pixel, stop-motion, comic book, watercolor, wool, paper cut, hand-drawn Japanese animation, low-poly.
+- **65 custom styles**, written entirely in the prompt:
+  - cinematic photoreal;
+  - painted and drawn media: pencil sketch, pencil-and-watercolour picture book, charcoal and chalk, ink and wash, gouache, oil, acrylic, pure watercolour, impressionist, crayon drawing, marker doodle, fantasy painting;
+  - print and craft media: linocut, risograph, engraving, chalkboard, blueprint, embroidery, tissue-paper collage, mosaic, stained glass, origami, travel poster, folk art;
+  - five airbrush looks: greyscale, colour, retro, accent and pastel;
+  - four surrealist oil-painting styles inspired by Stef Kappel's Artistly work: animal artisans, impossible craft, monumental surrealism, metamorphosis portrait;
+  - cartoon and animation: 1930s rubber-hose, modern 2D cartoon, colour comic, flat vector explainer, stickman, chibi, graffiti spray-paint toon, and seven anime looks (modern digital TV, shōjo, 1990s cel, shōnen action, mid-1990s cyberpunk cel, mecha, shōnen cyberpunk);
+  - Japanese painting: nihonga, suibokuga;
+  - five two-media hybrids (e.g. clay puppet on a painted set, pixel sprite on painted scenery);
+  - game and model looks: game cinematic, voxel, tilt-shift miniature, miniature pan, steampunk, vintage horror;
+  - four for Christmas: Christmas diorama, snow globe, gingerbread, holiday stop-motion.
+- **3 add-ons:** Festive Winter, Festive Summer and Thanksgiving.
 
-## All three skills in one plugin
+Each sheet gives the medium phrase, the video style anchor, the stability line, guards and known failures; the index explains the style anchor that keeps custom styles from drifting toward realism. Watch them: [existing presets reel](https://youtu.be/FGaEioxNt3Y) · [v2.2 new styles reel](https://youtu.be/HKx2000WEyc) · [Stef Kappel surrealist collection](https://www.youtube.com/playlist?list=PLAvcOLtfZSfo) · [full playlist](https://www.youtube.com/playlist?list=PLGPXytdy02o0)
 
-The Claude marketplace also has **wesdev-pp-software-skills**: VideoExpress Scripting, VideoExpress Prompt and Artistly Picture Book in one install. Install it instead of the separate plugins, not as well, or you get two copies of each skill.
+## VideoExpress Scripting
 
-## What's new
-
-See [CHANGELOG.md](CHANGELOG.md). The first time the skill is used in a conversation, it also offers a short summary of what's new in the installed version.
-
-## What it covers
+Turns a song, story or narration into a clip-by-clip prompt pack: start-image prompts, VE multishot video prompts, timing, and a generation QC checklist. It covers:
 
 - **Guided project intake**: a question system that starts from a concept or a script. It covers delivery (use, platform, aspect ratio, length, audience), look (art style, palette, camera, on-screen text), characters (Consistent Character, references, likeness rights), sound and dialogue (production sound, music, Lipsync, narration, voices), script development, and logistics (budget, takes, who operates VE, chaining, editing). It also has a feasibility check against what VE does well and badly, optional image, video, sound and lip-sync tests, and a signed-off Core Bible.
 - **The VE 3.5 multishot prompt format**: `[REFERENCE USE]`, `[IDENTITY / CONTINUITY]`, `[SCENE]`, `[ACTION]`, `[CAMERA]`, `[LIGHT AND IMAGE]`, `[PRODUCTION SOUND]`, `[NEGATIVES]`, with a blank template, a worked example, and a hard-cut multi-shot variant (several shots in one generation).
-- **75 Creative mode styles**, one sheet each, every one tested in VideoExpress ([catalogue](https://docs.wesdev.com.au/videoexpress/styles/)): the ten Create Mode presets (3D animation, claymation, 8-bit pixel, stop-motion, comic book, watercolor, wool, paper cut, hand-drawn Japanese animation, low-poly) and cinematic photoreal, plus 33 custom styles (32 added in v2.2, one in v2.4): painted and drawn media (pencil sketch, pencil-and-watercolour picture book, charcoal and chalk, ink and wash, gouache, oil, acrylic, pure watercolour), print and craft media (linocut, risograph, engraving, chalkboard, blueprint, embroidery, tissue-paper collage, mosaic, stained glass, origami), Japanese painting (nihonga, suibokuga), a 1930s rubber-hose cartoon, five two-media hybrids (e.g. clay puppet on a painted set, pixel sprite on painted scenery) and seven anime looks (modern digital TV, shōjo, 1990s cel, shōnen action, mid-1990s cyberpunk cel, mecha, shōnen cyberpunk), plus a graffiti spray-paint toon. v2.6 adds 22 more: greyscale airbrush, steampunk, flat vector explainer, marker doodle, modern 2D cartoon, chibi, crayon drawing, impressionist, colour comic, game cinematic, fantasy painting, travel poster, tilt-shift miniature, voxel, folk art, vintage horror, stickman, miniature pan, and four for Christmas (Christmas diorama, snow globe, gingerbread, holiday stop-motion), plus Festive Winter and Festive Summer add-ons for any style; v2.7 adds a Thanksgiving add-on. v2.8.2 adds eight more: colour, retro, accent and pastel airbrush, and four surrealist oil-painting styles inspired by Stef Kappel's Artistly work (animal artisans, impossible craft, monumental surrealism, metamorphosis portrait). Each sheet gives the medium phrase, the video style anchor, the stability line, guards and known failures, and the index explains the style anchor that keeps custom styles from drifting toward realism.
 - **Continuity across chained clips**: character, outfit and location blocks; Consistent Character reference slots and their side effects; matching prompts to the frame; chaining from the cut frame; explicit camera direction; ending on the framing the next clip needs.
 - **Action and staging**: describing actions against the frame's real geometry, cause-and-effect beat order, fixed left/right layouts for two-character fights, near-misses, and when to split a beat into its own clip.
 - **Characters and props**: why humanoid designs beat multi-limbed ones, describing weapon-limbs joint by joint, and stopping mechanical arms turning into hands.
@@ -60,10 +76,22 @@ See [CHANGELOG.md](CHANGELOG.md). The first time the skill is used in a conversa
 - **Driving VideoExpress in the browser**: with Claude in Chrome, Claude can run an approved pack through app.videoexpress.ai. That covers separate Creation and Review tabs, the right dialog settings, Consistent Character slots, image candidate passes, five-take batches with position tracking, a question-driven render cycle that respects Claude's per-reply action budget, the library refresh workaround, user review checkpoints, saving last frames, building and saving the timeline, recovery after reloads, and prompt hardening.
 - **Failure-mode fixes**: camera direction flipping, accessory and outfit drift, environments changing, time-lapse bleeding onto the subject, frozen or erratic motion, crowd scale and cloning, scenes darkening, text in footage, stylised clips turning realistic, props changing shape, actions happening in place or late, and background hiss. It also sets out a method for isolating stubborn failures with single-variable test takes and a control.
 
+## VideoExpress Prompt
+
+A step-by-step wizard for **one** prompt: a start image, a clip, or an image and its clip, or an improved version of a prompt you already have. It walks through look and style (with links to the style catalogue), what happens, dialogue, sound, camera, light and image, using the same prompt rules, multishot format, styles, Consistent Character advice and lip-sync methods as VideoExpress Scripting. For a multi-clip video, use VideoExpress Scripting instead.
+
+## Artistly Picture Book (beta)
+
+Turns a story script, supplied or written with you, into an illustrated children's picture book with pictures made in [Artistly](https://artistly.ai), and builds the Amazon KDP files: the paperback interior and wrap cover, the hardcover cover and a fixed-layout Kindle EPUB with alt text. It plans the pages with room for the text, writes the character bible and a paste-ready Artistly prompt for every page in any of the 75 style sheets (or a style matched from your own artwork), keeps characters consistent with Artistly's Consistent Characters, and makes a client review copy with a status per page. The book builder is a page that runs in any web browser with nothing to install.
+
+## What's new
+
+See [CHANGELOG.md](CHANGELOG.md). The first time a skill is used in a conversation, it also offers a short summary of what's new in the installed version.
+
 ## Repo layout
 
 ```
-claude/                              Claude plugin root
+claude/                              VideoExpress Scripting, Claude plugin root
 ├── README.md                        Claude install and usage
 ├── .claude-plugin/plugin.json       plugin manifest
 └── skills/
@@ -71,7 +99,7 @@ claude/                              Claude plugin root
         ├── SKILL.md
         └── references/
 
-chatgpt/                             Codex plugin root
+chatgpt/                             VideoExpress Scripting, Codex plugin root
 ├── README.md                        ChatGPT install and usage
 ├── plugin.json                      plugin manifest
 ├── .codex-plugin/plugin.json        compatibility manifest
@@ -81,8 +109,8 @@ chatgpt/                             Codex plugin root
         ├── agents/openai.yaml       Codex app metadata
         └── references/
 
-claude-prompt/, chatgpt-prompt/      the VideoExpress Prompt plugin roots, same layout
-claude-artistly/, chatgpt-artistly/  the Artistly Picture Book plugin roots, same layout plus scripts/ (the book builder)
+claude-prompt/, chatgpt-prompt/      VideoExpress Prompt plugin roots, same layout
+claude-artistly/, chatgpt-artistly/  Artistly Picture Book plugin roots, same layout plus scripts/ (the book builder)
 
 CHANGELOG.md                         release notes for all three skills
 package.json, cordis.patch.yml       make the repo root a DeepSeek Harness (dsh) plugin bundle
@@ -92,16 +120,18 @@ lib/index.js                         the dsh skill provider (serves the three Ch
 .codex/config.toml                   enables the plugins when the repo is opened as a project
 ```
 
-Each `references/` folder holds the same files. `SKILL.md` is a short router: the two driving facts, the workflow, the rules that apply to every prompt, and a table of which reference to read for each step. The references are read on demand: `project-intake.md` (design-phase question system), `bible.md` (character, outfit and location blocks, references, start images), `multishot-template.md` (prompt structure and worked example), `camera-and-motion.md` (timing, chaining, camera and motion), `light-sound-dialogue.md` (light, sound, dialogue and lipsync, POV shots), `prompt-rules.md` (how the engine reads a prompt, and the failure → cause → rule table), `browser-workflow.md` (driving VideoExpress in the browser), `changelog.md` (what's new in this version) and `styles/` (an index with demo links plus one sheet per Create Mode preset or custom style; add a style by copying `_TEMPLATE.md` and adding an index row). The [documentation site](https://docs.wesdev.com.au/videoexpress/guide/) mirrors the style sheets as browsable pages.
+The two builds of each skill share the same method, rules, prompt template, style sheets and failure fixes. They differ only in wording (which assistant is being addressed), the platform notes in the browser workflow, and platform metadata (`agents/openai.yaml` in the ChatGPT build).
+
+In VideoExpress Scripting, `SKILL.md` is a short router: the two driving facts, the workflow, the rules that apply to every prompt, and a table of which reference to read for each step. The references are read on demand: `project-intake.md` (design-phase question system), `bible.md` (character, outfit and location blocks, references, start images), `multishot-template.md` (prompt structure and worked example), `camera-and-motion.md` (timing, chaining, camera and motion), `light-sound-dialogue.md` (light, sound, dialogue and lipsync, POV shots), `prompt-rules.md` (how the engine reads a prompt, and the failure → cause → rule table), `browser-workflow.md` (driving VideoExpress in the browser), `changelog.md` (what's new in this version) and `styles/` (an index with demo links plus one sheet per style; add a style by copying `_TEMPLATE.md` and adding an index row). VideoExpress Prompt carries copies of the prompt references and styles; Artistly Picture Book carries the bible, prompt rules and styles, plus its own Artistly, KDP and page-plan references.
 
 ## Support
 
-Questions, tips and help with the skill: join the **[VideoExpress Scripting community chat](https://m.me/ch/p3Ct4_m0slYtKCdB/)** on Facebook Messenger. What to include when asking for help: [Support](https://docs.wesdev.com.au/support/) (docs).
+Questions, tips and help: join the **[VideoExpress Scripting community chat](https://m.me/ch/p3Ct4_m0slYtKCdB/)** on Facebook Messenger. What to include when asking for help: [Support](https://docs.wesdev.com.au/support/).
 
 ## Notes
 
-This is an independent community skill. It is not affiliated with, endorsed by or supported by VideoExpress or PaulPonna.com. VideoExpress and other product names are trademarks of their respective owners. The guidance reflects hands-on production experience with VideoExpress 3.5 and may need updating as the tool changes.
+These are independent community skills. They are not affiliated with, endorsed by or supported by VideoExpress, Artistly, PaulPonna.com or Amazon. VideoExpress, Artistly, Kindle and other product names are trademarks of their respective owners. The guidance reflects hands-on production experience with VideoExpress 3.5 and Artistly and may need updating as the tools change.
 
 ## License
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 Brent Wesley. You may share and adapt this skill for non-commercial purposes with attribution. See `LICENSE`.
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 Brent Wesley. You may share and adapt these skills for non-commercial purposes with attribution. See `LICENSE`.

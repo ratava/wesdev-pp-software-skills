@@ -1,6 +1,13 @@
 # What's new
 
-Read on the skill's first use in a conversation, when the user says yes to a summary of what's new (SKILL.md, First use in a conversation). The current release notes are every section from the top of this file down to and including the latest x.y release (now 2.8.1 and 2.8.0): show them as a bulleted list: a short heading per version, newest first, then one short bullet per Headline and New item (a version's Fixed items can share one bullet), in plain words, Headline items first. Never fold the notes into a sentence or a parenthesis, and offer every Headline item that has a question. Don't paste this file. Older versions are on the [releases page](https://github.com/ratava/wesdev-pp-software-skills/releases).
+Read on the skill's first use in a conversation, when the user says yes to a summary of what's new (SKILL.md, First use in a conversation). The current release notes are every section from the top of this file down to and including the latest x.y release (now 2.8.2, 2.8.1 and 2.8.0): show them as a bulleted list: a short heading per version, newest first, then one short bullet per Headline and New item (a version's Fixed items can share one bullet), in plain words, Headline items first. Never fold the notes into a sentence or a parenthesis, and offer every Headline item that has a question. Don't paste this file. Older versions are on the [releases page](https://github.com/ratava/wesdev-pp-software-skills/releases).
+
+## 2.8.2
+
+### New
+
+- **Eight new styles, 75 in all.** Four colour siblings of Greyscale Airbrush: **Colour Airbrush** (glossy full-colour airbrush, best on vehicles and products), **Retro Airbrush** (1980s airbrush poster: sunset gradients, chrome, palms), **Accent Airbrush** (black-and-white airbrush with one spot colour) and **Pastel Airbrush** (soft pastel airbrush with picture-book figures). And four surrealist oil-painting styles inspired by Stef Kappel's Artistly work, used with her permission: **Animal Artisans** (woodland animals at a trade, deadpan humour), **Impossible Craft** (one figure crafting the world itself), **Monumental Surrealism** (giant antique objects holding miniature worlds) and **Metamorphosis Portrait** (a melancholic portrait whose garment becomes a landscape). Each was tested in VideoExpress and has a demo clip linked in the [style catalogue](https://docs.wesdev.com.au/videoexpress/styles/).
+- **New documentation site.** The style catalogue, install guides and how-to pages moved from the GitHub wiki to [docs.wesdev.com.au](https://docs.wesdev.com.au); the skill's links point there.
 
 ## 2.8.1
 

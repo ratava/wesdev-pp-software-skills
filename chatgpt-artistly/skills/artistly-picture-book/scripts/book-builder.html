@@ -11,7 +11,9 @@
 
   Outputs: interior.pdf, cover-paperback.pdf, cover-hardcover.pdf, review.pdf,
   ebook-cover.jpg, <title>-kindle.epub (fixed-layout EPUB 3 with alt text, for KDP),
-  ebook-pages.zip (page images for Kindle Create) and report.txt.
+  ebook-pages.zip (page images for Kindle Create), reading.pdf (no bleed, covers included),
+  print-interior.pdf and print-cover.pdf (bleed on every side, for another printer),
+  <title>.docx (editable Word pages) and report.txt. Translated editions add the language to each name.
 
   Open it in Chrome, Edge, Firefox or Safari, choose the book folder (the one with book.json),
   and press Build. Served over http from inside the book folder, it can also read the folder
@@ -64,7 +66,13 @@
       <label class="check"><input type="checkbox" value="paperback"> Paperback (interior + cover)</label>
       <label class="check"><input type="checkbox" value="hardcover"> Hardcover (interior + cover)</label>
       <label class="check"><input type="checkbox" value="ebook"> Kindle eBook (EPUB + cover)</label>
+      <label class="check"><input type="checkbox" value="reading"> Reading PDF (screen or home printing)</label>
+      <label class="check"><input type="checkbox" value="print"> Print-shop PDF (bleed on every side, for another printer)</label>
+      <label class="check"><input type="checkbox" value="docx"> Word document (editable)</label>
       <label class="check"><input type="checkbox" value="review"> Review copy</label>
+    </div>
+    <div id="langrow" class="row hidden" style="margin-top:8px">
+      <label>Edition language <select id="lang"></select></label>
     </div>
     <div class="row" style="margin-top:8px">
       <label>JPEG quality in the PDFs <input type="number" id="quality" min="60" max="100" value="92"></label>
@@ -138,6 +146,7 @@ const tick = () => new Promise(r => setTimeout(r, 0));
 class Report {
   constructor() { this.lines = []; this.warnings = []; this.quiet = false; }
   add(t) { if (!this.quiet) this.lines.push(t); }
+  say(t) { this.lines.push(t); }   // always listed, even while quiet
   warn(t) { if (!this.warnings.includes(t)) this.warnings.push(t); }
   text() {
     const out = this.lines.slice();
@@ -315,7 +324,8 @@ class Builder {
     this.tw = parseFloat(cfg.trim[0]); this.th = parseFloat(cfg.trim[1]);
     this.fontSpec = cfg.font || {};
     this.pages = this.expandPages();
-    this.fontFamilies = new Map(); this.boldOf = new Map();
+    this.fontFamilies = new Map(); this.boldOf = new Map(); this.fontNames = new Map();
+    this.allBleed = false; this.pb = KDP.bleed;   // print-shop pages: bleed on every side
     this.measure = ctx2d(canvas(4, 4));
     this.onProgress = opts.onProgress || (() => {});
   }
@@ -339,8 +349,11 @@ class Builder {
   }
   get count() { return this.pages.length; }
   gutter() { for (const [lim, g] of KDP.gutter) if (this.count <= lim) return g; return KDP.gutter[KDP.gutter.length - 1][1]; }
-  pageSize() { return [px(this.tw + KDP.bleed), px(this.th + 2 * KDP.bleed)]; }
-  trimBox(n) { const x = n % 2 === 1 ? 0 : px(KDP.bleed), y = px(KDP.bleed); return [x, y, x + px(this.tw), y + px(this.th)]; }
+  pageSize() { return this.allBleed ? [px(this.tw + 2 * this.pb), px(this.th + 2 * this.pb)] : [px(this.tw + KDP.bleed), px(this.th + 2 * KDP.bleed)]; }
+  trimBox(n) {
+    if (this.allBleed) { const b = px(this.pb); return [b, b, b + px(this.tw), b + px(this.th)]; }
+    const x = n % 2 === 1 ? 0 : px(KDP.bleed), y = px(KDP.bleed); return [x, y, x + px(this.tw), y + px(this.th)];
+  }
   textBox(n) {
     const [tx0, ty0, tx1, ty1] = this.trimBox(n);
     const m = Math.max(parseFloat(this.cfg.text_margin_in ?? 0.5), KDP.outside_margin_bleed);
@@ -362,9 +375,11 @@ class Builder {
     if (!blob) { this.fontFamilies.set(path, null); return; }
     const fam = "bbfont" + this.fontFamilies.size;
     try {
-      const face = new FontFace(fam, await blob.arrayBuffer());
+      const buf = await blob.arrayBuffer();
+      const face = new FontFace(fam, buf);
       await face.load(); document.fonts.add(face);
       this.fontFamilies.set(path, fam);
+      const real = fontFamilyName(buf); if (real) this.fontNames.set(path, real);
     } catch (e) { this.fontFamilies.set(path, null); this.report.warn(`font file could not be read: ${path}`); }
   }
   async boldVariant(path) {
@@ -536,8 +551,17 @@ class Builder {
   async openImage(path, where) {
     const blob = await this.src.blob(path);
     if (!blob) { this.report.warn(`${where}: image not found: ${path}`); return null; }
-    try { return await createImageBitmap(blob); }
+    let bmp;
+    try { bmp = await createImageBitmap(blob); }
     catch (e) { this.report.warn(`${where}: image could not be read: ${path}`); return null; }
+    // A JPEG has no transparency. Anything else (PNG exports from the Artistly editor have
+    // see-through edge pixels) is flattened onto white, or the JPEG outputs turn it dark.
+    const head = new Uint8Array(await blob.slice(0, 3).arrayBuffer());
+    if (head[0] === 0xFF && head[1] === 0xD8 && head[2] === 0xFF) return bmp;
+    const flat = solid(bmp.width, bmp.height, "#FFFFFF");
+    ctx2d(flat).drawImage(bmp, 0, 0);
+    bmp.close();
+    return flat;
   }
   coverFit(img, tw, th, where) {
     const sw = img.width, sh = img.height, scale = Math.max(tw / sw, th / sh), eff = DPI / scale;
@@ -562,8 +586,9 @@ class Builder {
   }
 
   // ---------------- pages
-  async renderPage(n, cache) {
+  async renderPage(n, cache, noText = false) {
     let p = this.pages[n - 1];
+    this.lastText = null;
     const kind = p.kind || "image";
     const [W, H] = this.pageSize();
     let img = solid(W, H, parseColour(p.background, "#FFFFFF").css);
@@ -574,7 +599,7 @@ class Builder {
     } else if (kind === "spread" && p.image) {
       if (!cache.spread || cache.spread.entry !== p._entry) {
         const src = await this.openImage(p.image, where);
-        cache.spread = { entry: p._entry, img: src ? this.coverFit(src, 2 * px(this.tw) + 2 * px(KDP.bleed), H, `pages ${n}-${n + 1} ${baseName(p.image)}`) : null };
+        cache.spread = { entry: p._entry, img: src ? this.coverFit(src, 2 * px(this.tw) + 2 * px(this.allBleed ? this.pb : KDP.bleed), H, `pages ${n}-${n + 1} ${baseName(p.image)}`) : null };
         if (src && src.close) src.close();
       }
       const full = cache.spread.img;
@@ -622,7 +647,8 @@ class Builder {
       const fonts = this.fontsFor(p.font || this.fontSpec, sizePt, p.heading_size_pt ?? this.fontSpec.heading_size_pt, this.cfg.heading_font);
       const opts = Object.assign({}, this.fontSpec);
       for (const [k, v] of Object.entries(p)) if (!k.startsWith("_")) opts[k] = v;
-      this.drawTextBlock(img, textArea, text, fonts, opts, where);
+      if (noText) this.lastText = { area: textArea, text, heading: p.heading, opts, sizePt, headingPt: parseFloat(p.heading_size_pt ?? this.fontSpec.heading_size_pt ?? sizePt * 1.35), font: p.font || this.fontSpec };
+      else this.drawTextBlock(img, textArea, text, fonts, opts, where);
     }
     return img;
   }
@@ -637,6 +663,112 @@ class Builder {
       await tick();
     }
     return pdf.blob();
+  }
+
+  // The front and back covers cut to the trim, from the paperback wrap (title, blurb and thumbnail set in).
+  async coverPanels() {
+    let wrap = this.paperbackCanvas;
+    if (!wrap) { const [wIn, hIn, spine] = this.paperbackSize(), q = this.report.quiet; this.report.quiet = true;
+      wrap = await this.wrapCover(wIn, hIn, spine, KDP.bleed, KDP.bleed + KDP.cover_safe, 0, this.count >= KDP.spine_text_min_pages); this.report.quiet = q; }
+    const b = px(KDP.bleed), w = px(this.tw), h = px(this.th);
+    return { front: crop(wrap, wrap.width - b - w, b, wrap.width - b, b + h), back: crop(wrap, b, b, b + w, b + h) };
+  }
+  // One PDF to read on screen or print at home: trim-size pages, no bleed, covers included, blank pages left out.
+  async buildReading() {
+    const pdf = new PdfWriter(), cache = {}, { front, back } = await this.coverPanels();
+    await pdf.addPage(front, this.tw, this.th, this.quality);
+    let n2 = 0;
+    for (let n = 1; n <= this.count; n++) {
+      if (this.pages[n - 1].kind === "blank") continue;
+      this.onProgress(`Reading PDF page ${n} of ${this.count}`);
+      await pdf.addPage(crop(await this.renderPage(n, cache), ...this.trimBox(n)), this.tw, this.th, this.quality); n2++;
+      await tick();
+    }
+    await pdf.addPage(back, this.tw, this.th, this.quality);
+    this.report.say(`Reading PDF: ${n2 + 2} pages at ${+this.tw} x ${+this.th} in (covers included, no bleed, blank pages left out)`);
+    return pdf.blob();
+  }
+  // Print-shop files: bleed on every side and the spine from the printer's own specs (book.json "print").
+  async buildPrint() {
+    const pr = this.cfg.print || {}, pb = parseFloat(pr.bleed_in ?? 0.125);
+    this.allBleed = true; this.pb = pb;
+    const pdf = new PdfWriter(), cache = {}, wIn = this.tw + 2 * pb, hIn = this.th + 2 * pb;
+    try {
+      for (let n = 1; n <= this.count; n++) {
+        this.onProgress(`Print-shop page ${n} of ${this.count}`);
+        await pdf.addPage(await this.renderPage(n, cache), wIn, hIn, this.quality);
+        await tick();
+      }
+    } finally { this.allBleed = false; this.pb = KDP.bleed; }
+    let spine = pr.spine_in !== undefined ? parseFloat(pr.spine_in) : this.count * KDP.spine_per_page[this.cfg.paper || "premium-color"];
+    this.report.add(`Print-shop interior: ${this.count} pages at ${wIn.toFixed(3)} x ${hIn.toFixed(3)} in (trim ${+this.tw} x ${+this.th} plus ${pb} in bleed on every side)`);
+    let cover = null;
+    if (pr.cover !== false) {
+      const cw = 2 * this.tw + spine + 2 * pb, ch = this.th + 2 * pb;
+      const img = await this.wrapCover(cw, ch, spine, pb, pb + KDP.cover_safe, 0, pr.spine_text !== undefined ? !!pr.spine_text : this.count >= KDP.spine_text_min_pages);
+      const cp = new PdfWriter(); await cp.addPage(img, cw, ch, this.quality); cover = cp.blob();
+      this.report.add(`Print-shop cover: ${cw.toFixed(4)} x ${ch.toFixed(4)} in, spine ${spine.toFixed(4)} in ${pr.spine_in !== undefined ? "(from print.spine_in)" : "(estimated from KDP's paper; set print.spine_in from the printer's calculator)"}`);
+    }
+    if (pr.spine_in === undefined || pr.bleed_in === undefined) this.report.warn("print-shop files: check the bleed and spine width against the printer's own specifications and set print.bleed_in and print.spine_in in book.json");
+    return { interior: pdf.blob(), cover };
+  }
+  // An editable Word file: one page per book page at the trim size, the picture behind an editable text box.
+  async buildDocx() {
+    const cache = {}, media = [], body = [], EMU = 914400, { front, back } = await this.coverPanels();
+    const c = this.cfg.cover || {}, fam = spec => this.fontNames.get((spec || {}).file) || (spec || {}).family || "Arial";
+    let id = 1, effects = false;
+    const pic = async (cv, alt) => {
+      const n = media.length + 1; media.push({ name: `image${n}.jpg`, blob: await toBlob(cv, "image/jpeg", Math.min(this.quality, 0.9)) });
+      const cx = Math.round(this.tw * EMU), cy = Math.round(this.th * EMU), d = id++;
+      return `<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${d}" behindDoc="1" locked="1" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="${d}" name="Picture ${d}" descr="${xmlEsc(alt || "")}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${d}" name="image${n}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>`;
+    };
+    const runs = (t, rpr) => String(t).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(part => {
+      const bold = /^\*\*[^*]+\*\*$/.test(part), txt = bold ? part.slice(2, -2) : part;
+      return txt.split("\n").map((line, i) => `${i ? '<w:r><w:br/></w:r>' : ""}<w:r><w:rPr>${rpr}${bold ? "<w:b/>" : ""}</w:rPr><w:t xml:space="preserve">${xmlEsc(line)}</w:t></w:r>`).join("");
+    }).join("");
+    const textBox = (lt, trim) => {
+      const o = lt.opts, [x0, y0, x1, y1] = lt.area, d = id++;
+      if (o.text_stroke_px || o.glow || o.band) effects = true;
+      const jc = { center: "center", left: "left", right: "right", justify: "both" }[o.align || "center"] || "center";
+      const rgba = parseColour(o.text_color, "#1f1f1f").rgba, hex = rgba ? rgba.slice(0, 3).map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase() : "1F1F1F";
+      const font = xmlEsc(fam(lt.font)), line = Math.round(240 * parseFloat(o.line_spacing ?? 1.3));
+      const rpr = sz => `<w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:cs="${font}"/><w:color w:val="${hex}"/><w:sz w:val="${Math.round(sz * 2)}"/><w:szCs w:val="${Math.round(sz * 2)}"/>`;
+      const ppr = `<w:pPr><w:jc w:val="${jc}"/><w:spacing w:before="0" w:after="120" w:line="${line}" w:lineRule="auto"/></w:pPr>`;
+      let paras = "";
+      if (lt.heading) paras += `<w:p>${ppr}${runs(lt.heading, rpr(lt.headingPt) + "<w:b/>")}</w:p>`;
+      for (const para of String(lt.text || "").split(/\n\s*\n/)) paras += `<w:p>${ppr}${runs(para, rpr(lt.sizePt))}</w:p>`;
+      const anchor = { top: "t", bottom: "b", middle: "ctr", center: "ctr" }[String(o.text_box || "top").split("-")[0]] || "t";
+      const ex = v => Math.round(v / DPI * EMU);
+      return `<w:r><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="${d + 1000}" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="page"><wp:posOffset>${ex(x0 - trim[0])}</wp:posOffset></wp:positionH><wp:positionV relativeFrom="page"><wp:posOffset>${ex(y0 - trim[1])}</wp:posOffset></wp:positionV><wp:extent cx="${ex(x1 - x0)}" cy="${ex(y1 - y0)}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:wrapNone/><wp:docPr id="${d}" name="Text ${d}"/><wp:cNvGraphicFramePr/><a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"><wps:wsp><wps:cNvSpPr txBox="1"/><wps:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${ex(x1 - x0)}" cy="${ex(y1 - y0)}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr><wps:txbx><w:txbxContent>${paras}</w:txbxContent></wps:txbx><wps:bodyPr rot="0" vert="horz" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="${anchor}" anchorCtr="0"><a:noAutofit/></wps:bodyPr></wps:wsp></a:graphicData></a:graphic></wp:anchor></w:drawing></mc:Choice></mc:AlternateContent></w:r>`;
+    };
+    const page = (inner, first) => `<w:p><w:pPr>${first ? "" : "<w:pageBreakBefore/>"}<w:spacing w:before="0" w:after="0"/></w:pPr>${inner}</w:p>`;
+    body.push(page(await pic(front, `Front cover: ${this.cfg.title || ""}`), true));
+    for (let n = 1; n <= this.count; n++) {
+      this.onProgress(`Word page ${n} of ${this.count}`);
+      const p = this.pages[n - 1];
+      if (p.kind === "blank") { body.push(page("", false)); continue; }
+      const img = await this.renderPage(n, cache, true), trim = this.trimBox(n), lt = this.lastText;
+      let inner = await pic(crop(img, ...trim), p.alt || "");
+      if (lt) inner += textBox(lt, trim);
+      body.push(page(inner, false));
+      await tick();
+    }
+    body.push(page(await pic(back, c.back_alt || ""), false));
+    const tw = Math.round(this.tw * 1440), th = Math.round(this.th * 1440);
+    const ns = 'xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14"';
+    const doc = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document ${ns}><w:body>${body.join("")}<w:sectPr><w:pgSz w:w="${tw}" w:h="${th}"/><w:pgMar w:top="0" w:right="0" w:bottom="0" w:left="0" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+    const lang = xmlEsc(this.cfg.language || "en");
+    const zip = new ZipWriter();
+    await zip.add("[Content_Types].xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`);
+    await zip.add("_rels/.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>`);
+    await zip.add("docProps/core.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xmlEsc(this.cfg.title || "")}</dc:title><dc:creator>${xmlEsc(this.cfg.author || "")}</dc:creator><dc:language>${lang}</dc:language></cp:coreProperties>`);
+    await zip.add("word/styles.xml", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${xmlEsc(fam(this.fontSpec))}" w:hAnsi="${xmlEsc(fam(this.fontSpec))}"/><w:lang w:val="${lang}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0"/></w:pPr></w:pPrDefault></w:docDefaults></w:styles>`);
+    await zip.add("word/_rels/document.xml.rels", `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdStyles" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>${media.map((m, i) => `<Relationship Id="rIdImg${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${m.name}"/>`).join("")}</Relationships>`);
+    await zip.add("word/document.xml", doc);
+    for (const m of media) await zip.add("word/media/" + m.name, m.blob);
+    this.report.say(`Word: ${this.count + 2} pages at ${+this.tw} x ${+this.th} in, each picture behind an editable text box, font "${fam(this.fontSpec)}" (install it to edit; Word substitutes a font it doesn't have)`);
+    if (effects) this.report.say("Word: text outlines, glows and bands are not carried into the Word file; the text is plain there");
+    return zip.blob("application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   }
 
   async buildReview() {
@@ -766,11 +898,13 @@ class Builder {
     this.drawCoverText(img, fbox);
     const [, bh] = KDP.barcode;
     const bbox = [px(safe), px(safe), sx0 - px(hinge + (hinge ? 0 : KDP.cover_safe)), H - px(safe) - px(bh + KDP.barcode_inset) - px(0.2)];
+    let placed = null;
     if (c.blurb) {
       const bfont = this.loadFont(c.blurb_font || this.fontSpec, parseFloat(c.blurb_size_pt ?? 14));
-      this.drawTextBlock(img, bbox, c.blurb, bfont, { text_box: "top", align: c.blurb_align || "left", text_color: c.blurb_color || "#1f1f1f",
+      placed = this.drawTextBlock(img, bbox, c.blurb, bfont, { text_box: "top", align: c.blurb_align || "left", text_color: c.blurb_color || "#1f1f1f",
         line_spacing: 1.35, band: c.blurb_band || false, band_color: c.blurb_band_color }, "back cover blurb");
     }
+    if (c.back_thumb) await this.drawBackThumb(img, bbox, placed, H - px(safe));
     if (spineText && (sx1 - sx0) > px(2 * KDP.spine_text_inset + 0.1)) {
       const stripH = (sx1 - sx0) - px(2 * KDP.spine_text_inset), stripW = H - 2 * px(safe);
       const label = `${this.cfg.title || ""}   ${this.cfg.author || ""}`;
@@ -781,6 +915,36 @@ class Builder {
       g.save(); g.translate(sx0 + px(KDP.spine_text_inset) + stripH, px(safe)); g.rotate(Math.PI / 2); g.drawImage(strip, 0, 0); g.restore();
     } else if (!spineText) this.report.add(`Spine: plain colour (spine text needs ${KDP.spine_text_min_pages} pages or more)`);
     return img;
+  }
+  // A small picture on the back cover (a page from inside or a vignette), fitted whole, never cropped.
+  // back_thumb_box: "under_blurb" (default, centred below the blurb), "middle" (centred in the space
+  // below the blurb) or "bottom-left" (level with the barcode, which sits at the lower right).
+  async drawBackThumb(img, bbox, placed, bottom) {
+    const c = this.cfg.cover || {}, g = ctx2d(img);
+    const thumb = await this.openImage(c.back_thumb, "back cover thumbnail");
+    if (!thumb) return;
+    const [x0, y0, x1, y1] = bbox, gap = px(0.3), pos = c.back_thumb_box || "under_blurb";
+    const top = placed ? placed[0] + placed[1] + gap : y0;
+    const aspect = thumb.width / thumb.height;
+    let maxW = x1 - x0, maxH = (pos === "bottom-left" ? bottom : y1) - top;
+    if (pos === "bottom-left") maxW = Math.min(maxW, x1 - x0 - px(KDP.barcode[0] + 0.25));
+    let w = c.back_thumb_width_in ? px(parseFloat(c.back_thumb_width_in)) : Math.round(maxW * 0.6);
+    w = Math.min(w, maxW, Math.round(maxH * aspect));
+    const h = Math.round(w / aspect);
+    if (w < px(1) || h < px(1)) {
+      this.report.warn("back cover thumbnail skipped: no room below the blurb (shorten the blurb or set back_thumb_width_in)");
+      if (thumb.close) thumb.close(); return;
+    }
+    let x = Math.round(x0 + (x1 - x0 - w) / 2), y = top;
+    if (pos === "middle") y = Math.round(top + (y1 - top - h) / 2);
+    if (pos === "bottom-left") { x = x0; y = bottom - h; }
+    const pic = this.coverFit(thumb, w, h, "back cover thumbnail");
+    if (thumb.close) thumb.close();
+    if (c.back_thumb_border_color) {
+      const bw = px(0.04); g.fillStyle = parseColour(c.back_thumb_border_color, "#FFFFFF").css;
+      g.fillRect(x - bw, y - bw, w + 2 * bw, h + 2 * bw);
+    }
+    g.drawImage(pic, x, y);
   }
 
   async buildEbookCover() {
@@ -841,7 +1005,10 @@ class Builder {
     const missingAlt = this.pages.map((p, i) => [p, i + 1]).filter(([p]) => (p.kind === "image" || p.kind === "spot" || p.kind === "split" || (p.kind === "spread" && p._half === "left")) && p.image && !p.alt && p.ebook !== false);
     if (missingAlt.length) this.report.warn(`EPUB: no picture description (alt) for page ${missingAlt.map(x => x[1]).join(", ")}; those pages get their story text only`);
     const epub = await this.buildEpub(pages, coverBlob, EW, EH);
+    const epubProblems = await checkEpub(epub);
+    for (const prob of epubProblems) this.report.warn(`EPUB self-check: ${prob}`);
     this.report.add(`eBook: EPUB ${pages.length} pages at ${EW} x ${EH} (${(epub.size / 1e6).toFixed(1)} MB), Kindle Create pages at ${kcLong} px`);
+    this.report.add(epubProblems.length ? `EPUB self-check: ${epubProblems.length} problem(s), listed under Warnings` : "EPUB self-check: passed (zip, package, manifest, reading order, page markup, links, pictures)");
     return { epub, kc: await kcZip.blob() };
   }
   static plainText(t) {
@@ -1007,6 +1174,29 @@ async function uuid5url(name) {
 }
 
 // ---------------------------------------------------------------- PDF: one full-page JPEG per page
+const xmlEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// The family name in a TrueType/OpenType font's name table (typographic family first), for the Word file.
+function fontFamilyName(buf) {
+  try {
+    const v = new DataView(buf), n = v.getUint16(4);
+    for (let i = 0; i < n; i++) {
+      const r = 12 + i * 16;
+      if (String.fromCharCode(v.getUint8(r), v.getUint8(r + 1), v.getUint8(r + 2), v.getUint8(r + 3)) !== "name") continue;
+      const off = v.getUint32(r + 8), count = v.getUint16(off + 2), strings = off + v.getUint16(off + 4), found = {};
+      for (let j = 0; j < count; j++) {
+        const e = off + 6 + j * 12, plat = v.getUint16(e), id = v.getUint16(e + 6), len = v.getUint16(e + 8), so = strings + v.getUint16(e + 10);
+        if ((id !== 1 && id !== 16) || found[id]) continue;
+        let str = "";
+        if (plat === 3 || plat === 0) for (let k = 0; k < len; k += 2) str += String.fromCharCode(v.getUint16(so + k));
+        else if (plat === 1) for (let k = 0; k < len; k++) str += String.fromCharCode(v.getUint8(so + k));
+        if (str) found[id] = str;
+      }
+      return found[16] || found[1] || null;
+    }
+  } catch (e) { /* not a font we can read */ }
+  return null;
+}
+
 class PdfWriter {
   constructor() { this.parts = []; this.pos = 0; this.offsets = []; this.pages = []; this.reserve = 2;
     this.write(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a])); }
@@ -1066,40 +1256,197 @@ class ZipWriter {
   }
 }
 
+// ---------------------------------------------------------------- EPUB self-check
+// Reads the finished EPUB back and checks the structure a reading system and
+// KDP rely on: the zip, container, package metadata, manifest, spine, every
+// page's markup and links, and the pictures. It is not a full EPUB validator;
+// it catches the faults a broken build would make. Returns a list of problems.
+async function checkEpub(blob) {
+  const probs = [], buf = new Uint8Array(await blob.arrayBuffer()), dv = new DataView(buf.buffer);
+  const dec = new TextDecoder("utf-8", { fatal: true });
+  // Zip: read the central directory, then each entry's local header and data.
+  let eocd = -1;
+  for (let i = buf.length - 22; i >= Math.max(0, buf.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) return ["the file is not a readable zip"];
+  const count = dv.getUint16(eocd + 10, true), files = new Map(), order = [];
+  let p = dv.getUint32(eocd + 16, true);
+  for (let k = 0; k < count; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) { probs.push("the zip directory is damaged"); break; }
+    const method = dv.getUint16(p + 10, true), crc = dv.getUint32(p + 16, true), size = dv.getUint32(p + 24, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(buf.subarray(p + 46, p + 46 + nlen));
+    p += 46 + nlen + xlen + clen;
+    if (dv.getUint32(off, true) !== 0x04034b50) { probs.push(`${name}: damaged zip entry`); continue; }
+    const start = off + 30 + dv.getUint16(off + 26, true) + dv.getUint16(off + 28, true);
+    if (method !== 0) { probs.push(`${name}: compressed, which this check can't read`); continue; }
+    const data = buf.subarray(start, start + size);
+    if (crc32(data) !== crc) probs.push(`${name}: its contents don't match the zip's checksum`);
+    files.set(name, data); order.push({ name, extra: dv.getUint16(off + 28, true) });
+  }
+  if (probs.length) return probs;
+  if (!order.length || order[0].name !== "mimetype" || order[0].extra !== 0) probs.push("mimetype must be the first file in the zip, uncompressed and without extra fields");
+  else if (new TextDecoder().decode(files.get("mimetype")) !== "application/epub+zip") probs.push("mimetype must contain exactly application/epub+zip");
+  const text = name => { try { return dec.decode(files.get(name)); } catch { probs.push(`${name}: not valid UTF-8`); return null; } };
+  const parse = (name, type) => {
+    const t = text(name); if (t === null) return null;
+    const doc = new DOMParser().parseFromString(t, type);
+    if (doc.getElementsByTagNameNS("*", "parsererror").length || doc.getElementsByTagName("parsererror").length) { probs.push(`${name}: the markup is broken (not well-formed XML)`); return null; }
+    return doc;
+  };
+  // Container → package document.
+  if (!files.has("META-INF/container.xml")) return [...probs, "META-INF/container.xml is missing"];
+  const cont = parse("META-INF/container.xml", "application/xml"); if (!cont) return probs;
+  const root = cont.getElementsByTagNameNS("*", "rootfile")[0], opfPath = root && root.getAttribute("full-path");
+  if (!opfPath || !files.has(opfPath)) return [...probs, "container.xml doesn't point to a package document in the file"];
+  const opf = parse(opfPath, "application/xml"); if (!opf) return probs;
+  const base = opfPath.includes("/") ? opfPath.slice(0, opfPath.lastIndexOf("/") + 1) : "";
+  const resolve = (from, href) => { const parts = (from + href.split("#")[0]).split("/"), out = [];
+    for (const s of parts) { if (s === "..") out.pop(); else if (s !== "." && s !== "") out.push(s); } return out.join("/"); };
+  const pkg = opf.documentElement, all = (doc, tag) => [...doc.getElementsByTagNameNS("*", tag)];
+  if (pkg.getAttribute("version") !== "3.0") probs.push("package version isn't 3.0");
+  const uidId = pkg.getAttribute("unique-identifier");
+  if (!all(opf, "identifier").some(e => e.getAttribute("id") === uidId && e.textContent.trim())) probs.push("the book identifier is missing");
+  for (const t of ["title", "language"]) if (!all(opf, t).some(e => e.textContent.trim())) probs.push(`the book's ${t} is missing from its metadata`);
+  const metas = all(opf, "meta"), prop = n => metas.filter(m => m.getAttribute("property") === n).map(m => m.textContent.trim());
+  if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(prop("dcterms:modified")[0] || "")) probs.push("the last-modified date is missing or malformed");
+  if (prop("rendition:layout")[0] !== "pre-paginated") probs.push("the book isn't marked fixed-layout (rendition:layout pre-paginated)");
+  // Manifest.
+  const items = new Map(), byPath = new Map();
+  for (const it of all(opf, "item")) {
+    const id = it.getAttribute("id"), href = it.getAttribute("href"), mt = it.getAttribute("media-type");
+    if (!id || !href || !mt) { probs.push("a manifest item lacks its id, href or media-type"); continue; }
+    if (items.has(id)) probs.push(`manifest id ${id} is used twice`);
+    const path = resolve(base, href);
+    items.set(id, { path, mt, props: (it.getAttribute("properties") || "").split(/\s+/) }); byPath.set(path, id);
+    if (!files.has(path)) probs.push(`${path} is listed in the manifest but missing from the file`);
+    const want = /\.xhtml$/i.test(path) ? "application/xhtml+xml" : /\.jpe?g$/i.test(path) ? "image/jpeg" : /\.png$/i.test(path) ? "image/png" : null;
+    if (want && mt !== want) probs.push(`${path}: media-type ${mt}, should be ${want}`);
+  }
+  for (const name of files.keys()) if (name !== "mimetype" && !name.startsWith("META-INF/") && name !== opfPath && !byPath.has(name)) probs.push(`${name} is in the file but not in the manifest`);
+  const navs = [...items.values()].filter(i => i.props.includes("nav"));
+  if (navs.length !== 1) probs.push("the book needs exactly one navigation document");
+  // Spine.
+  const spine = all(opf, "itemref").map(r => r.getAttribute("idref"));
+  if (!spine.length) probs.push("the reading order (spine) is empty");
+  for (const id of spine) { const it = items.get(id); if (!it) probs.push(`the reading order names ${id}, which isn't in the manifest`); else if (it.mt !== "application/xhtml+xml") probs.push(`the reading order names ${it.path}, which isn't a page`); }
+  // Pages: markup, links, pictures and their descriptions.
+  for (const it of items.values()) {
+    if (it.mt === "application/xhtml+xml" && files.has(it.path)) {
+      const doc = parse(it.path, "application/xhtml+xml"); if (!doc) continue;
+      if (!it.props.includes("nav") && !all(doc, "meta").some(m => m.getAttribute("name") === "viewport")) probs.push(`${it.path}: no viewport size, which a fixed-layout page needs`);
+      for (const img of all(doc, "img")) {
+        const src = img.getAttribute("src") || "", path = resolve(it.path.slice(0, it.path.lastIndexOf("/") + 1), src);
+        if (!byPath.has(path)) probs.push(`${it.path}: picture ${src} isn't in the book`);
+        if (!img.hasAttribute("alt")) probs.push(`${it.path}: picture ${src} has no description (alt)`);
+      }
+      for (const a of all(doc, "a")) {
+        const href = a.getAttribute("href") || ""; if (!href || /^[a-z]+:/i.test(href) || href.startsWith("#")) continue;
+        if (!byPath.has(resolve(it.path.slice(0, it.path.lastIndexOf("/") + 1), href))) probs.push(`${it.path}: link to ${href} goes nowhere`);
+      }
+    }
+    if (/^image\/jpeg$/.test(it.mt) && files.has(it.path)) { const d = files.get(it.path); if (d.length < 4 || d[0] !== 0xff || d[1] !== 0xd8) probs.push(`${it.path}: not a JPEG picture`); }
+  }
+  return probs;
+}
+
 // ---------------------------------------------------------------- run a build
+// Translated editions: any value in book.json may be a map keyed by language ("en", "fr") listed in
+// "languages". localise() picks one language throughout, so the rest of the builder sees plain values.
+function bookLanguages(cfg) {
+  const src = cfg.language || "en";
+  const list = Array.isArray(cfg.languages) && cfg.languages.length ? cfg.languages.slice() : [src];
+  if (!list.includes(src)) list.unshift(src);
+  return list;
+}
+// KDP's supported languages (kdp.amazon.com/help/topic/G200673300, December 2026) and the formats each allows.
+const KDP_LANGS_ALL = new Set(["af", "gsw", "eu", "nb", "br", "ca", "kw", "co", "da", "nl", "frs", "en", "fi", "fr", "fy", "gl", "de",
+  "is", "ga", "it", "la", "lb", "gv", "frr", "no", "nn", "pt", "pro", "rm", "sco", "gd", "es", "sv", "cy", "he"]);
+const KDP_LANGS_EBOOK_ONLY = new Set(["ar", "zh", "gu", "hi", "ml", "mr", "fa", "ta"]);
+const KDP_LANGS_PRINT_ONLY = new Set(["pl", "uk", "yi"]);
+const RTL_LANGS = new Set(["ar", "he", "fa", "yi"]);
+function checkKdpLanguage(lang, formats, report) {
+  const code = String(lang || "en").split("-")[0].toLowerCase();
+  if (RTL_LANGS.has(code)) report.warn(`${lang} is written right to left; this builder lays out left-to-right books only`);
+  const kdp = ["paperback", "hardcover", "ebook"].filter(f => formats.includes(f));
+  if (!kdp.length) return;
+  if (!(KDP_LANGS_ALL.has(code) || KDP_LANGS_EBOOK_ONLY.has(code) || KDP_LANGS_PRINT_ONLY.has(code) || code === "ja")) {
+    report.warn(`KDP doesn't list ${lang} as a supported language (references/kdp.md, Languages)`); return;
+  }
+  for (const f of kdp) {
+    if (f === "ebook" && KDP_LANGS_PRINT_ONLY.has(code)) report.warn(`KDP publishes ${lang} as paperback and hardcover only, not as a Kindle eBook`);
+    else if ((f === "paperback" || f === "hardcover") && KDP_LANGS_EBOOK_ONLY.has(code)) report.warn(`KDP publishes ${lang} as a Kindle eBook only, not in print`);
+    else if (f === "hardcover" && code === "ja") report.warn("KDP doesn't offer hardcover in Japanese");
+  }
+  if (code === "zh" && kdp.includes("ebook") && !/-(hant|tw|hk|mo)($|-)/i.test(String(lang))) report.warn("KDP supports Chinese eBooks in Traditional Chinese only");
+}
+const TEXT_KEYS = new Set(["title", "subtitle", "text", "heading", "alt", "alt_continued", "blurb", "back_alt", "toc"]);
+function localise(cfg, lang, report) {
+  const src = cfg.language || "en", langs = new Set(bookLanguages(cfg)), missing = [];
+  const isMap = v => v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length > 0 && Object.keys(v).every(k => langs.has(k));
+  const walk = (v, path) => {
+    if (Array.isArray(v)) return v.map((x, i) => walk(x, `${path}[${i}]`));
+    if (isMap(v)) {
+      if (v[lang] !== undefined && v[lang] !== "") return v[lang];
+      if (lang !== src) missing.push(path);
+      return v[src] !== undefined ? v[src] : Object.values(v)[0];
+    }
+    if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = k === "languages" ? x : walk(x, path ? `${path}.${k}` : k); return o; }
+    if (lang !== src && typeof v === "string" && v.trim() && TEXT_KEYS.has(path.split(".").pop().replace(/\[\d+\]$/, ""))) missing.push(path);
+    return v;
+  };
+  const out = walk(cfg, "");
+  out.language = lang; out.source_language = src;
+  const rc = cfg.cover || {}, lettered = (rc.title_box || "top") === "none";
+  if (lang !== src && lettered) for (const [key, v] of [["cover.front", rc.front], ["ebook.cover", (cfg.ebook || {}).cover]])
+    if (v && !(isMap(v) && v[lang])) missing.push(`${key} (the title is lettered into the art: make a ${lang} cover)`);
+  if (report && missing.length) report.warn(`${lang}: no translation for ${missing.length} item(s), ${src} used instead: ${missing.slice(0, 12).join(", ")}${missing.length > 12 ? ", ..." : ""}`);
+  return out;
+}
+const fileStem = s => String(s || "book").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/['’]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "book";
+
 async function runBuild(source, formats, opts = {}) {
   const cfgBlob = await source.blob("book.json");
   if (!cfgBlob) throw new Error("book.json not found in the chosen folder");
-  const cfg = JSON.parse(await cfgBlob.text());
+  const raw = JSON.parse(await cfgBlob.text());
   const report = new Report();
+  const srcLang = raw.language || "en", lang = opts.language || srcLang;
+  if (!bookLanguages(raw).includes(lang)) throw new Error(`language "${lang}" is not in book.json's languages`);
+  const cfg = localise(raw, lang, report);
+  const sfx = lang === srcLang ? "" : "-" + lang, nm = f => f.replace(/(\.[a-z]+)$/, sfx + "$1");
+  if (bookLanguages(raw).length > 1) report.add(`Language: ${lang}${sfx ? " (translated edition; files end in " + sfx + ")" : " (the source language)"}`);
   const b = new Builder(cfg, source, report, opts);
   await b.prepareFonts();
   b.validate(formats);
+  checkKdpLanguage(lang, formats, report);
   const out = new Map();
-  const safeTitle = String(cfg.title || "book").replace(/['’]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const safeTitle = fileStem(cfg.title) + sfx;
   if (opts.check) {
     for (const p of cfg.pages || []) if (p.image && !(await source.exists(p.image))) report.warn(`image not found yet: ${p.image}`);
   } else {
     report.add(""); report.add("Images (resolution before resampling to 300 DPI):");
-    if (formats.includes("paperback") || formats.includes("hardcover")) { out.set("interior.pdf", await b.buildInterior()); b.builtInterior = true; report.add("Interior: interior.pdf"); }
-    if (formats.includes("paperback")) { opts.onProgress && opts.onProgress("Paperback cover"); out.set("cover-paperback.pdf", await b.buildPaperbackCover()); }
-    if (formats.includes("hardcover")) { opts.onProgress && opts.onProgress("Hardcover cover"); const hc = await b.buildHardcoverCover(); if (hc) out.set("cover-hardcover.pdf", hc); }
-    if (formats.includes("review")) { report.quiet = true; out.set("review.pdf", await b.buildReview()); report.quiet = false; report.add("Review copy: review.pdf (for the client's sign-off; not for upload)"); }
+    if (formats.includes("paperback") || formats.includes("hardcover")) { out.set(nm("interior.pdf"), await b.buildInterior()); b.builtInterior = true; report.add(`Interior: ${nm("interior.pdf")}`); }
+    if (formats.includes("paperback")) { opts.onProgress && opts.onProgress("Paperback cover"); out.set(nm("cover-paperback.pdf"), await b.buildPaperbackCover()); }
+    if (formats.includes("hardcover")) { opts.onProgress && opts.onProgress("Hardcover cover"); const hc = await b.buildHardcoverCover(); if (hc) out.set(nm("cover-hardcover.pdf"), hc); }
+    const listed = () => formats.includes("paperback") || formats.includes("hardcover");
+    if (formats.includes("reading")) { opts.onProgress && opts.onProgress("Reading PDF"); report.quiet = listed(); out.set(nm("reading.pdf"), await b.buildReading()); report.quiet = false; }
+    if (formats.includes("print")) { opts.onProgress && opts.onProgress("Print-shop PDF"); const pr = await b.buildPrint(); out.set(nm("print-interior.pdf"), pr.interior); if (pr.cover) out.set(nm("print-cover.pdf"), pr.cover); }
+    if (formats.includes("docx")) { opts.onProgress && opts.onProgress("Word document"); report.quiet = listed() || formats.includes("reading"); out.set(`${safeTitle}.docx`, await b.buildDocx()); report.quiet = false; report.add(`Word: ${safeTitle}.docx`); }
+    if (formats.includes("review")) { report.quiet = true; out.set(nm("review.pdf"), await b.buildReview()); report.quiet = false; report.add(`Review copy: ${nm("review.pdf")} (for the client's sign-off; not for upload)`); }
     if (formats.includes("ebook")) {
       opts.onProgress && opts.onProgress("eBook cover");
       const cover = await b.buildEbookCover();
-      if (cover) out.set("ebook-cover.jpg", cover);
+      if (cover) out.set(nm("ebook-cover.jpg"), cover);
       const { epub, kc } = await b.buildEbook(cover);
       out.set(`${safeTitle}-kindle.epub`, epub);
-      out.set("ebook-pages.zip", kc);
-      out.set("alt-text.txt", new Blob([b.altText], { type: "text/plain" }));
-      report.add(`eBook: ${safeTitle}-kindle.epub (upload to KDP with ebook-cover.jpg), ebook-pages.zip (for Kindle Create), alt-text.txt`);
+      out.set(nm("ebook-pages.zip"), kc);
+      out.set(nm("alt-text.txt"), new Blob([b.altText], { type: "text/plain" }));
+      report.add(`eBook: ${safeTitle}-kindle.epub (upload to KDP with ${nm("ebook-cover.jpg")}), ${nm("ebook-pages.zip")} (for Kindle Create), ${nm("alt-text.txt")}`);
     }
     report.add("");
-    report.add("Before upload: check the cover size against https://kdp.amazon.com/en_US/cover-calculator and look at every page in KDP's Previewer.");
+    if (["paperback", "hardcover", "ebook"].some(f => formats.includes(f))) report.add("Before upload: check the cover size against https://kdp.amazon.com/en_US/cover-calculator and look at every page in KDP's Previewer.");
   }
   const text = report.text();
-  out.set("report.txt", new Blob([text], { type: "text/plain" }));
+  out.set(nm("report.txt"), new Blob([text], { type: "text/plain" }));
   return { outputs: out, report: text, cfg };
 }
 
@@ -1113,6 +1460,9 @@ function setSource(s, cfg) {
   $("bookinfo").textContent = `${cfg.title || "Untitled"} by ${cfg.author || "?"}: ${(cfg.pages || []).length} page entries, trim ${cfg.trim ? cfg.trim.join(" x ") : "?"} in.`;
   const fm = cfg.formats || ["paperback", "ebook"];
   for (const cb of $("formats").querySelectorAll("input")) cb.checked = fm.includes(cb.value);
+  const langs = bookLanguages(cfg);
+  $("lang").innerHTML = langs.map(l => `<option value="${l}">${l}</option>`).join("");
+  $("langrow").classList.toggle("hidden", langs.length < 2);
   $("build").disabled = false; $("check").disabled = false;
 }
 
@@ -1131,7 +1481,7 @@ async function startBuild(check) {
   $("outputs").classList.add("hidden");
   const t0 = performance.now();
   try {
-    const res = await runBuild(source, formats, { check, quality: parseInt($("quality").value, 10) || 92, sharpen: $("sharpen").checked,
+    const res = await runBuild(source, formats, { check, language: $("lang").value || undefined, quality: parseInt($("quality").value, 10) || 92, sharpen: $("sharpen").checked,
       onProgress: m => { $("status").textContent = m + "..."; } });
     lastOutputs = res.outputs;
     $("report").textContent = res.report; $("reportbox").classList.remove("hidden");
@@ -1175,7 +1525,7 @@ $("savefolder").addEventListener("click", async () => {
 // For a page served from inside the book folder (or for testing): read the folder over http.
 window.BookBuilder = {
   async loadFromURL(base) { const s = Source.fromURL(base || "./"); const cfg = JSON.parse(await (await s.blob("book.json")).text()); setSource(s, cfg); return cfg; },
-  runBuild, Source,
+  runBuild, Source, checkEpub,
   get outputs() { return lastOutputs; },
 };
 </script>

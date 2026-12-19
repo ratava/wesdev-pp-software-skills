@@ -11,4 +11,6 @@
 - **Guards**: no colour, no sepia tint, no photorealism, no photographic skin texture, no live-action look, no 3D rendering, no pencil or ink lines, no hatching, no film grain, no studio equipment, no set or furniture, no text or watermark.
 - **Known failures**: none in five test videos. Risks still worth watching: drift to a black-and-white photograph (the look is close to photoreal), colour creeping back in, and the empty backdrop acquiring a studio set.
 
+Colour siblings: `colour-airbrush.md`, `retro-airbrush.md`, `accent-airbrush.md`, `pastel-airbrush.md`.
+
 Shared image recipe, video pattern and consistency rules: `README.md` in this folder.

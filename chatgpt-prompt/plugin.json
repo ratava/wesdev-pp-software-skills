@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "videoexpress-prompt",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "A step-by-step wizard for one VideoExpress 3.5 prompt: a start image, a clip, or an image-and-clip pair, or an improved version of a prompt you already have. Same prompt rules and styles as VideoExpress Scripting.",
   "author": {
     "name": "Brent Wesley",

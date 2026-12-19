@@ -1,7 +1,7 @@
 {
   "name": "videoexpress-scripting",
-  "version": "2.8.1",
-  "description": "Plan, script and produce multi-clip VideoExpress 3.5 videos: intake, Core Bible, multishot prompts, 67 Creative mode styles, chaining, dialogue, sound and browser operation.",
+  "version": "2.8.2",
+  "description": "Plan, script and produce multi-clip VideoExpress 3.5 videos: intake, Core Bible, multishot prompts, 75 Creative mode styles, chaining, dialogue, sound and browser operation.",
   "author": {
     "name": "Brent Wesley",
     "url": "https://github.com/ratava"

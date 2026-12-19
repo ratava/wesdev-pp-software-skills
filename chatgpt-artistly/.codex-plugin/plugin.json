@@ -1,7 +1,7 @@
 {
   "name": "artistly-picture-book",
-  "version": "0.2.0",
-  "description": "Turn a story script into a KDP picture book: page plan, character bible, Artistly image prompts in 67 VideoExpress Scripting styles, Consistent Characters, and a layout script for the paperback, hardcover and Kindle eBook files.",
+  "version": "0.3.0",
+  "description": "Turn a story script into a KDP picture book: page plan, character bible, Artistly image prompts in 75 VideoExpress Scripting styles, Consistent Characters, and a layout script for the paperback, hardcover and Kindle eBook files.",
   "author": {
     "name": "Brent Wesley",
     "url": "https://github.com/ratava"
@@ -22,7 +22,7 @@
   "interface": {
     "displayName": "Artistly Picture Book",
     "shortDescription": "Turn a story script into a KDP picture book with Artistly images.",
-    "longDescription": "Plans the pages of a children's picture book from your script, writes the character bible and a paste-ready Artistly image prompt for every page in one of 67 tested styles, keeps characters consistent with Artistly's Consistent Characters, and builds the KDP paperback interior and cover PDFs, the hardcover cover and the Kindle Create eBook pages with a bundled layout script.",
+    "longDescription": "Plans the pages of a children's picture book from your script, writes the character bible and a paste-ready Artistly image prompt for every page in one of 75 tested styles, keeps characters consistent with Artistly's Consistent Characters, and builds the KDP paperback interior and cover PDFs, the hardcover cover and the Kindle Create eBook pages with a bundled layout script.",
     "developerName": "Brent Wesley",
     "category": "Productivity",
     "capabilities": [

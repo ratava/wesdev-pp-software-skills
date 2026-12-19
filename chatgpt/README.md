@@ -4,7 +4,7 @@ The ChatGPT/Codex build of the [VideoExpress Scripting](../README.md) skill, pac
 
 ## Installing
 
-**As a plugin from the marketplace (recommended).** In ChatGPT, open Settings → Plugins → Add → Add a Marketplace, enter `ratava/wesdev-pp-software-skills`, then install VideoExpress Scripting from the Personal tab ([walkthrough with screenshots](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-ChatGPT)). From the Codex CLI:
+**As a plugin from the marketplace (recommended).** In ChatGPT, open Settings → Plugins → Add → Add a Marketplace, enter `ratava/wesdev-pp-software-skills`, then install VideoExpress Scripting from the Personal tab ([walkthrough with screenshots](https://docs.wesdev.com.au/install/chatgpt/)). From the Codex CLI:
 
 ```
 codex plugin marketplace add ratava/wesdev-pp-software-skills
@@ -25,7 +25,7 @@ Install this skill into my skill library from GitHub. The link is one skill fold
 https://github.com/ratava/wesdev-pp-software-skills/tree/main/chatgpt/skills/videoexpress-scripting
 ```
 
-Answer yes when Grok asks whether to check for updates regularly. Step-by-step: [Install in Grok](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-Grok).
+Answer yes when Grok asks whether to check for updates regularly. Step-by-step: [Install in Grok](https://docs.wesdev.com.au/install/grok/).
 
 For the local Grok Build CLI instead, use the open-source [skills CLI](https://github.com/vercel-labs/skills) (needs Node.js); skills installed this way are seen only by Grok Build on that computer:
 
@@ -41,7 +41,7 @@ npx skills add https://github.com/ratava/wesdev-pp-software-skills/tree/main/cha
 gemini skills install https://github.com/ratava/wesdev-pp-software-skills.git --path chatgpt/skills/videoexpress-scripting
 ```
 
-Step-by-step: [Install in Gemini](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-Gemini).
+Step-by-step: [Install in Gemini](https://docs.wesdev.com.au/install/gemini/).
 
 **DeepSeek.** This build is also the one for DeepSeek's agent tools: [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (`dsh`, its desktop app and Web UI) and the Deep Code terminal assistant. The DeepSeek Chat website and app don't take skills. Two ways in:
 
@@ -54,7 +54,7 @@ Step-by-step: [Install in Gemini](https://github.com/ratava/wesdev-pp-software-s
   The desktop app adds the `dsh` command through **Manage dsh Command… → Install**, and refuses terminal changes to its profile until it has been opened once. Add `#<tag or commit>` to the package to pin a release (any release from the first one that includes the bundle), and install again with a newer tag to update. The bundle declares the dsh versions it supports (`engines.dsh`); dsh is a developer preview, and it refuses a bundle whose range doesn't include the running version until the range is updated here.
 - **As a plain skill folder.** Download `videoexpress-scripting-chatgpt.zip` from the [releases page](../../../releases), unzip it and copy the `videoexpress-scripting` folder into `~/.agents/skills/` (on Windows, `%USERPROFILE%\.agents\skills\`). dsh and Deep Code both read that folder; dsh picks the skill up without a restart. dsh also reads `~/.dsh/skills/` and, per project, `.dsh/skills/` or `.agents/skills/`. Updates are manual: replace the folder after each release. A copy here wins over the plugin's copy if both are installed.
 
-Browser operation in dsh needs one of its experimental browser providers (for example Chrome DevTools MCP in `attach` mode, which keeps your open tabs and sign-ins); the browser workflow hasn't been tested there yet. Planning and prompt writing need no browser. Step-by-step: [Install in DeepSeek](https://github.com/ratava/wesdev-pp-software-skills/wiki/Install-DeepSeek).
+Browser operation in dsh needs one of its experimental browser providers (for example Chrome DevTools MCP in `attach` mode, which keeps your open tabs and sign-ins); the browser workflow hasn't been tested there yet. Planning and prompt writing need no browser. Step-by-step: [Install in DeepSeek](https://docs.wesdev.com.au/install/deepseek/).
 
 ## Contents
 

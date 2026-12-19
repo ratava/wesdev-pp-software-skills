@@ -4,7 +4,7 @@ A sister skill to [VideoExpress Scripting](../README.md), packaged as a **Claude
 
 ## How it works
 
-1. **Intake:** your story script (or help writing one), the formats (paperback, hardcover, Kindle eBook), trim size and page count, checked against KDP's limits, and the art style: one of the 67 VideoExpress Scripting style sheets, or artwork you supply.
+1. **Intake:** your story script (or help writing one), the formats (paperback, hardcover, Kindle eBook), trim size and page count, checked against KDP's limits, and the art style: one of the 75 VideoExpress Scripting style sheets, or artwork you supply.
 2. **Page plan:** each page's text, layout and a composition that leaves room for the text.
 3. **Bible:** locked character, outfit and location descriptions, and a checked reference sheet for each main character.
 4. **Book pack:** a paste-ready Artistly prompt for every page and both covers, with its Artistly settings (AI Image Designer v6, or Consistent Characters for pages with the main characters).

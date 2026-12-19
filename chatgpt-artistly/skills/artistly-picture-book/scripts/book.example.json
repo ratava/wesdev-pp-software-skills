@@ -92,6 +92,10 @@
     "front": "images/cover-front.png",
     "back": null,
     "back_color": "#F4E9D8",
+    "back_thumb": "images/page-07.png",
+    "back_thumb_box": "under_blurb",
+    "back_thumb_width_in": 4.0,
+    "back_thumb_border_color": "#FFFFFF",
     "spine_color": null,
     "title_box": "top",
     "title_size_pt": 54,
@@ -111,7 +115,7 @@
     "override": null,
     "hardcover": null,
     "status": "approved",
-    "back_alt": "Mia waves from the top of the hill as the red kite floats down towards her."
+    "back_alt": "A small picture of Mia waving from the top of the hill as the red kite floats down towards her, under the blurb."
   },
   "ebook": {
     "long_side_px": 2560,

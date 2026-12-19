@@ -33,7 +33,9 @@ Read first when the user asks Claude to drive app.artistly.ai, and follow it ste
 
 - **Smart Expand**: widen an image to a spread shape or add plain sky for text. Personal Designs → Edit this image → Smart Expand (tool bar icon) → choose the new shape → run, then Export → PNG.
 - **Inpainting**: repaint one area (a stray letter on a sign, an extra finger). Mark the area, describe what should be there, all positive.
-- **AI Upscaler** (Only Upscale): optional; the layout script resamples every image anyway.
+- **AI Upscaler** (Only Upscale): every accepted page and cover, before the build (`artistly.md`, Upscaling the accepted pictures). Import with Choose from Design, select the picture on the canvas, open the upscaler (ruler icon), Upscale; about a minute for a 1024 px picture. Download the result into the book folder, delete the picture from the canvas, and do the next.
+- **eBook cover canvas**: a project at 1600 x 2560, the accepted 9:16 cover upscaled and placed at the full width, centred, Export → PNG (`artistly.md`, eBook cover).
+- **Perfect Text in Image Designer**: turn Enhance Prompt off before every Generate; it switches back on each time the form opens.
 
 ## Building
 

@@ -2,7 +2,7 @@
 name: videoexpress-prompt
 description: Use when the user wants a single VideoExpress image or clip prompt, a one-off shot, an image plus its clip, or help improving one existing prompt. For a multi-clip video, a script, a prompt pack, chaining across clips or operating VideoExpress in the browser, use videoexpress-scripting instead. A question-by-question wizard that writes one paste-ready VideoExpress (VE) 3.5+ prompt or a matched image-and-clip pair, walking through look and style (with links to the Creative mode style catalogue), what happens, dialogue, sound, camera, light and image, and negatives, with the same prompt rules, multishot format, styles, Consistent Character advice and lip-sync methods as the VideoExpress Scripting skill.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
   author: Brent Wesley
 ---
 
@@ -81,7 +81,7 @@ Then: **"What do you want out of this?"**
 ## Step 1: look
 
 What should it look like?
-- **Style.** Link the catalogue so the user can see every style before choosing: [Style catalogue](https://github.com/ratava/wesdev-pp-software-skills/wiki/Styles) (one page and demo clip per style) and the [demo playlist](https://www.youtube.com/playlist?list=PLGPXytdy02o0). Suggest two or three styles from `styles/README.md` that fit the idea (default Cinematic Photoreal), and say whether each is a Create Mode preset or a custom style. Then read that style's sheet.
+- **Style.** Link the catalogue so the user can see every style before choosing: [Style catalogue](https://docs.wesdev.com.au/videoexpress/styles/) (one page and demo clip per style) and the [demo playlist](https://www.youtube.com/playlist?list=PLGPXytdy02o0). Suggest two or three styles from `styles/README.md` that fit the idea (default Cinematic Photoreal), and say whether each is a Create Mode preset or a custom style. Then read that style's sheet.
 - **Aspect ratio:** Landscape 16:9 or Vertical 9:16.
 - **Characters:** who is in it and what they look like (face, hair, build, outfit, signature accessory), written once as a block per `bible.md`. Ask whether they'll use **Consistent Character**, and whether a reference image of the character is already in the library. If not, offer a reference-image prompt (full length, plain grey background) as an extra image prompt; before writing it, ask how big the character is and explain the size guide beside them on the sheet (`bible.md`, reference sheet standard, point 10). If the user brings a reference they made themselves, inspect it against the reference sheet standard before using it, tell them what it misses and why, and ask "Use it as it is" or "Regenerate it" (their own image tool, VE Create Image, or Artistly if they own it) (`bible.md`, References the user brings). Two reference characters maximum (slot 1 and slot 2); Consistent Character off for shots with no characters. Consistent Character works on the image only. If the user wants it used for the clip, or wants a character who isn't in the start image to appear during the clip, run the Consistent Character check in `bible.md` every time: explain, link the [training video](https://youtu.be/CVeYOk7Rkf0), and ask "I am aware, just do it" or "Let's change the approach" before writing the prompt.
 - **Where:** the location, including what is out of frame if the camera will move.

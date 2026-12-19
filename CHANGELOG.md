@@ -4,6 +4,27 @@ Release notes for the skills in this repo. Full notes for each release are on th
 
 Each skill also carries its latest notes in `references/changelog.md`, and offers a short summary of what's new the first time it's used in a conversation.
 
+## 3.1.0: eight new styles, Artistly Picture Book 0.3.0 (2026-12-20)
+
+VideoExpress Scripting 2.8.2, VideoExpress Prompt 1.4.2, Artistly Picture Book 0.3.0, combined plugin 3.1.0.
+
+### New styles (all three skills)
+
+- **Eight new styles, 75 in all.** Four colour siblings of Greyscale Airbrush: Colour Airbrush (glossy full colour, best on vehicles and products), Retro Airbrush (1980s poster: sunset gradients, chrome, palms), Accent Airbrush (black and white with one spot colour) and Pastel Airbrush (soft pastel, picture-book figures). Four surrealist oil-painting styles inspired by Stef Kappel's Artistly work, with her permission: Animal Artisans, Impossible Craft, Monumental Surrealism and Metamorphosis Portrait. Each was tested in VideoExpress and has a demo clip in the [style catalogue](https://docs.wesdev.com.au/videoexpress/styles/) (`styles/`, `styles/README.md`).
+- **Documentation moved** from the GitHub wiki to [docs.wesdev.com.au](https://docs.wesdev.com.au); the skills and READMEs link there.
+
+### Artistly Picture Book 0.3.0
+
+- **Outputs besides KDP.** Intake asks first what to make: a KDP book, a reading PDF (trim size, no bleed, covers included), a print-shop PDF (bleed on every side, spine from `book.json` `print`) or a Word document (the browser builder; each page's text editable over its picture). KDP's rules, costs and languages apply only to KDP.
+- **Translated editions from one `book.json`.** Any value can be a map keyed by language, with the editions in `languages`. Both builders make one edition at a time (Edition language in the page, `--lang` in `build_book.py`), name its files with the language, set the EPUB language, and warn about untranslated text and lettered covers. `kdp.md` covers publishing them as separate KDP books.
+- **EPUB self-check.** `book-builder.html` reads back every EPUB it writes and checks the zip, package metadata, manifest, spine, page markup, viewport, pictures, links and alt text; the report says "EPUB self-check: passed" or lists the problems.
+- **Kindle Previewer.** In Code, the skill checks once for Kindle Previewer, offers KDP's download page, and uses its command line at the build (Windows tested; Mac untested).
+- **Upscale every picture** in Artistly's 6.5 editor before the build; **eBook cover at 9:16** fitted to 1600 x 2560; **Perfect Text with Enhance Prompt off** for lettered titles.
+- **Back-cover picture** (`cover.back_thumb`), placed under the blurb, in the middle or beside the barcode, also on the EPUB's back page.
+- **KDP languages:** KDP's 47 languages and their format limits; the builders warn when a KDP format is built in a language KDP doesn't take, and for right-to-left languages.
+- **Daily limits:** Artistly's daily image and inpainting limits (shared with VideoExpress), with an image estimate per book.
+- **Fixed:** the what's-new question is asked first; PNG transparency is flattened onto white (no dark edges); `build_book.py` reads a relative `font.file` from the book folder, wherever it is run from.
+
 ## 3.0.0: Artistly Picture Book 0.2.0 and the combined plugin (2026-12-18)
 
 Releases now carry one number for the whole repo, the combined plugin's version. Each skill keeps its own version; VideoExpress Scripting stays 2.8.1 and VideoExpress Prompt 1.4.1, unchanged.

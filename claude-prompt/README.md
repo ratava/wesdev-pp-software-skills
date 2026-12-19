@@ -7,7 +7,7 @@ A sister skill to [VideoExpress Scripting](../README.md), packaged as a **Claude
 Claude asks about one aspect of the shot at a time, with a suggested answer each step:
 
 0. What you have already (an image, an image prompt, a clip prompt, or nothing) and what you want out of it
-1. Look: style (with links to the [style catalogue](https://github.com/ratava/wesdev-pp-software-skills/wiki/Styles)), aspect ratio, characters and Consistent Character, location
+1. Look: style (with links to the [style catalogue](https://docs.wesdev.com.au/videoexpress/styles/)), aspect ratio, characters and Consistent Character, location
 2. What happens
 3. Any talking, and what is said
 4. Sound

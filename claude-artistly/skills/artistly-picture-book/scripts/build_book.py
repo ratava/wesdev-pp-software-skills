@@ -8,10 +8,13 @@ Outputs, in the build folder:
   ebook/0001.jpg ...     Kindle Create page images, text included, no bleed
   ebook-cover.jpg        1600 x 2560 eBook cover
   review.pdf             client review copy: picture, heading, text and status per page
+  reading.pdf            the book to read on screen or print at home: trim size, no bleed, covers included
+  print-interior.pdf     for another printer: bleed on every side (book.json "print" settings)
+  print-cover.pdf        wrap cover for another printer, spine from print.spine_in
   report.txt             page count, spine and cover sizes, image resolution, warnings
 
 The browser version, book-builder.html beside this script, needs nothing installed and also
-writes the Kindle EPUB with alt text; this script is for users who have Python.
+writes the Kindle EPUB with alt text and the Word file; this script is for users who have Python.
 
 Needs Python 3.8+ and Pillow. Every page is rendered as one flattened image at
 300 DPI (text included), so the PDFs have no fonts to embed and nothing to flatten.
@@ -19,7 +22,8 @@ Needs Python 3.8+ and Pillow. Every page is rendered as one flattened image at
 Usage:
   python build_book.py book.json                 build everything book.json asks for
   python build_book.py book.json --check         report only, write nothing but report.txt
-  python build_book.py book.json --only review   one output (paperback, hardcover, ebook, review)
+  python build_book.py book.json --only review   one output (paperback, hardcover, ebook, review, reading, print)
+  python build_book.py book.json --lang fr      a translated edition (book.json "languages")
 
 KDP figures (December 2026) are in the KDP dict below; reference: references/kdp.md.
 """
@@ -27,6 +31,7 @@ import argparse
 import io
 import json
 import os
+import re
 import sys
 
 try:
@@ -105,12 +110,15 @@ class Report:
 # ---------------------------------------------------------------- fonts and text
 
 _font_cache = {}
+_font_base = ""  # the book folder: relative font paths are read from there, like image paths
 
 
 def load_font(spec, size_pt, report):
     path = (spec or {}).get("file")
     candidates = [path] if path else FONT_FALLBACKS
     for cand in candidates:
+        if cand and not os.path.isabs(cand) and _font_base:
+            cand = os.path.join(_font_base, cand)
         if cand and os.path.isfile(cand):
             key = (cand, size_pt)
             if key not in _font_cache:
@@ -326,6 +334,13 @@ def open_image(path, base, report, where):
         return None
     img = Image.open(full)
     img.load()
+    # Flatten any transparency onto white (PNG exports from the Artistly editor have
+    # see-through edge pixels); a plain convert("RGB") would keep their dark colour.
+    if img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info):
+        rgba = img.convert("RGBA")
+        flat = Image.new("RGB", rgba.size, (255, 255, 255))
+        flat.paste(rgba, mask=rgba.getchannel("A"))
+        return flat
     return img.convert("RGB")
 
 
@@ -414,6 +429,7 @@ class Book:
         self.tw, self.th = (float(v) for v in cfg["trim"])
         self.font_spec = cfg.get("font", {})
         self.pages = self._expand_pages()
+        self.all_bleed, self.pb = False, KDP["bleed"]   # print-shop pages: bleed on every side
 
     def _expand_pages(self):
         """Flatten the page list: a spread becomes two printed pages."""
@@ -447,9 +463,14 @@ class Book:
 
     # page geometry (pixels), for printed page n (1-based)
     def page_size(self):
+        if self.all_bleed:
+            return px(self.tw + 2 * self.pb), px(self.th + 2 * self.pb)
         return px(self.tw + KDP["bleed"]), px(self.th + 2 * KDP["bleed"])
 
     def trim_box(self, n):
+        if self.all_bleed:
+            b = px(self.pb)
+            return b, b, b + px(self.tw), b + px(self.th)
         x = 0 if n % 2 == 1 else px(KDP["bleed"])
         y = px(KDP["bleed"])
         return x, y, x + px(self.tw), y + px(self.th)
@@ -478,7 +499,7 @@ class Book:
             key = ("spread", p["_entry"])
             if key not in cache:
                 src = open_image(p["image"], self.base, self.report, where)
-                spread_size = (2 * px(self.tw) + 2 * px(KDP["bleed"]), size[1])
+                spread_size = (2 * px(self.tw) + 2 * px(self.pb if self.all_bleed else KDP["bleed"]), size[1])
                 cache[key] = cover_fit(src, spread_size, self.report,
                                        "pages %d-%d %s" % (n, n + 1, os.path.basename(p["image"])),
                                        self.sharpen) if src else None
@@ -632,7 +653,7 @@ class Book:
         os.makedirs(folder, exist_ok=True)
         long_side = int(self.cfg.get("ebook", {}).get("long_side_px", 2560))
         cache = {}
-        printed = os.path.isfile(os.path.join(os.path.dirname(folder), "interior.pdf"))
+        printed = any(n.startswith("interior") and n.endswith(".pdf") for n in os.listdir(os.path.dirname(folder) or "."))
         self.report.quiet = printed  # image lines were already reported for the print pages
         for n in range(1, self.count + 1):
             p = self.pages[n - 1]
@@ -726,13 +747,16 @@ class Book:
         bw, bh = KDP["barcode"]
         bbox = (px(safe), px(safe), sx0 - px(hinge + (0 if hinge else KDP["cover_safe"])),
                 H - px(safe) - px(bh + KDP["barcode_inset"]) - px(0.2))
+        placed = None
         if c.get("blurb"):
             bfont = load_font(c.get("blurb_font", self.font_spec), float(c.get("blurb_size_pt", 14)), self.report)
-            draw_text_block(img, bbox, c["blurb"], bfont,
-                            {"text_box": "top", "align": c.get("blurb_align", "left"),
-                             "text_color": c.get("blurb_color", "#1f1f1f"), "line_spacing": 1.35,
-                             "band": c.get("blurb_band", False), "band_color": c.get("blurb_band_color")},
-                            self.report, "back cover blurb")
+            placed = draw_text_block(img, bbox, c["blurb"], bfont,
+                                     {"text_box": "top", "align": c.get("blurb_align", "left"),
+                                      "text_color": c.get("blurb_color", "#1f1f1f"), "line_spacing": 1.35,
+                                      "band": c.get("blurb_band", False), "band_color": c.get("blurb_band_color")},
+                                     self.report, "back cover blurb")
+        if c.get("back_thumb"):
+            self.draw_back_thumb(img, bbox, placed, H - px(safe))
         if spine_text and (sx1 - sx0) > px(2 * KDP["spine_text_inset"] + 0.1):
             strip_h = (sx1 - sx0) - px(2 * KDP["spine_text_inset"])
             label = "%s   %s" % (self.cfg.get("title", ""), self.cfg.get("author", ""))
@@ -746,9 +770,102 @@ class Book:
             img.paste(strip, (sx0 + px(KDP["spine_text_inset"]), px(safe)))
         elif not spine_text:
             self.report.add("Spine: plain colour (spine text needs %d pages or more)" % KDP["spine_text_min_pages"])
-        writer = PdfWriter(path)
-        writer.add_page(img, w_in, h_in, quality, cmyk)
+        if path:
+            writer = PdfWriter(path)
+            writer.add_page(img, w_in, h_in, quality, cmyk)
+            writer.close()
+        return img
+
+
+    def cover_panels(self):
+        """The front and back covers cut to the trim, from the paperback wrap (title, blurb and thumbnail set in)."""
+        paper = self.cfg.get("paper", "premium-color")
+        spine = self.count * KDP["spine_per_page"].get(paper, 0.002347)
+        b = KDP["bleed"]
+        quiet, self.report.quiet = self.report.quiet, True
+        wrap = self._wrap_cover(None, 92, False, 2 * b + 2 * self.tw + spine, 2 * b + self.th, spine, edge=b,
+                                safe=b + KDP["cover_safe"], hinge=0.0, spine_text=self.count >= KDP["spine_text_min_pages"])
+        self.report.quiet = quiet
+        w, h, bp = px(self.tw), px(self.th), px(b)
+        return (wrap.crop((wrap.size[0] - bp - w, bp, wrap.size[0] - bp, bp + h)), wrap.crop((bp, bp, bp + w, bp + h)))
+
+    def build_reading(self, path, quality):
+        """One PDF to read on screen or print at home: trim-size pages, no bleed, covers included, blank pages left out."""
+        front, back = self.cover_panels()
+        writer, cache, n2 = PdfWriter(path), {}, 0
+        writer.add_page(front, self.tw, self.th, quality)
+        for n in range(1, self.count + 1):
+            if self.pages[n - 1].get("kind") == "blank":
+                continue
+            writer.add_page(self.render_page(n, cache).crop(self.trim_box(n)), self.tw, self.th, quality)
+            n2 += 1
+        writer.add_page(back, self.tw, self.th, quality)
         writer.close()
+        self.report.add("Reading PDF: %d pages at %g x %g in (covers included, no bleed, blank pages left out)"
+                        % (n2 + 2, self.tw, self.th))
+
+    def build_print(self, interior_path, cover_path, quality, cmyk):
+        """Print-shop files: bleed on every side and the spine from the printer's own specs (book.json "print")."""
+        pr = self.cfg.get("print", {})
+        pb = float(pr.get("bleed_in", 0.125))
+        self.all_bleed, self.pb = True, pb
+        w_in, h_in = self.tw + 2 * pb, self.th + 2 * pb
+        try:
+            writer, cache = PdfWriter(interior_path), {}
+            for n in range(1, self.count + 1):
+                writer.add_page(self.render_page(n, cache), w_in, h_in, quality)
+            writer.close()
+        finally:
+            self.all_bleed, self.pb = False, KDP["bleed"]
+        self.report.add("Print-shop interior: %d pages at %.3f x %.3f in (trim %g x %g plus %g in bleed on every side)"
+                        % (self.count, w_in, h_in, self.tw, self.th, pb))
+        paper = self.cfg.get("paper", "premium-color")
+        spine = float(pr["spine_in"]) if "spine_in" in pr else self.count * KDP["spine_per_page"].get(paper, 0.002347)
+        if pr.get("cover", True) is not False:
+            cw, ch = 2 * self.tw + spine + 2 * pb, self.th + 2 * pb
+            spine_text = bool(pr["spine_text"]) if "spine_text" in pr else self.count >= KDP["spine_text_min_pages"]
+            self._wrap_cover(cover_path, quality, cmyk, cw, ch, spine, edge=pb, safe=pb + KDP["cover_safe"],
+                             hinge=0.0, spine_text=spine_text)
+            self.report.add("Print-shop cover: %.4f x %.4f in, spine %.4f in %s" % (
+                cw, ch, spine, "(from print.spine_in)" if "spine_in" in pr
+                else "(estimated from KDP's paper; set print.spine_in from the printer's calculator)"))
+        if "spine_in" not in pr or "bleed_in" not in pr:
+            self.report.warn("print-shop files: check the bleed and spine width against the printer's own "
+                             "specifications and set print.bleed_in and print.spine_in in book.json")
+
+    def draw_back_thumb(self, img, bbox, placed, bottom):
+        """A small picture on the back cover (a page from inside or a vignette), fitted whole, never cropped.
+        back_thumb_box: "under_blurb" (default, centred below the blurb), "middle" (centred in the space
+        below the blurb) or "bottom-left" (level with the barcode, which sits at the lower right)."""
+        c = self.cfg.get("cover", {})
+        thumb = open_image(c["back_thumb"], self.base, self.report, "back cover thumbnail")
+        if not thumb:
+            return
+        x0, y0, x1, y1 = bbox
+        gap, pos = px(0.3), c.get("back_thumb_box", "under_blurb")
+        top = placed[0] + placed[1] + gap if placed else y0
+        aspect = thumb.size[0] / thumb.size[1]
+        max_w, max_h = x1 - x0, (bottom if pos == "bottom-left" else y1) - top
+        if pos == "bottom-left":
+            max_w = min(max_w, x1 - x0 - px(KDP["barcode"][0] + 0.25))
+        w = px(float(c["back_thumb_width_in"])) if c.get("back_thumb_width_in") else round(max_w * 0.6)
+        w = min(w, max_w, round(max_h * aspect))
+        h = round(w / aspect)
+        if w < px(1) or h < px(1):
+            self.report.warn("back cover thumbnail skipped: no room below the blurb "
+                             "(shorten the blurb or set back_thumb_width_in)")
+            return
+        x, y = round(x0 + (x1 - x0 - w) / 2), top
+        if pos == "middle":
+            y = round(top + (y1 - top - h) / 2)
+        if pos == "bottom-left":
+            x, y = x0, bottom - h
+        pic = cover_fit(thumb, (w, h), self.report, "back cover thumbnail", self.sharpen)
+        if c.get("back_thumb_border_color"):
+            bw = px(0.04)
+            ImageDraw.Draw(img).rectangle([x - bw, y - bw, x + w + bw - 1, y + h + bw - 1],
+                                          fill=colour(c["back_thumb_border_color"], "#FFFFFF"))
+        img.paste(pic, (x, y))
 
     def build_ebook_cover(self, path, quality):
         c = self.cfg.get("cover", {})
@@ -787,8 +904,8 @@ class Book:
 
 # ---------------------------------------------------------------- main
 
-def validate(cfg, book, report):
-    formats = cfg.get("formats", ["paperback", "ebook"])
+def validate(cfg, book, report, formats=None):
+    formats = formats or cfg.get("formats", ["paperback", "ebook"])
     trim = (book.tw, book.th)
     offered = TRIMS.get(trim)
     report.add("Book: %s by %s" % (cfg.get("title", "?"), cfg.get("author", "?")))
@@ -813,27 +930,122 @@ def validate(cfg, book, report):
     return formats
 
 
+# KDP's supported languages (kdp.amazon.com/help/topic/G200673300, December 2026) and the formats each allows.
+KDP_LANGS_ALL = {"af", "gsw", "eu", "nb", "br", "ca", "kw", "co", "da", "nl", "frs", "en", "fi", "fr", "fy", "gl", "de",
+                 "is", "ga", "it", "la", "lb", "gv", "frr", "no", "nn", "pt", "pro", "rm", "sco", "gd", "es", "sv",
+                 "cy", "he"}
+KDP_LANGS_EBOOK_ONLY = {"ar", "zh", "gu", "hi", "ml", "mr", "fa", "ta"}
+KDP_LANGS_PRINT_ONLY = {"pl", "uk", "yi"}
+RTL_LANGS = {"ar", "he", "fa", "yi"}
+
+
+def check_kdp_language(lang, formats, report):
+    code = (lang or "en").split("-")[0].lower()
+    if code in RTL_LANGS:
+        report.warn("%s is written right to left; this builder lays out left-to-right books only" % lang)
+    kdp = [f for f in ("paperback", "hardcover", "ebook") if f in formats]
+    if not kdp:
+        return
+    known = KDP_LANGS_ALL | KDP_LANGS_EBOOK_ONLY | KDP_LANGS_PRINT_ONLY | {"ja"}
+    if code not in known:
+        report.warn("KDP doesn't list %s as a supported language (references/kdp.md, Languages)" % lang)
+        return
+    for f in kdp:
+        if f == "ebook" and code in KDP_LANGS_PRINT_ONLY:
+            report.warn("KDP publishes %s as paperback and hardcover only, not as a Kindle eBook" % lang)
+        elif f in ("paperback", "hardcover") and code in KDP_LANGS_EBOOK_ONLY:
+            report.warn("KDP publishes %s as a Kindle eBook only, not in print" % lang)
+        elif f == "hardcover" and code == "ja":
+            report.warn("KDP doesn't offer hardcover in Japanese")
+    if code == "zh" and "ebook" in kdp and not re.search(r"(?i)-(hant|tw|hk|mo)($|-)", lang or ""):
+        report.warn("KDP supports Chinese eBooks in Traditional Chinese only")
+
+
+TEXT_KEYS = {"title", "subtitle", "text", "heading", "alt", "alt_continued", "blurb", "back_alt", "toc"}
+
+
+def book_languages(cfg):
+    src = cfg.get("language") or "en"
+    langs = list(cfg.get("languages") or [src])
+    if src not in langs:
+        langs.insert(0, src)
+    return langs
+
+
+def localise(cfg, lang, report):
+    """Translated editions: any value in book.json may be a map keyed by language ("en", "fr") listed in
+    "languages". Pick one language throughout, so the rest of the builder sees plain values."""
+    src = cfg.get("language") or "en"
+    langs, missing = set(book_languages(cfg)), []
+
+    def is_map(v):
+        return isinstance(v, dict) and v and all(k in langs for k in v)
+
+    def walk(v, path):
+        if isinstance(v, list):
+            return [walk(x, "%s[%d]" % (path, i)) for i, x in enumerate(v)]
+        if is_map(v):
+            if v.get(lang) not in (None, ""):
+                return v[lang]
+            if lang != src:
+                missing.append(path)
+            return v[src] if src in v else next(iter(v.values()))
+        if isinstance(v, dict):
+            return {k: (x if k == "languages" else walk(x, "%s.%s" % (path, k) if path else k)) for k, x in v.items()}
+        if lang != src and isinstance(v, str) and v.strip() and re.sub(r"\[\d+\]$", "", path.split(".")[-1]) in TEXT_KEYS:
+            missing.append(path)
+        return v
+
+    out = walk(cfg, "")
+    out["language"], out["source_language"] = lang, src
+    rc = cfg.get("cover", {})
+    if lang != src and (rc.get("title_box") or "top") == "none":
+        for key, v in (("cover.front", rc.get("front")), ("ebook.cover", cfg.get("ebook", {}).get("cover"))):
+            if v and not (is_map(v) and v.get(lang)):
+                missing.append("%s (the title is lettered into the art: make a %s cover)" % (key, lang))
+    if missing:
+        report.warn("%s: no translation for %d item(s), %s used instead: %s%s" % (
+            lang, len(missing), src, ", ".join(missing[:12]), ", ..." if len(missing) > 12 else ""))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("book", help="path to book.json")
     ap.add_argument("--out", help="build folder (default: build/ beside book.json)")
-    ap.add_argument("--only", help="comma list: paperback, hardcover, ebook, review")
+    ap.add_argument("--only", help="comma list: paperback, hardcover, ebook, review, reading, print")
     ap.add_argument("--check", action="store_true", help="report only")
     ap.add_argument("--cmyk-cover", action="store_true", help="write print covers in CMYK")
     ap.add_argument("--no-sharpen", action="store_true", help="no sharpening after upscaling")
     ap.add_argument("--quality", type=int, default=92, help="JPEG quality inside the PDFs (default 92)")
+    ap.add_argument("--lang", help="edition language from book.json's languages (default: its language)")
     args = ap.parse_args(argv)
 
     with open(args.book, encoding="utf-8") as f:
-        cfg = json.load(f)
+        raw = json.load(f)
     base = os.path.dirname(os.path.abspath(args.book))
+    global _font_base
+    _font_base = base
     out = args.out or os.path.join(base, "build")
     os.makedirs(out, exist_ok=True)
     report = Report()
+    src_lang = raw.get("language") or "en"
+    lang = args.lang or src_lang
+    if lang not in book_languages(raw):
+        ap.error('language "%s" is not in book.json\'s languages' % lang)
+    cfg = localise(raw, lang, report)
+    sfx = "" if lang == src_lang else "-" + lang
+
+    def nm(name):
+        stem, ext = os.path.splitext(name)
+        return stem + sfx + ext
+
+    if len(book_languages(raw)) > 1:
+        report.add("Language: %s%s" % (lang, " (translated edition; files end in %s)" % sfx if sfx else " (the source language)"))
     book = Book(cfg, base, report, sharpen=not args.no_sharpen)
-    formats = validate(cfg, book, report)
-    if args.only:
-        formats = [f.strip() for f in args.only.split(",")]
+    only = [f.strip() for f in args.only.split(",")] if args.only else None
+    formats = validate(cfg, book, report, only)
+    check_kdp_language(lang, formats, report)
 
     if args.check:
         paper = cfg.get("paper", "premium-color")
@@ -848,26 +1060,32 @@ def main(argv=None):
         report.add("")
         report.add("Images (resolution before resampling to 300 DPI):")
         if "paperback" in formats or "hardcover" in formats:
-            book.build_interior(os.path.join(out, "interior.pdf"), args.quality)
-            report.add("Interior: interior.pdf")
+            book.build_interior(os.path.join(out, nm("interior.pdf")), args.quality)
+            report.add("Interior: " + nm("interior.pdf"))
         if "paperback" in formats:
-            book.build_paperback_cover(os.path.join(out, "cover-paperback.pdf"), args.quality, args.cmyk_cover)
+            book.build_paperback_cover(os.path.join(out, nm("cover-paperback.pdf")), args.quality, args.cmyk_cover)
         if "hardcover" in formats:
-            book.build_hardcover_cover(os.path.join(out, "cover-hardcover.pdf"), args.quality, args.cmyk_cover)
+            book.build_hardcover_cover(os.path.join(out, nm("cover-hardcover.pdf")), args.quality, args.cmyk_cover)
+        if "reading" in formats:
+            book.build_reading(os.path.join(out, nm("reading.pdf")), args.quality)
+        if "print" in formats:
+            book.build_print(os.path.join(out, nm("print-interior.pdf")), os.path.join(out, nm("print-cover.pdf")),
+                             args.quality, args.cmyk_cover)
         if "review" in formats:
             book.report.quiet = True
-            book.build_review(os.path.join(out, "review.pdf"), min(args.quality, 85))
+            book.build_review(os.path.join(out, nm("review.pdf")), min(args.quality, 85))
             book.report.quiet = False
-            report.add("Review copy: review.pdf (for the client's sign-off; not for upload)")
+            report.add("Review copy: %s (for the client's sign-off; not for upload)" % nm("review.pdf"))
         if "ebook" in formats:
-            book.build_ebook(os.path.join(out, "ebook"), os.path.join(out, "ebook-cover.jpg"), args.quality)
-            report.add("eBook: ebook/ pages and ebook-cover.jpg")
+            book.build_ebook(os.path.join(out, "ebook" + sfx), os.path.join(out, nm("ebook-cover.jpg")), args.quality)
+            report.add("eBook: ebook%s/ pages and %s" % (sfx, nm("ebook-cover.jpg")))
         report.add("")
-        report.add("Before upload: check the cover size against https://kdp.amazon.com/en_US/cover-calculator "
-                   "and look at every page in KDP's Previewer.")
+        if any(f in formats for f in ("paperback", "hardcover", "ebook")):
+            report.add("Before upload: check the cover size against https://kdp.amazon.com/en_US/cover-calculator "
+                       "and look at every page in KDP's Previewer.")
 
     text = report.text()
-    with open(os.path.join(out, "report.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out, nm("report.txt")), "w", encoding="utf-8") as f:
         f.write(text)
     print(text)
     return 1 if any("not found" in w for w in report.warnings) and not args.check else 0

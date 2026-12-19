@@ -14,8 +14,18 @@ App: https://app.artistly.ai. Top bar: Dashboard, Create Design, My Purchases. C
 | **Consistent Characters** | tool bar → Consistent Characters (Train Your Own AI) (app.artistly.ai/ai/consistent-characters) | Every page with a main character. Three categories: **Realistic Images** (photos of one real person), **3d & 2d Style Images** (one uploaded character; Artistly notes it "works best with 3D-style, illustrated, or animated characters") and **Multi-consistent Characters** (Character 1 and Character 2). Each takes an upload or a pick from the library, an aspect ratio and a prompt. There is no quantity or visibility setting: each Generate makes one image and jumps to Personal Designs, and Back returns to an empty form, so each candidate means picking the category, the sheet and pasting the prompt again. |
 | **AI Art Illustrator** | tool bar → AI Art Illustrator (app.artistly.ai/ai/ai-illustrator) | About 80 preset styles (Children's Book Style, Storybook Illustration, Watercolor Style, Pixar Style, Clay Style and more), then a prompt, Dimensions (the same aspect ratios) and quantity. The alternative when a style sheet names an **Artistly match**. |
 | **AI Storybook Studio** | tool bar (app.artistly.ai/ai/ai-storybook-studio) | Artistly's own book makers (Idea To Illustrated Book, Script To Storybook, Multi-Character Storybook and more). They choose their own layout and text, so this skill doesn't use them; mention them only if the user asks. |
-| **Image editor** | Personal Designs → Edit this image (editor.artistly.ai) | **Smart Expand** (outpainting: widen an accepted image to a spread or to bleed shape), **Inpainting** (repaint one area), **AI Upscaler**, AI Stylizer, Custom Consistent Character, Text Editor, Export (PNG or JPG). |
+| **Perfect Text in Image Designer** | v6 designer → the Perfect Text in Image Designer category | Covers and any picture with wanted lettering (Lettering in the art). Fields: prompt, an **Enhance Prompt** toggle above it, aspect ratio, folder and visibility; no quality or quantity setting, so one image per Generate. |
+| **Image editor** (Artistly 6.5) | Create Design → Advanced AI Image Designer → Start Creating (a new project at any canvas size), or Personal Designs → Edit this image (editor.artistly.ai) | **AI Upscaler** (every accepted picture, before the build: Upscaling the accepted pictures), the **eBook cover canvas** (1600 x 2560), **Smart Expand** (outpainting: widen an accepted image to a spread or to bleed shape), **Inpainting** (repaint one area), AI Stylizer, Custom Consistent Character, Text Editor, Export (PNG or JPG). Its own image generator (the AI Designer panel) is for product and photorealistic images: don't make book pictures with it. |
 | **Personal Designs** | tool bar (app.artistly.ai/personal-designs) | Every generated image, filterable by tool and folder; Download Image on each tile. Artistly keeps personal designs for **one year**: download every accepted page into the book folder as soon as it's accepted. |
+
+**Daily generation limits.** Artistly's plan sets a daily allowance, shared with VideoExpress on the same account (December 2026, from the skill's author):
+
+| Plan | AI images a day | Inpainting a day | Also |
+|---|---|---|---|
+| Basic (Commercial) | 600 | 15 | 100 AI video generations and 30 timeline exports (up to 5 minutes) a day |
+| All-Access | 900 | not stated | 300 AI video generations, 5 generations running at once, 60 timeline exports (up to 10 minutes) a day |
+
+Estimate the book's images at intake: about 6 per illustrated page (4 candidates and a re-roll of 2), plus the style test (4 to 8), each reference sheet (4), the covers (8 to 12, more with a lettered title) and the back-cover vignette (4). A 32-page book is about 220 images; a 40-page book about 270. That fits one day's allowance on either plan, but not alongside a heavy VideoExpress day, and a book with many re-rolls, two-character pages made one image at a time, or translated covers can run over. Inpainting runs out first: 15 a day on Basic. Whether upscales and the editor's tools count against the image allowance is **untested**. Running over doesn't stop the book: the rest is made the next day. Tell the user the estimate and plan the pages over two or more days when it is close.
 
 **Visibility: Private.** The v6 designer's Settings has a Public or Private visibility choice. Set **Private** for every page of an unpublished book, and tell the user once why (public designs can appear in Community Designs).
 
@@ -25,7 +35,7 @@ App: https://app.artistly.ai. Top bar: Dashboard, Create Design, My Purchases. C
 
 Artistly's sizes (pixels): 1:1 1024x1024, 16:9 1344x768, 21:9 1536x640, 3:2 1216x832, 2:3 832x1216, 4:5 896x1088, 5:4 1088x896, 3:4 896x1152, 4:3 1152x896, 9:16 768x1344, 9:21 640x1536.
 
-Pick the ratio closest to the page **with bleed** (`kdp.md`); the layout script crops the small difference from the edges, so keep faces, hands and key objects away from the outer 5% of the frame.
+Pick the ratio closest to the page **with bleed** (`kdp.md`); the layout script crops the small difference from the edges, so keep faces, hands and key objects away from the outer 5% of the frame. Never pick a longer or larger ratio to get more pixels: the crop throws the extra away (a 9:16 image on a square page keeps 58% of the picture), and the upscaler gives the resolution. The eBook cover is the one exception, made at 9:16 (eBook cover).
 
 | Trim (inches) | Page with bleed | Artistly ratio | Spread (two pages with bleed) | Spread ratio |
 |---|---|---|---|---|
@@ -37,7 +47,15 @@ Pick the ratio closest to the page **with bleed** (`kdp.md`); the layout script 
 | 8.25 x 11 (hardcover portrait) | 8.375 x 11.25 | 3:4 | 16.75 x 11.25 | 3:2 |
 | 7 x 10 (paperback or hardcover) | 7.125 x 10.25 | 2:3 | 14.25 x 10.25 | 4:3 |
 
-**Resolution.** Artistly's largest side is 1344 to 1536 px. A full-bleed 8.5 x 8.5 page at KDP's 300 DPI needs about 2590 x 2625 px, so the layout script resamples every image up (about 2.5 times for a square page; more for a spread, which spreads the same pixels over twice the width). Resampled art prints softer than native 300 DPI. Tell the user this at intake; the build report gives each image's effective resolution before upscaling. Painterly, textured styles (watercolour, gouache, crayon, pencil) hide it best; fine-line and flat-vector styles show it most. Spreads are the softest; use them for a few big moments, not every page.
+**Resolution: upscale every accepted picture.** Artistly's largest side is 1344 to 1536 px, and a full-bleed 8.5 x 8.5 page at KDP's 300 DPI needs about 2590 x 2625 px. Left as they are, the layout script resamples every picture up about 2.5 times and they print soft (the build report marks them "soft"). The Artistly 6.5 editor's **AI Upscaler** fixes this and sharpens pen lines and lettering: in the first test (December 2026), five 1024 px pages and covers came back at 4096 x 4096, 468 DPI before resampling in the build report, each the same picture with crisper edges, about a minute each. A 9:16 picture came back at 2340 x 4096. Upscale every accepted page and cover before the build (below) and point `book.json` at the upscaled files. Spreads need more than 4096 px across: the user upscaled a 16:9 spread on a 5180 x 2960 canvas for 300 DPI (one test).
+
+### Upscaling the accepted pictures
+
+1. Put the book's accepted pictures in one Personal Designs folder (Manage folders, then Bulk Move), so they're easy to find.
+2. Create Design → **Advanced AI Image Designer** → Start Creating: a project at a custom size. For a page any size works (the upscaler's result doesn't depend on it); for a spread, set the canvas to the spread's print size at 300 DPI.
+3. **Choose from Design**, tick the picture, Import Selected. Open the **AI Upscaler** (the ruler icon in the tool bar), keep **Only Upscale**, press **Upscale**. A 1024 px picture takes about a minute; a large spread takes a few.
+4. The result appears in the panel. Click it to place it on the canvas, then Export → PNG (the export is the canvas size, so set the canvas to the result's size, or the spread's size), and save it into the book folder under the page's file name.
+5. Delete the picture from the canvas and repeat for the next. Check each result against its original at full size: the same picture, nothing added.
 
 ## Styles in Artistly
 
@@ -69,8 +87,20 @@ Users often bring artwork: an earlier book, a character drawing, a page from an 
 The layout script sets all story text. Lettering inside the picture is for the few places the user wants it: a decorative cover title, a name on an envelope, a shop sign that matters to the story.
 - Spell the words out in the image prompt, say how they're lettered ("in large curling gold letters across the top"), and keep them short: a title and an author name, or a few words.
 - Check every candidate letter by letter at full size, the author's name included. A single wrong letter is a regeneration, an Inpainting fix, or a switch to script-set lettering.
-- Artistly's **Perfect Text in Image Designer** (a v6 category) letters short text well. In the first book, five short handwritten lines on a gift tag (17 words: "To Grace, / from Santa and Jesus / P.S. This bike has a little magic. / Ring my bell / when you are scared.") came out letter-perfect on the first image, in the book's pencil-and-watercolour style. Its form has a prompt, aspect ratio, folder and visibility, but no quality or quantity setting: one image per Generate. Write the words in quotes with the line breaks shown (" / "), say how they're lettered and that every letter is clearly readable. One test so far: still check every letter. A lettered cover title is **untested** with it.
+- Artistly's **Perfect Text in Image Designer** (a v6 category) letters best. In the first book, five short handwritten lines on a gift tag (17 words: "To Grace, / from Santa and Jesus / P.S. This bike has a little magic. / Ring my bell / when you are scared.") came out letter-perfect on the first image. In a cover test (December 2026) with Enhance Prompt off, the title and author were letter-perfect in 3 of 3 and drawn in the colour asked for; v6 Create From Prompt, from the same prompt, spelled the author's name wrong in 2 of 4 and never used the title colour asked for. Its pictures drifted further from the book's v6 look (softer fur, a different nest), so use it where lettering matters most, chiefly covers, and compare it with the pages. One image per Generate. Write the words in quotes with the line breaks shown (" / "), say how they're lettered and that every letter is clearly readable, and still check every letter.
+- **Turn Enhance Prompt off** in Perfect Text in Image Designer before every Generate: it is on by default and switches back on each time the form opens. With it on, Artistly rewrote a 2,278-character cover prompt to 1,262 characters, keeping the title and layout but cutting most of the bible block (snout, ears, paws, scarf wrapping, nest placement, figure size) and half the look line, and the picture drifted with it. Personal Designs → Display image info shows the prompt actually used.
+- **Translated editions** with a lettered cover need a new cover per language (`kdp.md`, Translated editions): the same English image prompt with only the quoted title and any lettered words changed, made in Perfect Text in Image Designer with Enhance Prompt off, and checked letter by letter, accents included.
 - Everything else in the picture that could carry text stays blank or patterned.
+
+## eBook cover
+
+KDP wants the eBook cover at 1600 x 2560 (a 1.6 ratio, `kdp.md`). No Artistly ratio is 1.6, so make it at **9:16** (768 x 1344, a 1.75 ratio) and fit it to a 1600 x 2560 canvas at full width, which trims about 4.3% from the top and the bottom (57 px of 1344 each). 9:16 loses 8.6% of the picture; 9:21 would lose a third of it (2:3 trims the sides instead, untested). Tested December 2026.
+
+- **Describe the top and bottom strips as part of the scene**, and place the title and the author's name a little in from them: "the drawing running right out to every edge of the picture. At the top, open white winter sky with a few snowflakes ... fills the space above the title. The title ... starting about one tenth of the way down from the top of the picture ... Below Moss, smooth snow ... down to the bottom of the picture. The name ... ending about one tenth of the way up from the bottom of the picture, with more smooth snow below it." In 4 of 4 v6 and 3 of 3 Perfect Text images only snow and snowflakes lay beyond the trim, with no frame.
+- **Never ask for a band, border or margin of plain paper**: "a narrow band of plain empty white paper runs along the very top edge and another along the very bottom edge" drew the picture as a white card on a grey surround (about 100 px top and bottom) in 4 of 4.
+- **Generator**: Perfect Text in Image Designer with Enhance Prompt off for the best lettering, or v6 Create From Prompt (4 per run) for the closest match to the pages. Check every letter either way.
+- **Check each candidate against the trim lines** (57 px and 1287 px down a 1344 px image): the title, the name and the character inside them.
+- **Make it up in the 6.5 editor**: a project at 1600 x 2560; the accepted picture imported and upscaled (AI Upscaler, Only Upscale: 2340 x 4096), placed at the full 1600 width and centred; Export → PNG. Set it as `ebook.cover` in `book.json`. The export leaves the canvas background and its outermost pixels see-through; the book builder fills them with white.
 
 ## Consistent Characters in Artistly
 
@@ -100,7 +130,7 @@ The layout script sets all story text. Lettering inside the picture is for the f
   - **How to write it**: design the two characters to differ in face shape, hair colour and outfit colours; give each a placement in the frame ("Mia on the left of the bench") before both bible blocks; end with a sentence that names each by side and colours ("Mia in yellow and navy on the left and Tom in green stripes and blue boots on the right"). Two characters that look alike (siblings, twins, similar clothes) are untested and likely to swap features.
   - When a detail misses every time, as Tom's fringe did, write the bible the way Artistly draws it after the user agrees (the same rule as the hair clip in the failures table).
 - **The reference sheet standard applies** (`bible.md`, The reference sheet standard): one character alone, full body, plain light grey background, calm pose, closed mouth, no small text or logos, every bible detail visible, a size prop where it helps. Build the first sheet with v6 Create From Prompt, Consistent Characters off.
-- **Advanced AI Image Designer** can't edit an uploaded image with a prompt (no image-to-image detail fixes), and its trained custom consistent character changed the image drastically. Don't route a book through it.
+- **Advanced AI Image Designer** can't edit an uploaded image with a prompt (no image-to-image detail fixes), and its trained custom consistent character changed the image drastically. Its image generator is for product and photorealistic images: in a cover test it left the title out of one of 2 images and ignored most of the bible in both. Use its editor for the upscaler and the eBook cover canvas only.
 
 ## How the shared references apply
 
@@ -112,7 +142,7 @@ The layout script sets all story text. Lettering inside the picture is for the f
 | Reference Photo 2 for an empty location, to hold a set's layout | No equivalent. A location holds from its block, pasted word for word, and from keeping each location's camera angle similar from page to page. |
 | Turn Consistent Character off for images with no characters | Use v6 Create From Prompt for those pages |
 | My AI Images, the media library | Personal Designs, or Choose from library in an upload box |
-| Automatically enhance my image prompt | No equivalent known; leave Mirror Magic off (untested) |
+| Automatically enhance my image prompt | Perfect Text in Image Designer's Enhance Prompt toggle: turn it off (Lettering in the art). Leave Mirror Magic off (untested). |
 | Clip, video prompt, multishot, [ACTION], [CAMERA], [PRODUCTION SOUND], [NEGATIVES], chaining, lip-sync, motion | Don't apply. A picture book is stills only, and image prompts never carry [NEGATIVES]. |
 | A location block's out-of-frame sentence (video prompts only) | Leave it out of every Artistly prompt: Artistly draws what the prompt names. |
 | Lettering held from the start image; a sign's wording named large in the image prompt | The image-prompt half applies to wanted lettering (Lettering in the art); story text is always set by the layout script. |
@@ -124,7 +154,8 @@ The layout script sets all story text. Lettering inside the picture is for the f
 | Failure | Cause | Fix |
 |---|---|---|
 | Stray letters or words appear in the picture | A sign, book, banner or packet named without saying it's blank | Describe it as blank or patterned; regenerate, or Inpainting over the area. Wanted lettering: see Lettering in the art. |
-| A lettered cover title is misspelled | Long or unusual words; Artistly invents letters | Re-roll, Inpainting on the word, Perfect Text in Image Designer, or set the title with the layout script instead. |
+| A lettered cover title is misspelled | Long or unusual words; Artistly invents letters. v6 spelled the author "Brent Wessley" in 2 of 4 | Perfect Text in Image Designer with Enhance Prompt off (letter-perfect in 3 of 3), re-roll, Inpainting on the word, or set the title with the layout script instead. |
+| The picture comes out as a card or page on a grey or dark surround | Asking for a band, border or margin of plain paper at the edges (4 of 4), or calling a spot illustration a "page" | Describe the edges as part of the scene (sky, snow, ground) running out to every edge (eBook cover). |
 | A part of the picture the text needs is busy | The prompt didn't name the text area as calm and plain | Name the text area in the composition ("the upper third is open pale sky"); regenerate, or Smart Expand to add plain space on that side. |
 | A face or hand lost in the gutter or cut at the trim | Key subject placed at the centre of a spread or at the frame's edge | Keep faces and hands a third of the way in from each side of a spread and out of the outer 5% (`page-plan.md`). |
 | The character's face or outfit changes on one page | Page made without Consistent Characters, or the bible block paraphrased | Consistent Characters with the checked sheet; paste the block word for word. |

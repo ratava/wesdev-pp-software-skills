@@ -4,7 +4,7 @@ VideoExpress Creative mode offers preset styles (Create Mode) and renders custom
 
 ## Index
 
-Demo clips: every style has a ten-second test clip (title held, then one beat). Playlist: https://www.youtube.com/playlist?list=PLGPXytdy02o0 · Master reel, existing presets: https://youtu.be/FGaEioxNt3Y · Master reel, v2.2 new styles: https://youtu.be/HKx2000WEyc
+Demo clips: every style has a ten-second test clip (title held, then one beat). Playlist: https://www.youtube.com/playlist?list=PLGPXytdy02o0 · Master reel, existing presets: https://youtu.be/FGaEioxNt3Y · Master reel, v2.2 new styles: https://youtu.be/HKx2000WEyc · Stef Kappel surrealist collection: https://www.youtube.com/playlist?list=PLAvcOLtfZSfo
 
 | Style | Type | Fits | File | Demo |
 |---|---|---|---|---|
@@ -36,6 +36,10 @@ Demo clips: every style has a ten-second test clip (title held, then one beat). 
 | Acrylic | Custom | bold saturated thick paint | `acrylic.md` | [▶](https://youtu.be/DSxSGc_ih2M) |
 | Graffiti | Custom | aerosol spray-paint toon, caricatures, street mural | `graffiti.md` | [▶](https://youtu.be/TmdnLbbsFBw) |
 | Greyscale Airbrush | Custom | black-and-white fashion illustration, plain backdrop | `greyscale-airbrush.md` | [▶](https://youtu.be/KOdhYT8EeR0) |
+| Colour Airbrush | Custom | glossy full-colour airbrush, vehicles and products, plain backdrop | `colour-airbrush.md` | [▶](https://youtu.be/8MjhDQzDBjQ) |
+| Retro Airbrush | Custom | 1980s airbrush poster, sunset gradients, chrome, palms | `retro-airbrush.md` | [▶](https://youtu.be/DHthMOqV8pk) |
+| Accent Airbrush | Custom | black-and-white airbrush with one spot colour | `accent-airbrush.md` | [▶](https://youtu.be/hTIfbooJC3Q) |
+| Pastel Airbrush | Custom | soft pastel airbrush, picture-book figures | `pastel-airbrush.md` | [▶](https://youtu.be/bn6iz7afFj0) |
 | Steampunk | Custom | painted Victorian-industrial adventure, brass and gaslight | `steampunk.md` | [▶](https://youtu.be/_ojvHSyr-_w) |
 | Flat Vector Explainer | Custom | clean flat-colour vector art for explainer and training videos | `flat-vector-explainer.md` | [▶](https://youtu.be/lEUm5V1ygvA) |
 | Marker Doodle | Custom | black felt-tip line and flat marker colour on white, whiteboard explainer | `marker-doodle.md` | [▶](https://youtu.be/wOcGj7tExPU) |
@@ -43,6 +47,10 @@ Demo clips: every style has a ten-second test clip (title held, then one beat). 
 | Chibi | Custom | cute super-deformed 3D characters, vinyl-toy look | `chibi.md` | [▶](https://youtu.be/zI5xy9H-Z00) |
 | Crayon Drawing | Custom | a young child's wax-crayon drawing come to life | `crayon-drawing.md` | [▶](https://youtu.be/oQ2Dc_7H5KA) |
 | Impressionist | Custom | broken-colour oil painting, light and atmosphere | `impressionist.md` | [▶](https://youtu.be/LLDiSgialXA) |
+| Animal Artisans | Custom | surrealist oil painting, woodland animals at a trade, deadpan humour | `animal-artisans.md` | [▶](https://youtu.be/iuiKMgD8-KI) |
+| Impossible Craft | Custom | surrealist oil painting, one figure crafting the world itself | `impossible-craft.md` | [▶](https://youtu.be/mA4wAf5s3b0) |
+| Monumental Surrealism | Custom | surrealist oil painting, giant antique objects holding miniature worlds | `monumental-surrealism.md` | [▶](https://youtu.be/x5B_9BFXBuI) |
+| Metamorphosis Portrait | Custom | melancholic surrealist portrait, garment becomes landscape | `metamorphosis-portrait.md` | [▶](https://youtu.be/mOpgDKBRKL8) |
 | Colour Comic | Custom | bright clean-line adventure comic, even ink and flat colour | `colour-comic.md` | [▶](https://youtu.be/FIsdDA1hgec) |
 | Game Cinematic | Custom | high-end video-game trailer CG, heroic and atmospheric | `game-cinematic.md` | [▶](https://youtu.be/vXNy-PXOSB4) |
 | Fantasy Painting | Custom | epic fantasy book-cover art, painterly with glowing light | `fantasy-painting.md` | [▶](https://youtu.be/CUNHRwOyP8U) |

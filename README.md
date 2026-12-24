@@ -9,7 +9,7 @@ Three [Agent Skills](https://agentskills.io) that teach your AI assistant to pla
 |---|---|---|
 | **VideoExpress Scripting** | Plans, scripts and produces multi-clip videos in VideoExpress from an idea, a script or a song: intake, a Core Bible, a clip-by-clip prompt pack, chaining, Consistent Character, lip-synced dialogue, and driving VideoExpress in the browser. | [How-To](https://docs.wesdev.com.au/videoexpress/guide/) |
 | **VideoExpress Prompt** | A question-by-question wizard for **one** prompt: a start image, a clip, or an image and its clip, or a better version of a prompt you already have. | [Install and use](https://docs.wesdev.com.au/install/videoexpress-prompt/) |
-| **Artistly Picture Book** (beta) | Turns a story into an illustrated children's picture book made in Artistly, and builds the Amazon KDP files: paperback, hardcover and Kindle eBook. | [Install and use](https://docs.wesdev.com.au/install/artistly-picture-book/) |
+| **Artistly Books** | Turns a story, manuscript, comic script or recipes into a book made in Artistly (picture books, chapter books, comics and manga, cookbooks), and builds the Amazon KDP files: paperback, hardcover and Kindle eBook. | [Install and use](https://docs.wesdev.com.au/install/artistly-books/) |
 
 All three share one set of tested style sheets: **75 Creative mode styles plus 3 seasonal add-ons** ([style catalogue](https://docs.wesdev.com.au/videoexpress/styles/)).
 
@@ -38,7 +38,7 @@ Every skill has a Claude build and a platform-neutral ChatGPT build; Grok, Gemin
 | Gemini (web, Mac, CLI) | Unzip the `<skill>-chatgpt.zip` and upload the folder under Customize → Skills at gemini.google.com, or `gemini skills install` with `--path` set to the skill's ChatGPT-build folder | [Gemini](https://docs.wesdev.com.au/install/gemini/) |
 | DeepSeek (Harness, Deep Code) | Plugins → add `github:ratava/wesdev-pp-software-skills` (installs all three skills), or unzip a `<skill>-chatgpt.zip` into `~/.agents/skills/` | [DeepSeek](https://docs.wesdev.com.au/install/deepseek/) |
 
-Release zips: `videoexpress-scripting-`, `videoexpress-prompt-` and `artistly-picture-book-` + `claude.zip` / `chatgpt.zip`. What each assistant needs (plans, browser control): [Requirements](https://docs.wesdev.com.au/videoexpress/requirements/).
+Release zips: `videoexpress-scripting-`, `videoexpress-prompt-` and `artistly-books-` (`artistly-picture-book-` up to v3.1.0) + `claude.zip` / `chatgpt.zip`. What each assistant needs (plans, browser control): [Requirements](https://docs.wesdev.com.au/videoexpress/requirements/).
 
 ## Styles
 
@@ -80,9 +80,9 @@ Turns a song, story or narration into a clip-by-clip prompt pack: start-image pr
 
 A step-by-step wizard for **one** prompt: a start image, a clip, or an image and its clip, or an improved version of a prompt you already have. It walks through look and style (with links to the style catalogue), what happens, dialogue, sound, camera, light and image, using the same prompt rules, multishot format, styles, Consistent Character advice and lip-sync methods as VideoExpress Scripting. For a multi-clip video, use VideoExpress Scripting instead.
 
-## Artistly Picture Book (beta)
+## Artistly Books
 
-Turns a story script, supplied or written with you, into an illustrated children's picture book with pictures made in [Artistly](https://artistly.ai), and builds the Amazon KDP files: the paperback interior and wrap cover, the hardcover cover and a fixed-layout Kindle EPUB with alt text. It plans the pages with room for the text, writes the character bible and a paste-ready Artistly prompt for every page in any of the 75 style sheets (or a style matched from your own artwork), keeps characters consistent with Artistly's Consistent Characters, and makes a client review copy with a status per page. The book builder is a page that runs in any web browser with nothing to install.
+Turns a story, manuscript, comic script or recipes, supplied or written with you, into a book with pictures made in [Artistly](https://artistly.ai): picture books for ages 0 to 8, middle-grade and YA chapter books, comics and manga, and cookbooks. It builds the Amazon KDP files: the paperback interior and wrap cover, the hardcover cover and the Kindle EPUB (fixed layout for picture books and comics, reflowable real text for chapter books). Intake starts from the book type and age band; the layout is settled from a template or a book you like before any picture is made. It plans the pages with room for the text, writes the character bible and a paste-ready Artistly prompt for every page in any of the 75 style sheets (or a style matched from your own artwork), keeps characters consistent with Artistly's Consistent Characters, and makes a client review copy with a status per page. The book builder is a page that runs in any web browser with nothing to install.
 
 ## What's new
 
@@ -110,7 +110,7 @@ chatgpt/                             VideoExpress Scripting, Codex plugin root
         └── references/
 
 claude-prompt/, chatgpt-prompt/      VideoExpress Prompt plugin roots, same layout
-claude-artistly/, chatgpt-artistly/  Artistly Picture Book plugin roots, same layout plus scripts/ (the book builder)
+claude-artistly/, chatgpt-artistly/  Artistly Books plugin roots, same layout plus scripts/ (the book builder)
 
 CHANGELOG.md                         release notes for all three skills
 package.json, cordis.patch.yml       make the repo root a DeepSeek Harness (dsh) plugin bundle
@@ -122,7 +122,7 @@ lib/index.js                         the dsh skill provider (serves the three Ch
 
 The two builds of each skill share the same method, rules, prompt template, style sheets and failure fixes. They differ only in wording (which assistant is being addressed), the platform notes in the browser workflow, and platform metadata (`agents/openai.yaml` in the ChatGPT build).
 
-In VideoExpress Scripting, `SKILL.md` is a short router: the two driving facts, the workflow, the rules that apply to every prompt, and a table of which reference to read for each step. The references are read on demand: `project-intake.md` (design-phase question system), `bible.md` (character, outfit and location blocks, references, start images), `multishot-template.md` (prompt structure and worked example), `camera-and-motion.md` (timing, chaining, camera and motion), `light-sound-dialogue.md` (light, sound, dialogue and lipsync, POV shots), `prompt-rules.md` (how the engine reads a prompt, and the failure → cause → rule table), `browser-workflow.md` (driving VideoExpress in the browser), `changelog.md` (what's new in this version) and `styles/` (an index with demo links plus one sheet per style; add a style by copying `_TEMPLATE.md` and adding an index row). VideoExpress Prompt carries copies of the prompt references and styles; Artistly Picture Book carries the bible, prompt rules and styles, plus its own Artistly, KDP and page-plan references.
+In VideoExpress Scripting, `SKILL.md` is a short router: the two driving facts, the workflow, the rules that apply to every prompt, and a table of which reference to read for each step. The references are read on demand: `project-intake.md` (design-phase question system), `bible.md` (character, outfit and location blocks, references, start images), `multishot-template.md` (prompt structure and worked example), `camera-and-motion.md` (timing, chaining, camera and motion), `light-sound-dialogue.md` (light, sound, dialogue and lipsync, POV shots), `prompt-rules.md` (how the engine reads a prompt, and the failure → cause → rule table), `browser-workflow.md` (driving VideoExpress in the browser), `changelog.md` (what's new in this version) and `styles/` (an index with demo links plus one sheet per style; add a style by copying `_TEMPLATE.md` and adding an index row). VideoExpress Prompt carries copies of the prompt references and styles; Artistly Books carries the bible, prompt rules and styles, plus its own Artistly, KDP and page-plan references and one reference per book type (picture books, chapter books, comics, cookbooks).
 
 ## Support
 

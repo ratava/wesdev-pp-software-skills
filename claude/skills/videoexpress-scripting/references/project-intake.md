@@ -122,6 +122,7 @@ Offer each test as a yes/no card. Tests use one take each unless the user wants 
 - **Style test (image):** one start image in the chosen style with the main character. Confirms the look before references are built.
 - **Character reference test (image):** a clean full-length reference on a plain grey background for each Consistent Character. It becomes slot 1 or slot 2. Before writing it, ask how big each character is and explain the size guide on the sheet (`bible.md`, reference sheet standard, point 10).
 - **Location test (image):** a key environment as a start image.
+- **World reference images (image):** one plain reference image of each major prop (vehicle, building, machine, story object) and each recurring set, checked against its prop or location block and accepted with the character references (`bible.md`, World reference images). Not optional for a major prop: it is what every start image and take showing that item is compared with, even when it never goes in a reference slot.
 - **Motion test (video):** one representative clip, such as the hardest action beat, to check the action, camera and style hold.
 - **Sound test (video):** one clip with the planned production sound, to check for hiss, music and weapon sound.
 - **Lip-sync test (video):** one dialogue clip with the planned voices and framing.
@@ -131,7 +132,7 @@ After the tests, update the Bible with any wording that worked, since a prompt t
 ## Outputs
 
 1. **Project brief:** the decisions list, grouped as in the checklist, with the reasons for any non-default choice.
-2. **Core Bible:** style anchor and style line; character core blocks and outfit blocks; reference image plan (which image goes in which slot); location blocks; prop and effect descriptions; voice descriptions (and each character's voice sample, when using Voice Changer); sound palette (per weapon, per environment); the fixed screen layout for multi-character scenes; and the global rules that apply.
+2. **Core Bible:** style anchor and style line; character core blocks and outfit blocks; reference image plan (which image goes in which slot); location blocks with their fixed landmarks; prop blocks for every major prop (how the parts fit together, size against the characters, colours, counts) and effect descriptions; the world reference images (one per major prop and recurring set, `REF <item>`) with their check results; voice descriptions (and each character's voice sample, when using Voice Changer); sound palette (per weapon, per environment); the fixed screen layout for multi-character scenes; and the global rules that apply.
 3. **Script and clip breakdown:** the scene table, then each clip with its length, fresh or chained start, dialogue (speaker and line), sound cues and role (establishing, action, dialogue, payoff).
 4. **Production plan:** start images to generate, takes per clip, the generation budget, the test results, and the order of work.
 

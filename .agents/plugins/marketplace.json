@@ -29,7 +29,7 @@
       "category": "Productivity"
     },
     {
-      "name": "artistly-picture-book",
+      "name": "artistly-books",
       "source": {
         "source": "local",
         "path": "./chatgpt-artistly"

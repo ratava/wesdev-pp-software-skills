@@ -1,4 +1,4 @@
-# Enables the VideoExpress Scripting, VideoExpress Prompt and Artistly Picture Book plugins from this repo's own marketplace
+# Enables the VideoExpress Scripting, VideoExpress Prompt and Artistly Books plugins from this repo's own marketplace
 # (.agents/plugins/marketplace.json) when the repo is opened as a trusted
 # project in Codex or the ChatGPT desktop app.
 [plugins."videoexpress-scripting@videoexpress-scripting"]
@@ -7,5 +7,5 @@ enabled = true
 [plugins."videoexpress-prompt@videoexpress-scripting"]
 enabled = true
 
-[plugins."artistly-picture-book@videoexpress-scripting"]
+[plugins."artistly-books@videoexpress-scripting"]
 enabled = true

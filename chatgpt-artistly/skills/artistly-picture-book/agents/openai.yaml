@@ -1,8 +1,0 @@
-interface:
-  display_name: "Artistly Picture Book"
-  short_description: "Turn a story script into a KDP picture book with Artistly images."
-  brand_color: "#6D28D9"
-  default_prompt: "Here's my story script. Help me make it into a picture book with Artistly."
-
-policy:
-  allow_implicit_invocation: true

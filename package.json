@@ -1,7 +1,7 @@
 {
   "name": "videoexpress-scripting",
-  "description": "VideoExpress Scripting for DeepSeek Harness: plan, script and produce multi-clip videos in VideoExpress 3.5+, plus the VideoExpress Prompt single-shot wizard and the Artistly Picture Book skill.",
-  "version": "3.1.0",
+  "description": "VideoExpress Scripting for DeepSeek Harness: plan, script and produce multi-clip videos in VideoExpress 3.5+, plus the VideoExpress Prompt single-shot wizard and the Artistly Books skill.",
+  "version": "4.0.0",
   "private": true,
   "type": "module",
   "main": "lib/index.js",
@@ -15,7 +15,7 @@
     "cordis.patch.yml",
     "chatgpt/skills/videoexpress-scripting",
     "chatgpt-prompt/skills/videoexpress-prompt",
-    "chatgpt-artistly/skills/artistly-picture-book"
+    "chatgpt-artistly/skills/artistly-books"
   ],
   "author": "Brent Wesley",
   "license": "CC-BY-NC-4.0",

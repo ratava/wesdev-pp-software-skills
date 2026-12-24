@@ -4,6 +4,35 @@ Release notes for the skills in this repo. Full notes for each release are on th
 
 Each skill also carries its latest notes in `references/changelog.md`, and offers a short summary of what's new the first time it's used in a conversation.
 
+## 4.0.0: Artistly Books 1.0.0 (2026-12-24)
+
+VideoExpress Scripting 2.9.0, VideoExpress Prompt 1.5.0, Artistly Books 1.0.0, combined plugin 4.0.0.
+
+### Artistly Books 1.0.0 (was Artistly Picture Book)
+
+- **Renamed and out of beta.** Artistly Picture Book is now **Artistly Books** (plugin `artistly-books`). An existing install of `artistly-picture-book` needs removing and `artistly-books` installing; the combined plugin `wesdev-pp-software-skills` updates by itself.
+- **Every book type, each made as a whole test book first:** picture books for ages 0-2, 3-5 and 6-8, middle-grade and YA chapter books (fantasy, mystery or crime, romance), comics, manga and cookbooks. Intake starts from the book type and age band, with a reference file per type.
+- **Write the book together.** Without a manuscript, the book is written with you: outline, chapter plan, then one chapter at a time at the band's reading level.
+- **Layout first.** The page look is settled from a template or a book you like, with a sample signed off, before any picture is prompted.
+- **Chapter books in real text:** a print PDF with embedded fonts, hyphenation, chapter openings, running heads and a contents page, and a reflowable Kindle EPUB.
+- **Comics and manga:** panels made with no words in them; the builder letters balloons, captions and sound effects. Manga reads right to left, Japanese can be lettered vertically, Kindle Panel View is offered, and black-ink interiors print in greyscale.
+- **Cookbooks:** recipe spreads with hero and step photos, contents by section and an index, both measuring systems (each conversion confirmed by you), nutrition only from your figures.
+- **The book builder** gains Pages (move pages and sections), Book text (fonts, sizes and spacing by eye, saved as templates for your next book), a Working language for translated editions, Previous and Next in the comic editor, and Japanese, Chinese and Hindi text shaped and broken correctly.
+- **Images per generation,** 1 to 4 (default 1): re-roll only a failed picture, with Artistly's free Re-generate, and ask after 5 tries; Artistly's fair use limit of 400 image generations a day is explained with its FAQ link.
+- **The eBook cover** is fitted to 1600 x 2560 by the builder; no editor canvas step.
+- **Removed:** the Python `build_book.py`; the browser book builder makes every file.
+
+### VideoExpress Scripting 2.9.0
+
+- **Prop blocks and world references.** Major props and recurring places are described as structures (how the parts fit, size against the characters, colours, counts, the usual view), with a plain world reference image of each.
+- **A continuity check** on every start image against the world references and the accepted images showing the same things.
+- **One PaulPonna products question,** shared by all three skills, in place of the Artistly and CloneVoice question; it checks how the products you own are linked if you agree.
+
+### VideoExpress Prompt 1.5.0
+
+- **The PaulPonna products question,** shared with the other two skills.
+- **Prop blocks** in the shared bible guidance.
+
 ## 3.1.0: eight new styles, Artistly Picture Book 0.3.0 (2026-12-20)
 
 VideoExpress Scripting 2.8.2, VideoExpress Prompt 1.4.2, Artistly Picture Book 0.3.0, combined plugin 3.1.0.

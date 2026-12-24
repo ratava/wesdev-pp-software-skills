@@ -1,7 +1,7 @@
 {
-  "name": "artistly-picture-book",
-  "version": "0.3.0",
-  "description": "Turn a story script into a KDP picture book: page plan, character bible, Artistly image prompts in 75 VideoExpress Scripting styles, Consistent Characters, and a layout script for the paperback, hardcover and Kindle eBook files.",
+  "name": "artistly-books",
+  "version": "1.0.0",
+  "description": "Turn a story, manuscript, comic script or recipes into a KDP book made with Artistly: picture books for ages 0-8, chapter books for 9-17, comics and manga, cookbooks. Intake by book type, the character bible, Artistly image prompts in 75 VideoExpress Scripting styles, Consistent Characters, and a browser book builder for the paperback, hardcover and Kindle eBook files.",
   "author": {
     "name": "Brent Wesley",
     "url": "https://github.com/ratava"
@@ -13,6 +13,9 @@
     "artistly",
     "picture-book",
     "childrens-book",
+    "chapter-book",
+    "comics",
+    "cookbook",
     "kdp",
     "kindle",
     "illustration",
@@ -20,9 +23,9 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Artistly Picture Book",
-    "shortDescription": "Turn a story script into a KDP picture book with Artistly images.",
-    "longDescription": "Plans the pages of a children's picture book from your script, writes the character bible and a paste-ready Artistly image prompt for every page in one of 75 tested styles, keeps characters consistent with Artistly's Consistent Characters, and builds the KDP paperback interior and cover PDFs, the hardcover cover and the Kindle Create eBook pages with a bundled layout script.",
+    "displayName": "Artistly Books",
+    "shortDescription": "Turn a story, comic or recipes into a KDP book with Artistly images.",
+    "longDescription": "Plans a picture book, chapter book, comic, manga or cookbook from your text, writes the character bible and a paste-ready Artistly image prompt for every picture in one of 75 tested styles, keeps characters consistent with Artistly's Consistent Characters, and builds the KDP paperback and hardcover files and the Kindle eBook with a bundled browser book builder.",
     "developerName": "Brent Wesley",
     "category": "Productivity",
     "capabilities": [
@@ -31,7 +34,7 @@
     "websiteURL": "https://github.com/ratava/wesdev-pp-software-skills",
     "defaultPrompt": [
       "Here's my story script. Help me make it into a picture book with Artistly.",
-      "Plan the pages and Artistly prompts for my children's book.",
+      "Help me turn my novel into a KDP chapter book with Artistly chapter art.",
       "Build the KDP files for my picture book from these images."
     ],
     "brandColor": "#6D28D9"

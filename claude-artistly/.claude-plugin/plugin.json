@@ -1,7 +1,7 @@
 {
-  "name": "artistly-picture-book",
-  "version": "0.3.0",
-  "description": "Turn a story script into a KDP picture book: page plan, character bible, Artistly image prompts in 75 VideoExpress Scripting styles, Consistent Characters, and a layout script for the paperback, hardcover and Kindle eBook files.",
+  "name": "artistly-books",
+  "version": "1.0.0",
+  "description": "Turn a story, manuscript, comic script or recipes into a KDP book made with Artistly: picture books for ages 0-8, chapter books for 9-17, comics and manga, cookbooks. Intake by book type, the character bible, Artistly image prompts in 75 VideoExpress Scripting styles, Consistent Characters, and a browser book builder for the paperback, hardcover and Kindle eBook files.",
   "author": {
     "name": "Brent Wesley",
     "url": "https://github.com/ratava"
@@ -13,6 +13,9 @@
     "artistly",
     "picture-book",
     "childrens-book",
+    "chapter-book",
+    "comics",
+    "cookbook",
     "kdp",
     "kindle",
     "illustration",

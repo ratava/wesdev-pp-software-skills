@@ -134,4 +134,6 @@ These are independent community skills. They are not affiliated with, endorsed b
 
 ## License
 
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 Brent Wesley. You may share and adapt these skills for non-commercial purposes with attribution. See `LICENSE`.
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 Brent Wesley.
+
+**What you make with the skills can be used commercially**: scripts, prompts, images, videos, books and KDP files, with no permission, payment or credit needed. The non-commercial limit is on the skills themselves. You may share and adapt them for non-commercial purposes with attribution; selling them or a fork of them, or including them in a paid product or service, needs Brent Wesley's written approval. See `LICENSE` and [the licence explained](https://docs.wesdev.com.au/licence/).

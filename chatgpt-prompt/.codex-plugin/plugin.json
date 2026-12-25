@@ -1,6 +1,6 @@
 {
   "name": "videoexpress-prompt",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "A step-by-step wizard for one VideoExpress 3.5 prompt: a start image, a clip, or an image-and-clip pair, or an improved version of a prompt you already have. Same prompt rules and styles as VideoExpress Scripting.",
   "author": {
     "name": "Brent Wesley",

@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "Community plugin marketplace for the VideoExpress Scripting, VideoExpress Prompt and Artistly Books skills. Not affiliated with VideoExpress, Artistly or PaulPonna.com.",
-    "version": "4.0.0"
+    "version": "4.0.1"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
       "source": "./",
       "strict": false,
       "description": "All three skills in one plugin: VideoExpress Scripting (multi-clip VideoExpress videos), VideoExpress Prompt (one image or clip prompt) and Artistly Books (picture books, chapter books, comics and cookbooks for KDP with Artistly images). Install this instead of the three separate plugins, not as well.",
-      "version": "4.0.0",
+      "version": "4.0.1",
       "author": {
         "name": "Brent Wesley",
         "url": "https://github.com/ratava"
@@ -43,7 +43,7 @@
       "name": "videoexpress-scripting",
       "source": "./claude",
       "description": "Plan, script and produce multi-clip VideoExpress 3.5 videos: intake, Core Bible, multishot prompts, 75 Creative mode styles, chaining, dialogue, sound and browser operation.",
-      "version": "2.9.0",
+      "version": "2.9.1",
       "author": {
         "name": "Brent Wesley",
         "url": "https://github.com/ratava"
@@ -65,7 +65,7 @@
       "name": "videoexpress-prompt",
       "source": "./claude-prompt",
       "description": "A step-by-step wizard for one VideoExpress 3.5 prompt: a start image, a clip, or an image-and-clip pair, or an improved version of a prompt you already have. Same prompt rules and styles as VideoExpress Scripting.",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "author": {
         "name": "Brent Wesley",
         "url": "https://github.com/ratava"
@@ -87,7 +87,7 @@
       "name": "artistly-books",
       "source": "./claude-artistly",
       "description": "Turn a story, manuscript, comic script or recipes into a KDP book made with Artistly: picture books for ages 0-8, chapter books for 9-17, comics and manga, cookbooks. Intake by book type, the character bible, Artistly image prompts in 75 VideoExpress Scripting styles, Consistent Characters, and a browser book builder for the paperback, hardcover and Kindle eBook files.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Brent Wesley",
         "url": "https://github.com/ratava"

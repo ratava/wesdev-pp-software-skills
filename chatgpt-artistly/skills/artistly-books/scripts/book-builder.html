@@ -162,7 +162,7 @@
     .subbar .in { padding: 10px 12px 0; }
   }
   /* Book text step */
-  #texted:not(.hidden) + #twait, #pageed:not(.hidden) + #pwait { display: none; }
+  #texted:not(.hidden) + #twait, #pageed:not(.hidden) ~ #pwait { display: none; }
   .row .sp { flex: 1; }
   .hint { color: var(--muted); font-size: 13px; }
   .tplbar { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; margin-top: 12px; }
@@ -209,6 +209,43 @@
   .pcard .ttl { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pcard.blankp img { opacity: .55; }
   .pcard .pmark { position: absolute; top: 4px; left: 4px; background: var(--btn); color: #fff; font-size: 10px; font-weight: 700; border-radius: 3px; padding: 0 4px; }
+  /* the Pages step for a chapter book: front matter, the story, back matter on the left; the selected page on the right */
+  #proseed:not(.hidden) ~ #pwait { display: none; }
+  .mw { display: flex; gap: 16px; align-items: flex-start; margin-top: 12px; flex-wrap: wrap; }
+  .mlist { flex: 1 1 480px; min-width: 0; }
+  .medit { flex: 1 1 500px; min-width: 0; position: sticky; top: 8px; }
+  .grp { border: 1px solid var(--line); border-radius: 10px; margin: 0 0 12px; padding: 8px 10px 10px; }
+  .grp h3 { font-size: 15px; margin: 0 0 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .grp h3 .meta { font-weight: 400; color: var(--muted); font-size: 13px; } .grp h3 .sp { flex: 1; }
+  .grp h3 select { font-size: 13px; padding: 3px 6px; }
+  .mrow { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; border: 2px solid transparent; font-size: 14px; cursor: pointer; }
+  .mrow:hover { background: var(--surface-2); }
+  .mrow.sel { border-color: var(--sel); background: var(--accent-soft); }
+  .mrow.dropb { box-shadow: 0 -3px 0 var(--sel); } .mrow.dropa { box-shadow: 0 3px 0 var(--sel); }
+  .mrow .grip { color: var(--muted); letter-spacing: -2px; cursor: grab; width: 14px; flex: none; }
+  .mrow .grip.no { visibility: hidden; }
+  .mrow .pg { color: var(--muted); font-size: 12px; width: 34px; text-align: right; font-variant-numeric: tabular-nums; flex: none; }
+  .mrow .kind, .mpanel .kind { font-size: 10px; text-transform: uppercase; letter-spacing: .04em; background: var(--surface-2); border-radius: 3px; padding: 0 5px; white-space: nowrap; font-weight: 400; }
+  .mrow .ttl { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .mrow .ttl small { font-weight: 400; color: var(--muted); }
+  .mrow .side { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .mrow.off .ttl, .mrow.off .kind { opacity: .45; text-decoration: line-through; }
+  .mrow.ms { color: var(--muted); cursor: default; } .mrow.ms .ttl { font-weight: 400; }
+  .mrow.ms.part .ttl { font-weight: 600; color: var(--ink); } .mrow.ms.ch .ttl { padding-left: 16px; }
+  .mrow .sw { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+  .mrow button { padding: 2px 8px; font-size: 12px; }
+  .msfold { padding: 2px 8px 2px 64px; }
+  .linkish { background: none; border: 0; color: var(--accent); padding: 0; font-size: 12px; cursor: pointer; text-decoration: underline; }
+  .mpanel { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+  .mpanel h3 { margin: 0 0 8px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+  .mpanel label.f { display: block; margin: 8px 0 2px; font-weight: 600; font-size: 13px; }
+  .mpanel input[type=text] { width: 100%; font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+  .mpanel textarea { width: 100%; font: 14px/1.5 ui-monospace, Consolas, monospace; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; }
+  .mpanel .hint { color: var(--muted); font-size: 12px; margin: 4px 0; }
+  .wbar { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; } .wbar button { padding: 3px 10px; font-size: 13px; }
+  .pv { display: flex; gap: 12px; background: var(--stage); padding: 14px; border-radius: 8px; margin-top: 10px; justify-content: center; flex-wrap: wrap; min-height: 80px; }
+  .pv canvas { display: block; box-shadow: 0 1px 4px rgba(0, 0, 0, .25); background: #fff; }
+  .pvcap { text-align: center; font-size: 12px; color: var(--muted); margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -277,7 +314,22 @@
     <div id="plist"></div>
     <div id="pstatus" style="margin-top:8px;color:var(--muted)" role="status" aria-live="polite"></div>
   </section>
-  <section id="pwait"><p style="margin:0">The pages appear here once the book folder is open. A chapter book's pages come from its manuscript, so it has no Pages step.</p></section>
+  <section id="proseed" class="hidden">
+    <h2>Pages (optional)</h2>
+    <p>The book's pages in order: the front matter, the story from the manuscript, and the back matter. Add a page with <b>Add a page</b> in its group, select it to type its words on the right, and press <b>Move up</b> or <b>Move down</b> (or drag it, or Alt+arrow) to move it within its group; <b>Remove</b> takes it out. The parts and chapters come from the manuscript: they move there, not here. The title page and copyright page are needed for KDP; the half title and contents page can be switched off. Page numbers are as the book builds now and follow your changes. When it looks right, press <b>Save book.json</b>.</p>
+    <div class="row pgtools">
+      <button type="button" id="ppup" disabled>Move up</button>
+      <button type="button" id="ppdown" disabled>Move down</button>
+      <button type="button" id="ppdel" disabled>Remove</button>
+      <button type="button" id="ppundo">Undo</button>
+      <span class="sp"></span>
+      <span id="ppcount" class="hint"></span>
+      <button type="button" id="ppsave" class="primary">Save book.json</button>
+    </div>
+    <div class="mw"><div class="mlist" id="pplist"></div><div class="medit" id="ppedit"></div></div>
+    <div id="ppstatus" style="margin-top:8px;color:var(--muted)" role="status" aria-live="polite"></div>
+  </section>
+  <section id="pwait"><p style="margin:0">The pages appear here once the book folder is open.</p></section>
   </div>
 
   <div id="step-covers" class="step" role="tabpanel" aria-labelledby="tab-covers" hidden>
@@ -5603,15 +5655,21 @@ const PROSE_DEFAULTS = {
 //   balance_titles: a title on two or more lines (title page, chapter and part titles) broken into lines of even length.
 // The words the builder itself puts into a prose book, by language (book.json's language; prose.strings overrides
 // any of them). {author} and {title} are filled in. A language with no table gets English, and the report says so.
+// The front and back matter headings (foreword ... also_by) are used only by books that have those pages, so a
+// language with no table is told only about the ones its book uses.
 const PROSE_STRINGS = {
-  en: { by: "by {author}", contents: "Contents", about: "About the Author", cover: "Cover", copyright: "Copyright", dedication: "Dedication", start: "Start", map: "Map", cover_alt: "Cover: {title} by {author}" },
-  hi: { by: "{author}", contents: "विषय-सूची", about: "लेखिका के बारे में", cover: "आवरण", copyright: "कॉपीराइट", dedication: "समर्पण", start: "आरंभ", map: "नक़्शा", cover_alt: "आवरण: {title}, {author}" },
+  en: { by: "by {author}", contents: "Contents", about: "About the Author", cover: "Cover", copyright: "Copyright", dedication: "Dedication", start: "Start", map: "Map", cover_alt: "Cover: {title} by {author}",
+    epigraph: "Epigraph", foreword: "Foreword", preface: "Preface", introduction: "Introduction", acknowledgements: "Acknowledgements", afterword: "Afterword", appendix: "Appendix", glossary: "Glossary", notes: "Notes", also_by: "Also by {author}" },
+  hi: { by: "{author}", contents: "विषय-सूची", about: "लेखिका के बारे में", cover: "आवरण", copyright: "कॉपीराइट", dedication: "समर्पण", start: "आरंभ", map: "नक़्शा", cover_alt: "आवरण: {title}, {author}",
+    epigraph: "सूक्ति", foreword: "प्राक्कथन", preface: "प्रस्तावना", introduction: "भूमिका", acknowledgements: "आभार", afterword: "उपसंहार", appendix: "परिशिष्ट", glossary: "शब्दावली", notes: "टिप्पणियाँ", also_by: "{author} की अन्य पुस्तकें" },
 };
+const PROSE_STRING_BASE = ["by", "contents", "about", "cover", "copyright", "dedication", "start", "map", "cover_alt"];
 function proseStrings(cfg) {
   const code = String(cfg.language || "en").split("-")[0].toLowerCase(), own = PROSE_STRINGS[code], user = (cfg.prose || {}).strings || {};
   const table = Object.assign({}, PROSE_STRINGS.en, own || {}, user);
   const S = (key, vars = {}) => String(table[key] ?? "").replace(/\{(author|title)\}/g, (m, k) => String(vars[k] ?? (k === "author" ? cfg.author : cfg.title) ?? ""));
-  S.missing = own || code === "en" ? [] : Object.keys(PROSE_STRINGS.en).filter(k => user[k] === undefined);
+  S.missingOf = keys => own || code === "en" ? [] : keys.filter(k => user[k] === undefined);
+  S.missing = S.missingOf(PROSE_STRING_BASE);
   return S;
 }
 const PROSE_ROLE_DEFAULTS = {
@@ -5753,6 +5811,17 @@ function checkProseLetters(book, cfg, fonts, report) {
   const fm = P.front_matter || {};
   role("title", book.title); role("byline", pr.S("by")); role("running_head", book.title);
   for (const l of fm.copyright_lines || []) add("r", l);
+  const MTc = proseMatter(cfg, pr);
+  if (!MTc.legacy) for (const e of [...MTc.front, ...MTc.back]) {
+    if (e.heading) role("heading", e.heading);
+    role("byline", e.subtitle); role("byline", e.byline);
+    if (e.kind === "copyright") for (const l of e.lines) add("r", l);
+    for (const b of matterBlocks(e.text)) {
+      const base = e.kind === "also_by" ? "r" : e.kind === "dedication" || e.kind === "epigraph" ? (/^[—–-]/.test(b.text) && e.kind === "epigraph" ? "r" : roleStyle(pr, "dedication", fonts)) : b.t === "h" ? "b" : "r";
+      for (const r of styledRuns(smartText(b.text))) add(matterStyle(r.st, base), r.text);
+      if (b.mark) add("r", b.mark);
+    }
+  }
   role("dedication", fm.dedication); add("r", P.about_author); role("heading", `${pr.S("about")} ${pr.S("contents")}`); add("r", "0123456789.-*" + (pr.ornament || ""));
   role("folio", "0123456789");
   for (const o of [pr.title_ornament, pr.scene_ornament]) if (o && o.text) role(o.role || "ornament", o.text);
@@ -5846,6 +5915,107 @@ function mapLabels(spec, g, pr, faces, R) {
   }
   return out;
 }
+// ---------------------------------------------------------------- prose engine 5: front and back matter
+// A prose book's front and back matter: prose.front_matter.pages and prose.back_matter.pages, ordered lists the
+// builder's Pages step writes. Each entry: { kind, heading, text, start, subtitle, byline }. kind is one of MATTER;
+// heading (pages that have one) defaults to the kind's word in the book's language (prose.strings); text is the
+// page's words with the word editor's marks (a blank line between paragraphs, *italic*, **bold**, "## " a
+// subheading, "- " or "1. " a list item); start is "recto" (a right-hand page) or "any" (the next page). The
+// generated pages (half_title, title, copyright, contents, maps) take their words from the book: the title page's
+// subtitle and byline, the copyright page's text (one line per line) and the contents page's heading can be set.
+// The half title and contents are built when prose.print.half_title (the template's) and prose.print.contents
+// allow; the title page and copyright page are always built. A book without the lists uses the older keys
+// (front_matter.dedication, front_matter.copyright_lines, about_author) and builds as it always has.
+const MATTER = {
+  half_title: { side: "front", gen: true, label: "Half title" },
+  title: { side: "front", gen: true, required: true, label: "Title page" },
+  copyright: { side: "front", gen: true, required: true, label: "Copyright" },
+  also_by: { side: "both", head: "also_by", start: "any", label: "Also by the author" },
+  dedication: { side: "front", start: "recto", epub: "dedication", label: "Dedication", noHead: true },
+  epigraph: { side: "front", start: "recto", epub: "epigraph", label: "Epigraph", noHead: true },
+  contents: { side: "front", gen: true, head: "contents", label: "Contents" },
+  maps: { side: "front", gen: true, label: "Maps" },
+  foreword: { side: "front", head: "foreword", epub: "foreword", toc: true, label: "Foreword" },
+  preface: { side: "front", head: "preface", epub: "preface", toc: true, label: "Preface" },
+  introduction: { side: "front", head: "introduction", epub: "introduction", toc: true, label: "Introduction" },
+  acknowledgements: { side: "both", head: "acknowledgements", epub: "acknowledgments", toc: true, label: "Acknowledgements" },
+  afterword: { side: "back", head: "afterword", epub: "afterword", toc: true, label: "Afterword" },
+  appendix: { side: "back", head: "appendix", epub: "appendix", toc: true, label: "Appendix" },
+  glossary: { side: "back", head: "glossary", epub: "glossary", toc: true, label: "Glossary" },
+  notes: { side: "back", head: "notes", epub: "endnotes", toc: true, label: "Notes" },
+  about: { side: "back", head: "about", toc: true, label: "About the author" },
+};
+// The front and back matter of a prose book as two lists of entries with their headings and starts settled, and
+// whether they came from the older keys (legacy: the layout, eBook and Word file then build exactly as before).
+function proseMatter(cfg, pr) {
+  const P = cfg.prose || {}, fm = P.front_matter || {}, bm = P.back_matter || {}, S = pr.S;
+  const fits = (e, side) => e && MATTER[e.kind] && (MATTER[e.kind].side === side || MATTER[e.kind].side === "both");
+  const settle = e => {
+    const m = MATTER[e.kind], o = Object.assign({}, e); o.raw = e;
+    if (!m.gen && !m.noHead) { o.heading = String(e.heading ?? "").trim() || S(m.head); o.autoHead = !String(e.heading ?? "").trim(); }
+    if (e.kind === "contents") o.heading = String(e.heading ?? "").trim() || S("contents");
+    o.start = e.start === "any" || e.start === "recto" ? e.start : (m.start || "recto");
+    return o;
+  };
+  let front, back;
+  const legacy = !Array.isArray(fm.pages) && !Array.isArray(bm.pages);
+  if (Array.isArray(fm.pages)) {
+    front = fm.pages.filter(e => fits(e, "front")).map(e => Object.assign({}, e));
+    const at = k => front.findIndex(e => e.kind === k);
+    for (const k of ["title", "copyright", "half_title", "contents", "maps"]) while (front.filter(e => e.kind === k).length > 1) front.splice(front.map(e => e.kind).lastIndexOf(k), 1);
+    // the title page and its verso, the copyright page, go together; pages the list leaves out go in their usual places
+    const cp = at("copyright") >= 0 ? front.splice(at("copyright"), 1)[0] : { kind: "copyright" };
+    if (at("title") < 0) front.splice(at("half_title") >= 0 ? at("half_title") + 1 : 0, 0, { kind: "title" });
+    front.splice(at("title") + 1, 0, cp);
+    if (at("half_title") < 0) front.unshift({ kind: "half_title" });
+    if (at("contents") < 0) { let k = at("copyright") + 1; while (front[k] && ["dedication", "epigraph"].includes(front[k].kind)) k++; front.splice(k, 0, { kind: "contents" }); }
+    if (at("maps") < 0) front.splice(at("contents") + 1, 0, { kind: "maps" });
+  } else {
+    front = [{ kind: "half_title" }, { kind: "title" }, { kind: "copyright" }];
+    if (fm.dedication) front.push({ kind: "dedication", text: fm.dedication, legacy: true });
+    front.push({ kind: "contents" }, { kind: "maps" });
+  }
+  if (Array.isArray(bm.pages)) back = bm.pages.filter(e => fits(e, "back")).map(e => Object.assign({}, e));
+  else back = P.about_author ? [{ kind: "about", text: P.about_author, legacy: true }] : [];
+  front = front.map(settle); back = back.map(settle);
+  for (const e of front) if (e.kind === "copyright") e.lines = e.text !== undefined && e.text !== null ? String(e.text).split("\n") : (fm.copyright_lines || [cfg.copyright || ""]);
+  return { front, back, legacy };
+}
+// The words of a front or back matter page as blocks: { t: "p" | "h" | "li", text, mark } (paragraphs have a blank
+// line between them; lines inside a paragraph are joined).
+function matterBlocks(text) {
+  const out = []; let para = [];
+  const flush = () => { if (para.length) out.push({ t: "p", text: para.join(" ") }); para = []; };
+  for (const raw of String(text ?? "").replace(/\r\n?/g, "\n").split("\n")) {
+    const l = raw.trim(); let m;
+    if (!l) { flush(); continue; }
+    if ((m = /^##\s+(.*)$/.exec(l))) { flush(); out.push({ t: "h", text: m[1] }); continue; }
+    if ((m = /^[-*•]\s+(.*)$/.exec(l))) { flush(); out.push({ t: "li", mark: "•", text: m[1] }); continue; }
+    if ((m = /^(\d+[.)])\s+(.*)$/.exec(l))) { flush(); out.push({ t: "li", mark: m[1], text: m[2] }); continue; }
+    para.push(l);
+  }
+  flush(); return out;
+}
+// A marked run's style on a page whose words are set in base ("r", or "i" for a dedication, "b" for a subheading):
+// *italic* in italic words comes out upright.
+function matterStyle(st, base) {
+  if (base === "r" || base === "d") return base === "d" && st === "r" ? "d" : st;
+  if (st === "r") return base;
+  if (st === "i") return base === "i" ? "r" : base === "b" ? "bi" : base;
+  if (st === "b") return base === "i" || base === "bi" ? "bi" : "b";
+  return st;
+}
+// Every word the front and back matter pages print (for the letter check and the eBook's font subsets).
+function matterWords(M, S) {
+  const out = [];
+  for (const e of [...M.front, ...M.back]) {
+    if (e.legacy) continue;
+    out.push(e.heading, e.subtitle, e.byline, e.kind === "copyright" ? (e.lines || []).join(" ") : "");
+    for (const b of matterBlocks(e.text)) out.push(b.text, b.mark);
+    if (MATTER[e.kind].head) out.push(S(MATTER[e.kind].head));
+  }
+  return out.filter(Boolean);
+}
 // Lay the book out: returns { pages, chapters, about, stats } in trim coordinates (points from the bottom left).
 function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
   const P = cfg.prose || {}, fm = P.front_matter || {};
@@ -5872,8 +6042,10 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
   const items = (st, size, text) => glyphItems(styleFaces[st] || F.r, size, text);
   const centredText = (st, size, text, yy, track = 0) => { if (!trackable(text)) track = 0; const it = trackItems(items(st, size, text), track, true); const w = itemsWidth(it) - (track ? track : 0); line(it, fr.l + (fr.r - fr.l - w) / 2, yy); return w; };
   // centred lines (titles that may need two lines), broken by Knuth-Plass ragged; returns the number of lines
+  // text: a string in style st, or runs [{ text, st }]
   const centredBlock = (st, size, text, yTop, lead, width, track = 0) => {
-    const brk = wd => breakParagraph([{ text, st }], { faces: styleFaces, size, justify: false, hyphen: null, lineWidth: () => wd });
+    const runs = Array.isArray(text) ? text : [{ text, st }]; if (Array.isArray(text)) text = runsText(runs);
+    const brk = wd => breakParagraph(runs, { faces: styleFaces, size, justify: false, hyphen: null, lineWidth: () => wd });
     let wd = width || (fr.r - fr.l), res = brk(wd);
     if (pr.balance_titles && res.lines.length > 1) {   // balanced: as narrow as it goes without another line
       let lo = wd * 0.4, hi = wd;
@@ -5985,6 +6157,7 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
         if (L.hyphen) { stats.hyphens++; ladder = lastHyphen ? ladder + 1 : 1; stats.ladder = Math.max(stats.ladder, ladder); } else ladder = 0;
         lastHyphen = L.hyphen;
         line(L.items, x0, y); stats.lines++;
+        if (o.bullet && i === 0) line(o.bullet.items.map(d => ({ ...d })), RTL ? x0 + L.width + BODY * 0.4 : x0 - o.bullet.w, y);
         if (dc && i === 0) line(dc.it, fr.l, y - (dc.n - 1) * LEAD);
         if (hang && --hang.left <= 0) hang = null;
       }
@@ -5992,30 +6165,82 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
     }
     lastHyphen = false; ladder = 0;
   }
-  // ---- front matter
-  if (pr.half_title) { addPage("front"); centredBlock(R("title"), 20, book.title, H * 0.66, 25, (fr.r - fr.l) * 0.9); addPage("blank"); }
-  addPage("front");
-  if (pr.title_ornament) {
-    const n = centredBlock(R("title"), 26, book.title, H * 0.66, 31, 0, pr.chapter_title_track);
-    let yy = H * 0.66 - (n - 1) * 31 - 30; ornament(pr.title_ornament, yy); yy -= 34;
-    centredText(R("byline"), 14, pr.S("by"), yy);
-  } else { const n = centredBlock(R("title"), 26, book.title, H * 0.64, 31); centredText(R("byline"), 14, pr.S("by"), H * 0.64 - (n - 1) * 31 - 34); }
-  addPage("front");
-  { const cl = fm.copyright_lines || [cfg.copyright || ""]; let yy = fr.bottom + cl.length * 13; for (const l of cl) { if (l) centredText("r", 9.5, l, yy); yy -= 13; } }
-  if (fm.dedication) { toRecto(); addPage("front"); centredBlock(R("dedication"), 12, fm.dedication, H * 0.66, 17, (fr.r - fr.l) * 0.85); }
+  // ---- front and back matter pages (proseMatter): a dedication or epigraph centred on its page; the other kinds a
+  // heading and the page's words as paragraphs, subheadings and list items, running on over as many pages as they
+  // need (running heads and folios from the second page, as in a chapter); a list's mark hangs in the margin
+  const MT = proseMatter(cfg, pr), dedSt = R("dedication");
+  const markRuns = (text, base) => styledRuns(smartText(text), m => report.warn(`front or back matter: ${m}`)).map(r => ({ ...r, st: matterStyle(r.st, base) }));
+  const centredMatter = (e, st, size, lead, yTop) => {   // dedication and epigraph: each block centred; an epigraph's closing "—" line upright
+    let yy = yTop;
+    for (const b of matterBlocks(e.text)) {
+      const attrib = e.kind === "epigraph" && /^[—–-]/.test(b.text);
+      const n = centredBlock(attrib ? "r" : st, size, markRuns(b.text, attrib ? "r" : st), yy, lead, (fr.r - fr.l) * 0.85);
+      yy -= n * lead + lead;
+    }
+  };
+  const matterSection = e => {
+    if (e.start !== "any") toRecto();
+    chapter = { title: e.heading, label: "", matter: true };
+    addPage("front"); e.page = page.no;
+    y = fr.top - 90;
+    const hs = R("heading");
+    if (itemsWidth(items(hs, 16, e.heading)) <= fr.r - fr.l) centredText(hs, 16, e.heading, y);
+    else { const n = centredBlock(hs, 16, e.heading, y, 20); y -= (n - 1) * 20; }
+    y -= 34 - LEAD;
+    const blocks = matterBlocks(e.text);
+    let first = true;
+    for (const b of blocks) {
+      if (e.kind === "also_by") { if (room() < 1) newPage(); y -= LEAD; centredBlock("r", BODY, markRuns(b.text, "r"), y, LEAD); y -= LEAD * 0.4; continue; }
+      if (b.t === "h") { if (room() < 4) newPage(); y -= LEAD; paragraph(markRuns(b.text, "b"), { keep: true }); first = true; continue; }
+      const runs = markRuns(b.text, "r"); if (!runs.length) continue;
+      if (b.t === "li") {
+        const mk = items("r", BODY, b.mark), w = Math.max(itemsWidth(mk) + BODY * 0.5, IND);
+        hang = { w, left: 1e9 }; paragraph(runs, { keep: blocks.length === 1, bullet: { items: mk, w } }); hang = null; first = false; continue;
+      }
+      // glossary and notes entries start flush left (each opens with its term or note number)
+      paragraph(runs, { indent: !first && !["glossary", "notes"].includes(e.kind), keep: first && blocks.length === 1 }); first = false;
+    }
+    chapter = null;
+  };
   const entryText = c => c.label && c.title ? `${c.label}: ${c.title}` : c.label || c.title;
-  const entries = [];
+  const entries = [], contentsAt = MT.front.findIndex(e => e.kind === "contents");
+  MT.front.forEach((e, i) => { if (i > contentsAt && MATTER[e.kind].toc) entries.push({ m: e, text: e.heading }); });
   for (const c of book.chapters) { if (c.partStart) entries.push({ p: c.partStart, text: entryText(c.partStart) }); entries.push({ c, text: entryText(c), sub: !!c.part }); }
-  if (P.about_author) entries.push({ about: true, text: pr.S("about") });
-  const contents = [];
-  if (pr.contents !== false && book.chapters.length > 1) {
-    toRecto(); addPage("front"); contents.push(page);
-    const first = Math.floor((fr.top - 130 - fr.bottom) / 22) + 1, more = Math.floor((fr.top - 12 - fr.bottom) / 22) + 1;
-    for (let k = Math.max(0, Math.ceil((entries.length - first) / more)); k > 0; k--) { addPage("front"); contents.push(page); }
+  for (const e of MT.back) if (e.legacy) entries.push({ about: true, text: pr.S("about") }); else if (MATTER[e.kind].toc) entries.push({ m: e, text: e.heading });
+  const contents = [], maps = [];
+  for (const e of MT.front) {
+    if (e.kind === "half_title") { if (pr.half_title) { addPage("front"); e.page = page.no; centredBlock(R("title"), 20, book.title, H * 0.66, 25, (fr.r - fr.l) * 0.9); addPage("blank"); } }
+    else if (e.kind === "title") {
+      toRecto(); addPage("front"); e.page = page.no;
+      const by = String(e.byline ?? "").trim() || pr.S("by"), sub = String(e.subtitle ?? "").trim();
+      if (pr.title_ornament) {
+        const n = centredBlock(R("title"), 26, book.title, H * 0.66, 31, 0, pr.chapter_title_track);
+        let yy = H * 0.66 - (n - 1) * 31 - 30;
+        if (sub) { yy += 6; const k = centredBlock(R("byline"), 15, sub, yy, 19); yy -= k * 19 + 6; }
+        ornament(pr.title_ornament, yy); yy -= 34;
+        centredText(R("byline"), 14, by, yy);
+      } else {
+        const n = centredBlock(R("title"), 26, book.title, H * 0.64, 31); let yy = H * 0.64 - (n - 1) * 31 - 34;
+        if (sub) { const k = centredBlock(R("byline"), 15, sub, yy + 4, 19); yy -= k * 19 + 10; }
+        centredText(R("byline"), 14, by, yy);
+      }
+    }
+    else if (e.kind === "copyright") { addPage("front"); e.page = page.no; const cl = e.lines; let yy = fr.bottom + cl.length * 13; for (const l of cl) { if (l) centredText("r", 9.5, l, yy); yy -= 13; } }
+    else if (e.kind === "dedication" && e.legacy) { toRecto(); addPage("front"); e.page = page.no; centredBlock(R("dedication"), 12, e.text, H * 0.66, 17, (fr.r - fr.l) * 0.85); }
+    else if (e.kind === "dedication" || e.kind === "epigraph") { if (e.start !== "any") toRecto(); addPage("front"); e.page = page.no; centredMatter(e, dedSt, e.kind === "dedication" ? 12 : BODY, e.kind === "dedication" ? 17 : LEAD, H * (e.kind === "dedication" ? 0.66 : 0.68)); }
+    else if (e.kind === "contents") {
+      if (pr.contents !== false && book.chapters.length > 1) {
+        if (e.start !== "any") toRecto(); addPage("front"); contents.push(page); e.page = page.no;
+        const first = Math.floor((fr.top - 130 - fr.bottom) / 22) + 1, more = Math.floor((fr.top - 12 - fr.bottom) / 22) + 1;
+        for (let k = Math.max(0, Math.ceil((entries.length - first) / more)); k > 0; k--) { addPage("front"); contents.push(page); }
+      }
+    }
+    else if (e.kind === "maps") { const n0 = maps.length; placeMaps(); if (maps.length > n0) e.page = maps[n0].page; }
+    else matterSection(e);
   }
   // ---- maps (prose.pictures with slot "map"), after the contents: the picture fitted to the text block, turned a
   // quarter (its top to the page's left) when that prints it larger; labels set as real text over it
-  const maps = [];
+  function placeMaps() {
   for (const [id, spec] of Object.entries(P.pictures || {})) {
     if (spec.slot !== "map" || !pics[id]) continue;
     if (pr.map_side === "recto") toRecto(); else if (pr.map_side === "verso" && pages.length % 2 === 0) addPage("blank");
@@ -6026,6 +6251,7 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
     maps.push({ id, page: page.no });
     stats.map = (stats.map || []).concat(`${id} p${page.no}: ${pdfNum(g.w / 72)} x ${pdfNum(g.h / 72)} in${g.rot ? ", turned a quarter (top to the left)" : ""}, ${named} labels${sizes.length ? ` (${pdfNum(Math.min(...sizes))} to ${pdfNum(Math.max(...sizes))} pt)` : ""}`);
     for (const l of labels) if (l.size < 6) report.warn(`map ${id}: the label "${l.text}" is ${pdfNum(l.size)} pt in print; KDP print needs about 6 pt or more to read`);
+  }
   }
   // ---- chapters
   const fullH = () => Math.floor((fr.top - fr.bottom + 0.01) / LEAD);
@@ -6125,7 +6351,10 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
   }
   // ---- back matter
   let about = null;
-  if (P.about_author) { toRecto(); addPage("front"); about = page.no; y = fr.top - 90; centredText(R("heading"), 16, pr.S("about"), y); y -= 34 - LEAD; paragraph(styledRuns(smartText(P.about_author)), { keep: true }); }
+  for (const e of MT.back) {
+    if (e.legacy) { toRecto(); addPage("front"); about = e.page = page.no; y = fr.top - 90; centredText(R("heading"), 16, pr.S("about"), y); y -= 34 - LEAD; paragraph(styledRuns(smartText(e.text)), { keep: true }); }
+    else { matterSection(e); if (e.kind === "about" && about === null) about = e.page; }
+  }
   const min = pr.min_pages || 0, before = pages.length;
   while (pages.length % 2 === 1 || pages.length < min) addPage("blank");
   if (pages.length > before + 1) report.add(`  ${pages.length - before} blank pages added at the end (even page count${min ? `, KDP's ${min}-page minimum` : ""})`);
@@ -6135,7 +6364,7 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
     page = p; fr = f; centredText(R("heading"), 16, pr.S("contents"), yy); yy -= 40;
     for (const e of entries) {
       if (yy < f.bottom) { page = p = contents[++pi]; fr = f = frame(p.no); yy = f.top - 12; }
-      const num = String(e.about ? about : e.p ? e.p.page : e.c.page), ni = items("r", 12, num), ind = e.sub ? 14 : 0;
+      const num = String(e.about ? about : e.m ? e.m.page : e.p ? e.p.page : e.c.page), ni = items("r", 12, num), ind = e.sub ? 14 : 0;
       let li;
       if (e.p) { if (yy < f.top - 130) yy -= 8; const pst = R("heading"); li = trackItems(items(pst, 11, e.text), 11 * pr.head_track); }
       else li = items("r", 12, e.text);
@@ -6152,7 +6381,7 @@ function layoutProse(book, cfg, faces, pr, pics, insideIn, report) {
     if (p.kind === "body" && pr.running_heads) { const head = p.no % 2 === 0 ? book.title : (p.chapter ? p.chapter.title || p.chapter.label : book.title); centredText(R("running_head"), pr.head_pt, head, H - M.top * 72 + 20, pr.head_pt * pr.head_track); }
     if ((p.kind === "body" || p.kind === "opener") && pr.folios) centredText(R("folio"), pr.folio_pt, String(p.no), M.bottom * 72 - 26);
   }
-  return { pages, chapters: book.chapters.map(c => c.page), about, stats, contents: contents.map(p => p.no), maps, parts: (book.parts || []).map(p => p.page).filter(Boolean) };
+  return { pages, chapters: book.chapters.map(c => c.page), about, stats, contents: contents.map(p => p.no), maps, parts: (book.parts || []).map(p => p.page).filter(Boolean), matter: MT };
 }
 
 // Pictures for a prose book: opened once, white behind any transparency; greyscale with the paper lifted for a
@@ -6261,6 +6490,7 @@ async function buildProseInterior(ctx) {
   report.add(`Print interior: ${TW} x ${TH} in${bleed ? " with bleed (a picture runs off the page)" : ", no bleed"}, ${L.pages.length} pages, inside margin ${pdfNum(inside)} in (KDP's gutter for ${L.pages.length} pages is ${kdpGutter(L.pages.length)} in), ${Math.round(pdf.size / 1024)} KB`);
   report.add(`  body ${pr.body_pt}/${pr.lead_pt} pt ${fonts.r.label}, ${pr.align === "left" ? "ragged right" : "justified"}${!pr.hyphenate ? ", no hyphenation" : hyphenator(cfg.language || "en") ? `, hyphenated (${hyphenator(cfg.language || "en").key})` : `, not hyphenated: the builder has no hyphenation patterns for ${cfg.language} (the eBook leaves it to the reading system)`}`);
   report.add(`  chapters start on pages ${L.chapters.join(", ")}${L.about ? `; About the Author on page ${L.about}` : ""}${L.contents.length ? `; contents on page ${L.contents.join(", ")}` : ""}`);
+  if (L.matter && !L.matter.legacy) report.add(`  front and back matter: ${[...L.matter.front, ...L.matter.back].filter(e => e.page).map(e => `${e.heading || MATTER[e.kind].label} p${e.page}`).join(", ") || "title and copyright pages only"}`);
   report.add(`  ${st.lines} lines; ${st.hyphens} hyphenated (at most ${st.ladder} in a row); paragraphs by pass: ${st.passes[1]} without hyphens, ${st.passes[2]} with, ${st.passes[3]} needing the emergency pass`);
   report.add(`  pictures: ${st.spots.join(", ") || "none"}`);
   if (st.map) report.add(`  map: ${st.map.join("; ")}`);
@@ -6468,15 +6698,42 @@ async function buildProseDocx(ctx) {
     const cx = Math.round(wIn * EMU), cy = Math.round(hIn * EMU), d = pid++;
     p("Picture", `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${d}" name="Picture ${d}" descr="${xmlEsc(spec.alt || "")}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${d}" name="image${n}.jpg" descr="${xmlEsc(spec.alt || "")}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`, slot === "full" || slot === "map" ? brk : "");
   };
-  // front matter
-  p("Title", t(book.title));
-  if (pr.title_ornament) p("Byline", t(pr.title_ornament.text));
-  p("Byline", `<w:r>${pr.useItalic ? "<w:rPr><w:i/></w:rPr>" : ""}<w:t xml:space="preserve">${xmlEsc(pr.S("by"))}</w:t></w:r>`);
-  (fm.copyright_lines || [cfg.copyright || ""]).forEach((l, i) => p("Copyright", l ? t(l) : "", i === 0 ? brk : ""));
-  if (fm.dedication) p("Dedication", t(fm.dedication), brk);
-  for (const [id, spec] of Object.entries(P.pictures || {})) if (spec.slot === "map") await picture(id, "map");
-  p("TOCHeading", t(pr.S("contents")), brk);
-  out.push(`<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-1" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Right-click here and choose Update Field to list the chapters.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`);
+  // front matter, in the book's order (proseMatter); a book without the lists keeps the older order (maps before the contents)
+  const MT = proseMatter(cfg, pr);
+  const maps = async () => { for (const [id, spec] of Object.entries(P.pictures || {})) if (spec.slot === "map") await picture(id, "map"); };
+  const toc = heading => {
+    p("TOCHeading", t(heading), brk);
+    out.push(`<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-1" \\h \\z \\u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Right-click here and choose Update Field to list the chapters.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>`);
+  };
+  const mruns = text => runs(styledRuns(smartText(text)));
+  const matterDocx = e => {
+    const blocks = matterBlocks(e.text);
+    if (e.kind === "dedication") { blocks.forEach((b, k) => p("Dedication", mruns(b.text), k ? "" : brk)); if (!blocks.length) p("Dedication", "", brk); return; }
+    if (e.kind === "epigraph") { blocks.forEach((b, k) => p(/^[—–-]/.test(b.text) ? "EpigraphSource" : "Epigraph", mruns(b.text), k ? "" : brk)); if (!blocks.length) p("Epigraph", "", brk); return; }
+    p("Heading1", t(e.heading), brk);
+    let first = true;
+    for (const b of blocks) {
+      if (e.kind === "also_by") { p("AlsoBy", mruns(b.text)); continue; }
+      if (b.t === "h") { p("Heading2", mruns(b.text)); first = true; continue; }
+      if (b.t === "li") { p("ListItem", t(b.mark) + "<w:r><w:tab/></w:r>" + mruns(b.text)); first = false; continue; }
+      p(first || ["glossary", "notes"].includes(e.kind) ? "BodyFirst" : "Normal", mruns(b.text)); first = false;
+    }
+  };
+  for (const e of MT.front) {
+    if (e.kind === "half_title") continue;
+    if (e.kind === "title") {
+      const by = String(e.byline ?? "").trim() || pr.S("by"), sub = String(e.subtitle ?? "").trim();
+      p("Title", t(book.title));
+      if (sub) p("Byline", t(sub));
+      if (pr.title_ornament) p("Byline", t(pr.title_ornament.text));
+      p("Byline", `<w:r>${pr.useItalic ? "<w:rPr><w:i/></w:rPr>" : ""}<w:t xml:space="preserve">${xmlEsc(by)}</w:t></w:r>`);
+    }
+    else if (e.kind === "copyright") e.lines.forEach((l, i) => p("Copyright", l ? t(l) : "", i === 0 ? brk : ""));
+    else if (e.kind === "dedication" && e.legacy) p("Dedication", t(e.text), brk);
+    else if (e.kind === "contents") { if (MT.legacy) { await maps(); toc(pr.S("contents")); } else if (pr.contents !== false && book.chapters.length > 1) toc(e.heading); }
+    else if (e.kind === "maps") { if (!MT.legacy) await maps(); }
+    else matterDocx(e);
+  }
   let words = 0;
   for (const c of book.chapters) {
     if (c.partStart) {
@@ -6501,7 +6758,10 @@ async function buildProseDocx(ctx) {
       p(first ? "BodyFirst" : "Normal", runs(rs)); first = false; opened = true;
     }
   }
-  if (P.about_author) { p("Heading1", t(pr.S("about")), brk); p("BodyFirst", runs(styledRuns(smartText(P.about_author)))); }
+  for (const e of MT.back) {
+    if (e.legacy) { p("Heading1", t(pr.S("about")), brk); p("BodyFirst", runs(styledRuns(smartText(e.text)))); }
+    else matterDocx(e);
+  }
   const ns = 'xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" mc:Ignorable="w14"';
   const tw20 = v => Math.round(v * 1440), lead = Math.round(pr.lead_pt * 20), bsz = Math.round(pr.body_pt * 2);
   const sect = `<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="${tw}" w:h="${th}"/><w:pgMar w:top="${tw20(M.top)}" w:right="${tw20(M.outside)}" w:bottom="${tw20(M.bottom)}" w:left="${tw20(inside)}" w:header="${tw20(M.top / 2)}" w:footer="${tw20(M.bottom / 2)}" w:gutter="0"/><w:titlePg/></w:sectPr>`;
@@ -6523,6 +6783,10 @@ async function buildProseDocx(ctx) {
     + style("Scene", "Scene Break", `${centre}<w:spacing w:before="200" w:after="200" w:line="240" w:lineRule="auto"/>`, "")
     + style("Picture", "Picture", `${centre}<w:keepNext/><w:spacing w:before="240" w:after="240" w:line="240" w:lineRule="auto"/>`, "")
     + style("Footer", "footer", centre, sz(pr.folio_pt || 9.5))
+    + (MT.legacy ? "" : style("Epigraph", "Epigraph", `${centre}<w:spacing w:before="1440" w:after="240" w:line="${lead}" w:lineRule="auto"/>`, italicCs ? "<w:i/><w:iCs/>" : pr.useItalic ? "<w:i/>" : "")
+      + style("EpigraphSource", "Epigraph Source", `${centre}<w:spacing w:after="240" w:line="${lead}" w:lineRule="auto"/>`, "")
+      + style("ListItem", "List Item", `<w:ind w:left="360" w:hanging="360"/><w:tabs><w:tab w:val="left" w:pos="360"/></w:tabs><w:spacing w:after="60" w:line="${lead}" w:lineRule="auto"/>`, "")
+      + style("AlsoBy", "Also By", `${centre}<w:spacing w:after="120" w:line="${lead}" w:lineRule="auto"/>`, ""))
     + `</w:styles>`;
   const footerXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:pStyle w:val="Footer"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>`;
   const emb = docxFonts(fonts, fam);
@@ -6675,6 +6939,8 @@ async function buildProseEpub(ctx, cover) {
   for (const c of book.chapters) { allText.push(c.label, c.title, chapterLine(c)); for (const it of c.items) for (const r of it.runs || it.head || []) allText.push(r.text); }
   for (const p of book.parts || []) { allText.push(p.label, p.title, chapterLine(p)); for (const it of p.items) for (const r of it.runs || []) allText.push(r.text); }
   for (const o of [pr.title_ornament, pr.scene_ornament]) if (o) allText.push(o.text);
+  const MT = proseMatter(cfg, pr);
+  if (!MT.legacy) allText.push(...matterWords(MT, S), S("dedication"), S("epigraph"));
   allText = allText.filter(Boolean).join(" ");
   const family = (P.fonts || {}).family || fonts.r.font.family || "Book", css = [], weights = { r: ["normal", "normal"], i: ["normal", "italic"], b: ["bold", "normal"], bi: ["bold", "italic"], d: ["normal", "normal"] };
   const dFamily = fonts.d ? `${fonts.d.font.family || "Display"} Display` : null;
@@ -6744,6 +7010,15 @@ h1.parttitle { text-align: center; font-size: ${em(pr.part_title_pt / pr.body_pt
 p.epigraph { text-align: center; text-indent: 0; font-style: italic; margin: 0.4em 10%; }`);
   const mapIds = Object.entries(P.pictures || {}).filter(([id, p]) => p.slot === "map" && pics[id]).map(([id]) => id);
   if (mapIds.length) css.push("figure.map { margin: 0; text-align: center; page-break-before: always; page-break-after: always; }\nfigure.map img { width: 100%; height: auto; }");
+  if (!MT.legacy) css.push(`p.dedication.more { margin-top: 1em; }
+.epigraph-page { margin-top: 30%; }
+.epigraph-page p { text-align: center; text-indent: 0; font-style: italic; margin: 0 8% 0.8em 8%; }
+.epigraph-page p.attrib { font-style: normal; }
+h3.msub { font-size: 1em; font-weight: bold; text-align: left; margin: 1.2em 0 0.4em 0; }
+p.li { text-indent: -1.2em; margin-left: 1.2em; }
+p.li + p.li { margin-top: 0.2em; }
+p.alsoby { text-align: center; text-indent: 0; margin: 0.4em 0; }
+.titlepage p.subtitle { font-size: 1.2em; margin: 0 0 0.8em 0; }`);
   await zip.add("OEBPS/style.css", css.join("\n") + "\n"); manifest.push(`<item id="css" href="style.css" media-type="text/css"/>`);
   // pictures: at most 1600 px wide; greyscale for a black-and-white book unless prose.ebook.colour_pictures
   const used = new Set(); for (const c of book.chapters) for (const it of c.items) if (it.pic && pics[it.pic]) used.add(it.pic);
@@ -6779,11 +7054,43 @@ p.epigraph { text-align: center; text-indent: 0; font-style: italic; margin: 0.4
   const orn = o => (o ? `<p class="orn">${xmlEsc(o.text)}</p>` : "");
   const fig = (id, cls) => { const p = epPics[id]; return p ? `<figure class="${cls}"><img src="images/${id}.jpg" alt="${xmlEsc((P.pictures[id] || {}).alt || "")}" width="${p.w}" height="${p.h}"/></figure>` : ""; };
   if (cover) await addDoc("cover", S("cover"), `<section epub:type="cover" style="text-align:center"><img src="images/cover.jpg" alt="${xmlEsc(S("cover_alt", { title: book.title }))}" style="max-width:100%;height:auto"/></section>`, false);
-  await addDoc("title", book.title, `<section epub:type="titlepage" class="titlepage"><h1>${xmlEsc(book.title)}</h1>${orn(pr.title_ornament)}<p>${pr.useItalic ? `<em>${xmlEsc(S("by"))}</em>` : xmlEsc(S("by"))}</p></section>`, false);
-  await addDoc("copyright", S("copyright"), `<section epub:type="copyright-page" class="copyright">${(fm.copyright_lines || [cfg.copyright || ""]).map(l => l ? `<p>${xmlEsc(l)}</p>` : "<p>&#160;</p>").join("")}</section>`, false);
-  if (fm.dedication) await addDoc("dedication", S("dedication"), `<section epub:type="dedication"><p class="dedication">${xmlEsc(fm.dedication)}</p></section>`, false);
-  const navAt = spine.length;
-  for (const id of mapIds) await addDoc("map-" + id, S("map"), `<section epub:type="frontmatter"><figure class="map"><img src="images/${id}.jpg" alt="${xmlEsc(mapAlt[id])}" width="${epPics[id].w}" height="${epPics[id].h}"/></figure></section>`, false);
+  // front and back matter pages in the book's order (proseMatter), each with its epub:type
+  const docIds = new Set(), contentsAt = MT.front.findIndex(e => e.kind === "contents");
+  const matterInline = (text, base) => inline(styledRuns(smartText(text)).map(r => ({ ...r, st: matterStyle(r.st, base) })));
+  const matterDoc = async (e, side, i) => {
+    const m = MATTER[e.kind], type = m.epub || (side === "front" ? "frontmatter" : "backmatter");
+    let id = e.kind === "about" && !docIds.has("about") ? "about" : e.kind; for (let k = 2; docIds.has(id); k++) id = `${e.kind}-${k}`;
+    docIds.add(id);
+    const blocks = matterBlocks(e.text), body = [];
+    if (e.kind === "dedication") blocks.forEach((b, k) => body.push(`<p class="dedication${k ? " more" : ""}">${matterInline(b.text, "r")}</p>`));
+    else if (e.kind === "epigraph") blocks.forEach(b => body.push(/^[—–-]/.test(b.text) ? `<p class="attrib">${matterInline(b.text, "r")}</p>` : `<p>${matterInline(b.text, "r")}</p>`));
+    else {
+      body.push(`<h2 class="back">${xmlEsc(e.heading)}</h2>`);
+      let first = true;
+      for (const b of blocks) {
+        if (e.kind === "also_by") { body.push(`<p class="alsoby">${matterInline(b.text, "r")}</p>`); continue; }
+        if (b.t === "h") { body.push(`<h3 class="msub">${matterInline(b.text, "r")}</h3>`); first = true; continue; }
+        if (b.t === "li") { body.push(`<p class="li">${xmlEsc(b.mark)}&#160;${matterInline(b.text, "r")}</p>`); first = false; continue; }
+        body.push(`<p${first || ["glossary", "notes"].includes(e.kind) ? ' class="first"' : ""}>${matterInline(b.text, "r")}</p>`); first = false;
+      }
+    }
+    const title = e.heading || S(e.kind), inToc = !!m.toc && (side === "back" || i > contentsAt);
+    await addDoc(id, title, `<section epub:type="${type}"${e.kind === "epigraph" ? ' class="epigraph-page"' : ""}>${body.join("")}</section>`, inToc);
+  };
+  let navAt = -1;
+  for (const [i, e] of MT.front.entries()) {
+    if (e.kind === "half_title") continue;
+    if (e.kind === "title") {
+      const by = String(e.byline ?? "").trim() || S("by"), sub = String(e.subtitle ?? "").trim();
+      await addDoc("title", book.title, `<section epub:type="titlepage" class="titlepage"><h1>${xmlEsc(book.title)}</h1>${sub ? `<p class="subtitle">${xmlEsc(sub)}</p>` : ""}${orn(pr.title_ornament)}<p>${pr.useItalic ? `<em>${xmlEsc(by)}</em>` : xmlEsc(by)}</p></section>`, false);
+    }
+    else if (e.kind === "copyright") await addDoc("copyright", S("copyright"), `<section epub:type="copyright-page" class="copyright">${e.lines.map(l => l ? `<p>${xmlEsc(l)}</p>` : "<p>&#160;</p>").join("")}</section>`, false);
+    else if (e.kind === "dedication" && e.legacy) { docIds.add("dedication"); await addDoc("dedication", S("dedication"), `<section epub:type="dedication"><p class="dedication">${xmlEsc(e.text)}</p></section>`, false); }
+    else if (e.kind === "contents") navAt = spine.length;
+    else if (e.kind === "maps") { for (const id of mapIds) await addDoc("map-" + id, S("map"), `<section epub:type="frontmatter"><figure class="map"><img src="images/${id}.jpg" alt="${xmlEsc(mapAlt[id])}" width="${epPics[id].w}" height="${epPics[id].h}"/></figure></section>`, false); }
+    else await matterDoc(e, "front", i);
+  }
+  if (navAt < 0) navAt = spine.length;
   if (pr.half_title) report.add("  the half title is a print page only (an eBook opens on its cover and title page)");
   const hasParts = (book.parts || []).length > 0;
   let ci = 0, pi = 0;
@@ -6818,7 +7125,10 @@ p.epigraph { text-align: center; text-indent: 0; font-style: italic; margin: 0.4
     body.push("</section>");
     await addDoc("chapter-" + ci, c.label && c.title ? `${c.label}: ${c.title}` : c.title || c.label, body.join("\n"), true, hasParts && c.part ? 1 : 0);
   }
-  if (P.about_author) await addDoc("about", S("about"), `<section epub:type="backmatter"><h2 class="back">${xmlEsc(S("about"))}</h2><p class="first">${inline(styledRuns(smartText(P.about_author)))}</p></section>`, true);
+  for (const [i, e] of MT.back.entries()) {
+    if (e.legacy) { docIds.add("about"); await addDoc("about", S("about"), `<section epub:type="backmatter"><h2 class="back">${xmlEsc(S("about"))}</h2><p class="first">${inline(styledRuns(smartText(e.text)))}</p></section>`, true); }
+    else await matterDoc(e, "back", i);
+  }
   // chapters inside a part nest under it
   const navOl = toc.map((t, i) => {
     const a = `<a href="${t.id}.xhtml">${xmlEsc(t.title)}</a>`, next = toc[i + 1];
@@ -6886,6 +7196,8 @@ async function runProseBuild(b, cfg, source, formats, opts, report, out, nm, saf
     for (const { f, sts } of seen.values()) report.add(`  ${sts.join(", ")}: ${baseName(f.path)} (${f.label}, kerning: ${f.font.kernSource})`); }
   settleItalic(pr, fonts, book, report);
   if (pr.S.missing.length) report.warn(`the builder has no ${cfg.language} words for ${pr.S.missing.join(", ")}: English is used; set them in prose.strings`);
+  { const M = proseMatter(cfg, pr), keys = [...new Set([...M.front, ...M.back].filter(e => !e.legacy && e.autoHead && MATTER[e.kind].head).map(e => MATTER[e.kind].head))], gone = pr.S.missingOf(keys);
+    if (gone.length) report.warn(`the builder has no ${cfg.language} words for the headings ${gone.join(", ")}: English is used; type the headings in the Pages step or set them in prose.strings`); }
   report.add(`  shaping: HarfBuzz ${HB.version()} (${HB.release}), language ${cfg.language || "en"}`);
   const displayRoles = Object.entries(pr.fonts || {}).filter(([, v]) => v === "display").map(([k]) => k.replace(/_/g, " "));
   if (displayRoles.length && fonts.d) report.add(`  display face (${displayRoles.join(", ")}): ${fonts.d.label}`);
@@ -7300,7 +7612,7 @@ const Steps = {
   cur: "folder",
   names: { folder: "Book folder", pages: "Pages", covers: "Cover text", text: "Book text", comic: "Comic pages", build: "Build", save: "Save the files" },
   tabs() { return [...document.querySelectorAll(".steps [role=tab]")]; },
-  shown(id) { const sec = { comic: "comiced", pages: "pageed", text: "texted" }[id]; return !sec || !$(sec).classList.contains("hidden"); },
+  shown(id) { if (id === "pages") return !$("pageed").classList.contains("hidden") || !$("proseed").classList.contains("hidden"); const sec = { comic: "comiced", text: "texted" }[id]; return !sec || !$(sec).classList.contains("hidden"); },
   open(id) {
     if (id === "folder") return true;
     if (!source) return false;
@@ -7320,6 +7632,7 @@ const Steps = {
     this.refresh();
     if (window.scrollY > 0) window.scrollTo(0, 0);
     if (id === "pages" && PG.open) pgDraw();
+    if (id === "pages" && PP.open) { ppDraw(); ppSchedule(); }
     if (id === "text" && TE.open) teSchedule();
   },
   refresh() {
@@ -8099,6 +8412,7 @@ function setWorkLang(l) {
   if (ceEntries().length) { cePanel(); ceRender(); }
   if (TE.open) { tePanel(); teSchedule(true); }
   if (PG.open) pgDraw();
+  if (PP.open) { ppDraw(); ppSchedule(); }
 }
 $("worklang").addEventListener("change", e => setWorkLang(e.target.value));
 $("lang").addEventListener("change", e => setWorkLang(e.target.value));
@@ -9097,7 +9411,11 @@ async function pgThumbs() {
   if (PG.again) { PG.again = false; if (Steps.cur === "pages") pgThumbs(); }
 }
 function pagesEditorOpen() {
-  const show = !!ED.raw && !ED.raw.prose && (ED.raw.pages || []).length > 0;
+  const prose = !!ED.raw && !!ED.raw.prose;
+  $("proseed").classList.toggle("hidden", !prose);
+  if (prose) { $("pageed").classList.add("hidden"); PG.open = false; proseEditorOpen(); return; }
+  PP.open = false;
+  const show = !!ED.raw && (ED.raw.pages || []).length > 0;
   $("pageed").classList.toggle("hidden", !show);
   if (!show) return;
   PG.undo = []; PG.sel = null; PG.orig = new WeakMap(); PG.open = true;
@@ -9172,6 +9490,384 @@ $("psec").addEventListener("click", pgToggleSection);
 $("pundo").addEventListener("click", pgUndo);
 $("psingle").addEventListener("change", e => { PG.single = e.target.checked; if (PG.sel) PG.sel = [PG.sel[0], PG.sel[0]]; pgDraw(); });
 $("psave").addEventListener("click", async () => { await designerSave(); pgStatus($("dstatus").textContent || "Saved."); });
+
+// ---------------------------------------------------------------- front and back matter of a chapter book (the "Pages" step)
+// A prose book's pages in order: its front matter, the parts and chapters from the manuscript (read-only here: they
+// move in the manuscript), and its back matter. Pages are added from a list of kinds (MATTER), removed, moved within
+// their group, and their words typed in place with the word editor's marks. The half title and contents are switched
+// on and off (prose.print.half_title, prose.print.contents); the title page and copyright page stay (KDP needs them).
+// Edits go into ED.raw.prose.front_matter.pages and back_matter.pages (proseMatter reads them); the first edit
+// moves a book's older keys (front_matter.dedication, front_matter.copyright_lines, about_author) into those lists.
+// Words are per edition: the Working language picker edits each language's words (a language map, as elsewhere).
+const PP = { open: false, sel: null, undo: [], L: null, M: null, ctx: null, busy: false, again: false, timer: 0, typing: false, typingT: 0, drag: null, all: false, err: null };
+const PP_FRONT_ORDER = ["half_title", "also_by", "title", "copyright", "dedication", "epigraph", "contents", "maps", "foreword", "preface", "acknowledgements", "introduction"];
+const PP_BACK_ORDER = ["afterword", "acknowledgements", "appendix", "glossary", "notes", "about", "also_by"];
+const PP_MANY = new Set(["appendix", "notes"]);
+function ppP() { return ED.raw.prose || (ED.raw.prose = {}); }
+function ppHasLists() { const P = ppP(); return Array.isArray((P.front_matter || {}).pages) || Array.isArray((P.back_matter || {}).pages); }
+function ppStatus(msg, warn) { $("ppstatus").innerHTML = warn ? `<span class="warn">${msg}</span>` : msg; }
+// the settled lists for the working language (headings and starts filled in), each entry with .raw: its book.json entry
+function ppMatter() {
+  const cfg = localise(ED.raw, edLang()), pr = proseSettings(cfg);
+  return { M: proseMatter(cfg, pr), pr, cfg };
+}
+// copyright_lines (a list of lines, of language maps, or a language map of lists) as one text with a line per line
+function ppJoinLines(v) {
+  const src = ED.raw.language || "en";
+  if (Array.isArray(v)) {
+    if (!v.some(edIsMap)) return v.join("\n");
+    const langs = new Set(); v.forEach(x => { if (edIsMap(x)) Object.keys(x).forEach(l => langs.add(l)); });
+    const m = {}; for (const l of langs) m[l] = v.map(x => edIsMap(x) ? String(x[l] ?? x[src] ?? "") : String(x ?? "")).join("\n"); return m;
+  }
+  if (edIsMap(v)) { const m = {}; for (const [l, x] of Object.entries(v)) m[l] = Array.isArray(x) ? x.join("\n") : String(x ?? ""); return m; }
+  return v;
+}
+// Write the two lists into book.json (in the order the builder lays them out) if the book doesn't have them yet,
+// moving the older keys into them. Called by every change, after its Undo snapshot.
+function ppEnsure() {
+  const P = ppP(), fm = P.front_matter || (P.front_matter = {}), bm = P.back_matter || (P.back_matter = {});
+  const M = proseMatter(ED.raw, { S: () => "" });   // the raw book.json: words stay language maps
+  const clean = e => { const o = Object.assign({}, e.raw); delete o.legacy; return o; };
+  if (!Array.isArray(fm.pages) || fm.pages.length !== M.front.length) {
+    const had = Array.isArray(fm.pages);
+    fm.pages = M.front.map(e => {
+      const o = clean(e);
+      if (!had && e.kind === "copyright" && o.text === undefined && fm.copyright_lines !== undefined) o.text = ppJoinLines(fm.copyright_lines);
+      return o;
+    });
+    if (!had) { delete fm.dedication; delete fm.copyright_lines; }
+  }
+  if (!Array.isArray(bm.pages) || bm.pages.length !== M.back.length) { const had = Array.isArray(bm.pages); bm.pages = M.back.map(clean); if (!had) delete P.about_author; }
+}
+function ppList(side) { const P = ppP(); return ((side === "front" ? P.front_matter : P.back_matter) || {}).pages || []; }
+// the book.json entry behind a settled entry (the n-th of its kind), or what stands for it in a book without the lists
+function ppRawEntry(side, i, e) {
+  const L = (side === "front" ? PP.M.front : PP.M.back), n = L.slice(0, i + 1).filter(x => x.kind === e.kind).length;
+  const list = ppList(side), hit = list.filter(x => x && x.kind === e.kind)[n - 1];
+  if (hit) return hit;
+  const P = ppP(), fm = P.front_matter || {};
+  if (e.kind === "dedication" && e.legacy) return { kind: "dedication", text: fm.dedication };
+  if (e.kind === "about" && e.legacy) return { kind: "about", text: P.about_author };
+  return { kind: e.kind };
+}
+function ppState() {
+  const P = ppP();
+  return JSON.stringify({ order: Object.keys(P), fm: P.front_matter, bm: P.back_matter, ab: P.about_author, print: P.print });
+}
+function ppSnapshot() { PP.undo.push(ppState()); if (PP.undo.length > 120) PP.undo.shift(); ED.dirty = true; }
+// put prose back as it was, keys in their old order (Save book.json then writes the file as it was)
+function ppUndo() {
+  const s = PP.undo.pop(); if (!s) { ppStatus("Nothing to undo."); return; }
+  const o = JSON.parse(s), P = ppP(), mine = { front_matter: o.fm, back_matter: o.bm, about_author: o.ab, print: o.print }, cur = Object.assign({}, P);
+  for (const k of Object.keys(P)) delete P[k];
+  for (const k of o.order) { const v = k in mine ? mine[k] : cur[k]; if (v !== undefined) P[k] = v; }
+  for (const [k, v] of Object.entries(cur)) if (!o.order.includes(k) && !(k in mine)) P[k] = v;
+  ppAfter("Undone.");
+}
+// prose.print.half_title / contents: an override only when it differs from the template's value
+function ppSetPrint(k, v) {
+  const P = ppP(), base = pathGet(teTplBase(), k), def = k === "contents" ? true : false;
+  P.print = P.print || {};
+  if ((base === undefined ? def : base) === v) delete P.print[k]; else P.print[k] = v;
+}
+function ppPrintOn(k) { const pr = proseSettings(localise(ED.raw, edLang())); return k === "contents" ? pr.contents !== false : !!pr.half_title; }
+function ppAfter(msg) { ppDraw(); ppSchedule(); ppStatus((msg || "") + (ED.dirty ? " Not saved yet." : "")); }
+// ---- changes
+function ppAdd(side, kind) {
+  ppSnapshot(); ppEnsure();
+  const list = ppList(side), order = side === "front" ? PP_FRONT_ORDER : PP_BACK_ORDER, k = order.indexOf(kind);
+  let at = 0;
+  list.forEach((e, i) => { const j = order.indexOf(e.kind); if (j >= 0 && j <= k) at = i + 1; });
+  const S = proseStrings(localise(ED.raw, edLang())), e = { kind, text: "" };
+  if (kind === "appendix") {   // Appendix A, B ... once there are two
+    const apps = list.filter(x => x.kind === "appendix");
+    if (apps.length) {
+      const letter = i => String.fromCharCode(65 + i);
+      apps.forEach((a, i) => { if (!edLangText(a.heading).trim()) a.heading = edLangSet(a.heading, `${S("appendix")} ${letter(i)}`); });
+      e.heading = edLangSet(undefined, `${S("appendix")} ${letter(apps.length)}`);
+    }
+  }
+  list.splice(at, 0, e);
+  PP.sel = { side, i: at };
+  ppAfter(`Added ${hEsc(MATTER[kind].label.toLowerCase())}: type its words on the right.`);
+  setTimeout(() => { const t = $("ppedit").querySelector("textarea"); if (t) t.focus(); }, 0);
+}
+function ppFixed(e) { return ["half_title", "title", "copyright"].includes(e.kind); }
+function ppMove(d) {
+  const s = PP.sel; if (!s || s.story !== undefined) { ppStatus("Select a front or back matter page first."); return; }
+  const { M } = ppMatter(), L = s.side === "front" ? M.front : M.back, e = L[s.i];
+  if (!e || ppFixed(e)) { ppStatus("The half title, title page and copyright page stay where they are."); return; }
+  let to;
+  if (d < 0) { if (s.i === 0) { ppStatus(`It is already the first page of the ${s.side} matter.`); return; } to = L[s.i - 1].kind === "copyright" ? L.findIndex(x => x.kind === "title") : s.i - 1; }
+  else { if (s.i >= L.length - 1) { ppStatus(`It is already the last page of the ${s.side} matter.`); return; } to = (L[s.i + 1].kind === "title" ? L.findIndex(x => x.kind === "copyright") : s.i + 1) + 1; }
+  ppDropAt(s.side, s.i, to);
+}
+function ppRemove() {
+  const s = PP.sel; if (!s || s.story !== undefined) { ppStatus("Select a front or back matter page first."); return; }
+  ppSnapshot(); ppEnsure();
+  const list = ppList(s.side), e = list[s.i];
+  if (!e) return;
+  if (MATTER[e.kind].gen) { PP.undo.pop(); ppStatus(e.kind === "half_title" || e.kind === "contents" ? "Switch it off instead (its box on the list)." : e.kind === "maps" ? "Maps come from the book's map pictures; they can't be removed here." : "The title page and copyright page are needed for KDP."); return; }
+  const name = edLangText(e.heading) || MATTER[e.kind].label;
+  list.splice(s.i, 1);
+  PP.sel = list.length ? { side: s.side, i: Math.min(s.i, list.length - 1) } : null;
+  ppAfter(`Took ${hEsc(name)} out of the book. Press Undo to put it back.`); ppFocus();
+}
+function ppToggle(kind, on) {
+  ppSnapshot(); ppEnsure();
+  ppSetPrint(kind === "half_title" ? "half_title" : "contents", on);
+  ppAfter(`${kind === "half_title" ? "Half title" : "Contents page"} ${on ? "on" : "off"}.${kind === "contents" && !on ? " The eBook keeps its table of contents (readers need it)." : ""}`);
+}
+// a field of the selected entry (heading, text, subtitle, byline, start) in the working language
+function ppSetField(key, val) {
+  const s = PP.sel; if (!s || s.story !== undefined) return;
+  if (!PP.typing) ppSnapshot();
+  PP.typing = true; clearTimeout(PP.typingT); PP.typingT = setTimeout(() => { PP.typing = false; }, 1200);
+  ppEnsure();
+  const e = ppList(s.side)[s.i]; if (!e) return;
+  if (key === "start") e.start = val;
+  else { const v = edLangSet(e[key], val); if (v === "" || v === undefined) delete e[key]; else e[key] = v; }
+  ED.dirty = true; ppSchedule(); ppDrawList();
+}
+// ---- the word editor's buttons (as the Book text step's): whole selected lines, or the selected words
+function ppWordsAct(act) {
+  const ta = $("ppedit").querySelector("textarea[data-f=text]"); if (!ta) return;
+  const put = (v, a, b) => { ta.value = v; ta.setSelectionRange(a, b); ta.focus(); PP.typing = false; ppSetField("text", v); };
+  const lines = f => {
+    const v = ta.value, a = v.lastIndexOf("\n", ta.selectionStart - 1) + 1, e0 = v.indexOf("\n", Math.max(ta.selectionEnd - (ta.selectionEnd > ta.selectionStart && v[ta.selectionEnd - 1] === "\n" ? 1 : 0), a)), b = e0 < 0 ? v.length : e0;
+    const out = v.slice(a, b).split("\n").map(l => l.trim() ? f(l) : l).join("\n");
+    put(v.slice(0, a) + out + v.slice(b), a, a + out.length);
+  };
+  const strip = l => l.replace(/^\s*##\s+/, "").replace(/^\s*([-*•]|\d+[.)])\s+/, "");
+  if (act === "bold" || act === "italic") {
+    const mk = act === "bold" ? "**" : "*", v = ta.value, a = ta.selectionStart, b = ta.selectionEnd;
+    if (a === b) { ppStatus("Select the words first, then press " + (act === "bold" ? "Bold" : "Italic") + "."); return; }
+    let sel = v.slice(a, b); const lead = sel.match(/^\s*/)[0], trail = sel.match(/\s*$/)[0]; sel = sel.trim();
+    const around = v.slice(a - mk.length, a) === mk && v.slice(b, b + mk.length) === mk && (mk === "**" || (v[a - 2] !== "*" && v[b + 1] !== "*"));
+    if (around) { put(v.slice(0, a - mk.length) + v.slice(a, b) + v.slice(b + mk.length), a - mk.length, b - mk.length); return; }
+    const has = mk === "**" ? /^\*\*[\s\S]*\*\*$/.test(sel) : /^\*(?!\*)[\s\S]*(?<!\*)\*$/.test(sel);
+    const inner = has ? sel.slice(mk.length, -mk.length) : mk + sel + mk;
+    put(v.slice(0, a) + lead + inner + trail + v.slice(b), a, a + lead.length + inner.length + trail.length); return;
+  }
+  if (act === "text") lines(l => strip(l));
+  if (act === "sub") lines(l => "## " + strip(l).replace(/\*\*/g, ""));
+  if (act === "item") lines(l => "- " + strip(l));
+  if (act === "num") { let n = 0; lines(l => `${++n}. ${strip(l)}`); }
+}
+// ---- drawing
+function ppRowsFor(side) {
+  const { M } = PP.M ? { M: PP.M } : ppMatter();
+  return (side === "front" ? M.front : M.back).map((e, i) => ({ e, i }));
+}
+function ppSideText(e) {
+  if (e.kind === "title" || e.kind === "copyright") return "needed for KDP";
+  if (e.kind === "maps" || e.kind === "half_title" || e.kind === "contents") return "";
+  return e.start === "any" ? "next page" : "right-hand page";
+}
+function ppEntryTitle(e, cfg, pr) {
+  const first = t => { const l = String(t ?? "").split("\n").map(x => x.replace(/^\s*(##\s+|[-*•]\s+|\d+[.)]\s+)/, "").replace(/\*/g, "").trim()).find(Boolean); return l || ""; };
+  if (e.kind === "half_title") return `${hEsc(PP.bookTitle || cfg.title || "")} <small>(from the template's settings)</small>`;
+  if (e.kind === "title") return `${hEsc(PP.bookTitle || cfg.title || "")} <small>${hEsc(String(e.byline ?? "").trim() || pr.S("by"))}</small>`;
+  if (e.kind === "copyright") { const l = (e.lines || []).filter(x => String(x).trim()); return `${hEsc(l[0] || "(no copyright line yet)")} <small>${l.length > 1 ? `${l.length} lines` : ""}</small>`; }
+  if (e.kind === "contents") return `${hEsc(e.heading)} <small>(made by the builder)</small>`;
+  if (e.kind === "maps") return `${PP.mapNames.length ? hEsc(PP.mapNames.join(", ")) : ""} <small>(map pictures)</small>`;
+  if (e.kind === "dedication" || e.kind === "epigraph") return hEsc(first(e.text)) || `<small>(no words yet)</small>`;
+  return hEsc(e.heading);
+}
+function ppDrawList() {
+  const { M, cfg, pr } = ppMatter(); PP.M = M;
+  const L = PP.L, pageOf = e => e.page;   // pages from the last layout (matched by kind and place)
+  const lastPages = PP.pagesByKey || {};
+  const counts = {}, key = e => { counts[e.kind] = (counts[e.kind] || 0) + 1; return `${e.kind}#${counts[e.kind]}`; };
+  const row = (side, e, i) => {
+    const k = key(e), pg = lastPages[side + ":" + k], sel = PP.sel && PP.sel.side === side && PP.sel.i === i, m = MATTER[e.kind];
+    const off = (e.kind === "half_title" && !ppPrintOn("half_title")) || (e.kind === "contents" && !ppPrintOn("contents"));
+    const toggle = e.kind === "half_title" || e.kind === "contents" ? `<label class="sw"><input type="checkbox" data-pptog="${e.kind}"${off ? "" : " checked"}> on</label>` : "";
+    const rm = !m.gen ? `<button type="button" data-pprm="${side}:${i}">Remove</button>` : "";
+    return `<div class="mrow${sel ? " sel" : ""}${off ? " off" : ""}" data-side="${side}" data-i="${i}" tabindex="${sel ? 0 : -1}" role="option" aria-selected="${!!sel}"${ppFixed(e) ? "" : ' draggable="true"'}>`
+      + `<span class="grip${ppFixed(e) ? " no" : ""}" aria-hidden="true">&#8942;&#8942;</span><span class="pg">${off ? "" : pg || ""}</span><span class="kind">${hEsc(m.label.toLowerCase())}</span>`
+      + `<span class="ttl">${ppEntryTitle(e, cfg, pr)}</span><span class="side">${ppSideText(e)}</span>${toggle}${rm}</div>`;
+  };
+  const addSel = side => {
+    const have = new Set((side === "front" ? M.front : M.back).map(e => e.kind));
+    const opts = Object.entries(MATTER).filter(([k, m]) => !m.gen && (m.side === side || m.side === "both") && (PP_MANY.has(k) || !have.has(k)));
+    return `<select data-ppadd="${side}" aria-label="Add a ${side} matter page"><option value="">Add a page...</option>${opts.map(([k, m]) => `<option value="${k}">${hEsc(m.label)}</option>`).join("")}</select>`;
+  };
+  const range = (a, b) => a && b ? `page${a === b ? "" : "s"} ${a}${a === b ? "" : "-" + b}` : "";
+  let h = `<div class="grp"><h3>Front matter <span class="meta">${range(PP.span && PP.span.front[0], PP.span && PP.span.front[1])}</span><span class="sp"></span>${addSel("front")}</h3><div role="listbox" aria-label="Front matter">`;
+  M.front.forEach((e, i) => { if (e.kind === "maps" && !PP.mapNames.length) { key(e); return; } h += row("front", e, i); });
+  h += `</div></div>`;
+  // the story: parts and chapters from the manuscript, read-only
+  const st = PP.story || [];
+  const shown = PP.all || st.length <= 8 ? st : [...st.slice(0, 4), null, ...st.slice(-2)];
+  h += `<div class="grp story"><h3>The story <span class="meta">${range(PP.span && PP.span.story[0], PP.span && PP.span.story[1])}${PP.span ? ", " : ""}from ${hEsc((ED.raw.prose || {}).manuscript || "manuscript.md")} (read-only here)</span></h3>`;
+  for (const s of shown) {
+    if (!s) { h += `<div class="msfold"><button type="button" class="linkish" data-ppall="1">${st.length - 6} more (show all)</button></div>`; continue; }
+    h += `<div class="mrow ms ${s.part ? "part" : "ch"}" data-story="${s.k}"><span class="grip no" aria-hidden="true">&#8942;&#8942;</span><span class="pg">${s.page || ""}</span><span class="kind">${s.part ? "part" : "chapter"}</span><span class="ttl">${hEsc(s.text)}</span></div>`;
+  }
+  if (PP.all && st.length > 8) h += `<div class="msfold"><button type="button" class="linkish" data-ppall="0">Show fewer</button></div>`;
+  if (!st.length) h += `<p class="hint">The chapters appear here once the manuscript has been read.</p>`;
+  h += `</div>`;
+  h += `<div class="grp"><h3>Back matter <span class="meta">${range(PP.span && PP.span.back[0], PP.span && PP.span.back[1])}</span><span class="sp"></span>${addSel("back")}</h3><div role="listbox" aria-label="Back matter">`;
+  M.back.forEach((e, i) => { h += row("back", e, i); });
+  if (!M.back.length) h += `<p class="hint">No back matter yet: add an afterword, acknowledgements, an appendix, a glossary, notes or an about-the-author page.</p>`;
+  h += `</div></div>`;
+  $("pplist").innerHTML = h;
+  const s = PP.sel, total = L ? L.pages.length : 0;
+  const selE = s && s.story === undefined ? (s.side === "front" ? M.front : M.back)[s.i] : null;
+  $("ppcount").textContent = `${total ? `${total} pages` : ""}${PP.span ? ` (${PP.span.front[1] || 0} front, ${PP.span.story[1] - PP.span.story[0] + 1} story, ${total - PP.span.story[1]} back)` : ""}${selE ? `. Selected: ${selE.heading || MATTER[selE.kind].label}${selE.page ? `, page ${selE.page}` : ""}` : ""}`;
+  for (const b of ["ppup", "ppdown", "ppdel"]) $(b).disabled = !selE || (b === "ppdel" ? !!MATTER[selE.kind].gen : ppFixed(selE));
+}
+function ppDraw() { if (!ED.raw || !PP.open) return; ppDrawList(); ppPanel(); }
+function ppFocus() { const el = PP.sel && $("pplist").querySelector(`.mrow[data-side="${PP.sel.side}"][data-i="${PP.sel.i}"]`); if (el) { el.focus({ preventScroll: false }); el.scrollIntoView({ block: "nearest" }); } }
+function ppPanel() {
+  const s = PP.sel, box = $("ppedit");
+  if (!s) { box.innerHTML = `<div class="mpanel"><p class="hint" style="margin:0">Select a page on the left to see it and type its words, or add one with <b>Add a page</b>.</p></div><div class="pv" id="ppview"></div>`; ppPreview(); return; }
+  if (s.story !== undefined) {
+    const it = (PP.story || []).find(x => x.k === s.story);
+    box.innerHTML = `<div class="mpanel"><h3>${hEsc(it ? it.text : "")} <span class="kind">${it && it.part ? "part" : "chapter"}</span></h3><p class="hint" style="margin:0">This ${it && it.part ? "part" : "chapter"} comes from the manuscript. Change its words, or move it, in ${hEsc((ED.raw.prose || {}).manuscript || "manuscript.md")}.</p></div><div class="pv" id="ppview"></div>`;
+    ppPreview(); return;
+  }
+  const { M, pr } = ppMatter(), e = (s.side === "front" ? M.front : M.back)[s.i];
+  if (!e) { PP.sel = null; ppPanel(); return; }
+  PP.M = M;
+  const raw = ppRawEntry(s.side, s.i, e), m = MATTER[e.kind], hint = v => { const t = edLangHint(v); return t ? `<div class="hint">${t}</div>` : ""; };
+  const hd = (key, label, ph, note) => `<label class="f" for="ppf-${key}">${label}</label><input type="text" id="ppf-${key}" data-f="${key}" value="${hEsc(edLangText(raw[key]))}" placeholder="${hEsc(ph)}">${hint(raw[key])}${note ? `<div class="hint">${note}</div>` : ""}`;
+  const starts = `<label class="f" style="margin-top:8px">Starts on <select data-f="start" style="font-weight:400"><option value="recto"${e.start !== "any" ? " selected" : ""}>a right-hand page</option><option value="any"${e.start === "any" ? " selected" : ""}>the next page</option></select></label>`;
+  const words = (rows, note) => `<label class="f" for="ppf-text">Words</label><div class="wbar" role="toolbar" aria-label="Word marks"><button type="button" data-ppw="text">Text</button><button type="button" data-ppw="bold"><b>Bold</b></button><button type="button" data-ppw="italic"><i>Italic</i></button><button type="button" data-ppw="sub">Subheading</button><button type="button" data-ppw="item">List item</button><button type="button" data-ppw="num">Numbered</button></div>`
+    + `<textarea id="ppf-text" data-f="text" rows="${rows}" spellcheck="true">${hEsc(edLangText(raw.text))}</textarea>${hint(raw.text)}<div class="hint">${note || "Leave a blank line between paragraphs. Select words and press Bold or Italic; select lines and press Subheading, List item or Numbered."}</div>`;
+  let body = "";
+  if (e.kind === "half_title") body = `<p class="hint">The book's title alone on the first page, with a blank page behind it. ${ppPrintOn("half_title") ? "On" : "Off"}: switch it with its box on the list (the same setting as Book text, Title page, parts and maps).</p>`;
+  else if (e.kind === "title") body = `<p class="hint">The title comes from the manuscript's first line (# Title).</p>` + hd("subtitle", "Subtitle", "(none)") + hd("byline", "Byline", pr.S("by"), "Leave it empty for the usual wording. {author} is replaced by the author's name.");
+  else if (e.kind === "copyright") body = `<label class="f" for="ppf-text">Copyright page</label><textarea id="ppf-text" data-f="text" rows="8" class="plain">${hEsc(edLangText(raw.text !== undefined ? raw.text : ppJoinLines((ppP().front_matter || {}).copyright_lines) ?? ED.raw.copyright ?? ""))}</textarea>${hint(raw.text)}<div class="hint">One line per line, set small at the foot of the page; an empty line leaves a gap. It sits on the back of the title page.</div>`;
+  else if (e.kind === "contents") body = hd("heading", "Heading", pr.S("contents")) + `<p class="hint">The builder writes the entries and page numbers: the front matter pages after this one, the parts and chapters, and the back matter. ${ppPrintOn("contents") ? "On" : "Off: the print book has no contents page; the eBook keeps its table of contents"}.</p>`;
+  else if (e.kind === "maps") body = `<p class="hint">The book's map pictures (prose.pictures with slot "map"): ${hEsc(PP.mapNames.join(", ") || "none")}. Which side they print on is set in Book text.</p>`;
+  else if (e.kind === "dedication" || e.kind === "epigraph") body = words(6, e.kind === "epigraph" ? "Set centred in italic. Put who said it on its own line after a blank line, starting with a dash (— a saying of the Reach)." : "Set centred in italic. A blank line between lines starts a new one.") + starts;
+  else body = (m.noHead ? "" : hd("heading", "Heading", pr.S(m.head), "Shown at the top of the page, in the contents and the eBook's table of contents, and as the running head.")) + words(12, e.kind === "also_by" ? "One title per line, each centred." : "") + starts;
+  box.innerHTML = `<div class="mpanel"><h3>${hEsc(m.label)} <span class="kind">${s.side} matter</span></h3>${body}</div><div class="pv" id="ppview"></div>`;
+  ppPreview();
+}
+// ---- layout and preview: the whole book laid out by the build's own code (layoutProse), redrawn after each change
+function ppSchedule() { clearTimeout(PP.timer); PP.timer = setTimeout(ppRender, 160); }
+async function ppRender() {
+  if (PP.busy) { PP.again = true; return; }
+  PP.busy = true;
+  try {
+    const ctx = await teProseCtx();
+    for (const ch of ctx.book.chapters) for (const it of ch.items) delete it.done;
+    const L = proseLayout(ctx, null); PP.L = L; PP.ctx = ctx; PP.bookTitle = ctx.book.title;
+    PP.mapNames = Object.entries((ctx.cfg.prose || {}).pictures || {}).filter(([id, p]) => p.slot === "map" && ctx.pics[id]).map(([id]) => id);
+    const counts = {}, byKey = {};
+    for (const side of ["front", "back"]) for (const e of L.matter[side]) { counts[side + e.kind] = (counts[side + e.kind] || 0) + 1; if (e.page) byKey[`${side}:${e.kind}#${counts[side + e.kind]}`] = e.page; }
+    PP.pagesByKey = byKey;
+    const story = []; let k = 0;
+    for (const c of ctx.book.chapters) { if (c.partStart) story.push({ k: k++, part: true, text: c.partStart.label && c.partStart.title ? `${c.partStart.label}: ${c.partStart.title}` : c.partStart.title || c.partStart.label, page: c.partStart.page }); story.push({ k: k++, text: c.label && c.title ? `${c.label}: ${c.title}` : c.title || c.label, page: c.page }); }
+    PP.story = story;
+    const first = story.length ? story[0].page : 1, lastBody = L.pages.reduce((n, p) => p.chapter && !p.chapter.matter && (p.kind === "body" || p.kind === "opener" || p.kind === "picture") ? p.no : n, first);
+    PP.span = { front: [1, first - 1], story: [first, lastBody], back: [lastBody + 1, L.pages.length] };
+    PP.err = null;
+  } catch (err) { console.error(err); PP.err = err.message; ppStatus("The pages could not be laid out: " + hEsc(err.message), true); }
+  PP.busy = false;
+  if (PP.again) { PP.again = false; ppRender(); return; }
+  ppDrawList(); ppPreview();
+}
+function ppPreview() {
+  const v = $("ppview"); if (!v) return;
+  const L = PP.L, ctx = PP.ctx; if (!L || !ctx) { v.innerHTML = `<p class="hint">Laying out the book...</p>`; return; }
+  const s = PP.sel, { M } = { M: L.matter };
+  let n = null;
+  if (!s) n = L.contents[0] || 3;
+  else if (s.story !== undefined) { const it = (PP.story || []).find(x => x.k === s.story); n = it && it.page; }
+  else {
+    const list = s.side === "front" ? M.front : M.back, sel = PP.M && (s.side === "front" ? PP.M.front : PP.M.back)[s.i];
+    if (sel) { let c = 0; for (const e of (s.side === "front" ? PP.M.front : PP.M.back).slice(0, s.i + 1)) if (e.kind === sel.kind) c++; n = PP.pagesByKey[`${s.side}:${sel.kind}#${c}`] || null; }
+    if (!n && sel && sel.kind === "half_title") { v.innerHTML = `<p class="hint">The half title is off.</p>`; return; }
+    if (!n && sel && sel.kind === "contents") { v.innerHTML = `<p class="hint">The contents page is off${(PP.story || []).filter(x => !x.part).length < 2 ? " (a book of one chapter has none)" : ""}.</p>`; return; }
+    if (!n && sel && sel.kind === "maps") { v.innerHTML = `<p class="hint">This book has no map pictures.</p>`; return; }
+  }
+  if (!n) { v.innerHTML = `<p class="hint">Not laid out yet.</p>`; return; }
+  const H = 380, rtl = !!(ctx.pr && ctx.pr.rtl);   // the page and the one facing it, as the open book shows them
+  let pair = (n % 2 === 1 ? [n - 1, n] : [n, n + 1]).filter(x => x >= 1 && x <= L.pages.length); if (rtl) pair.reverse();
+  v.innerHTML = "";
+  for (const x of pair) {
+    const wrap = document.createElement("div"), c = teProseCanvas(ctx, L.pages[x - 1], H * 2);
+    c.style.height = H + "px"; c.style.width = Math.round(c.width / 2) + "px"; c.className = "pvc";
+    wrap.appendChild(c);
+    const cap = document.createElement("div"); cap.className = "pvcap"; cap.textContent = `Page ${x}`; if (x === n) cap.style.fontWeight = "600"; wrap.appendChild(cap);
+    v.appendChild(wrap);
+  }
+}
+function proseEditorOpen() {
+  PP.undo = []; PP.sel = null; PP.open = true; PP.L = null; PP.M = null; PP.story = null; PP.span = null; PP.mapNames = []; PP.all = false;
+  ppDraw(); ppSchedule();
+}
+// ---- events
+$("pplist").addEventListener("click", e => {
+  const all = e.target.closest("[data-ppall]"); if (all) { PP.all = all.dataset.ppall === "1"; ppDrawList(); return; }
+  const rm = e.target.closest("[data-pprm]"); if (rm) { const [side, i] = rm.dataset.pprm.split(":"); PP.sel = { side, i: +i }; ppRemove(); return; }
+  if (e.target.closest("select, input, label")) return;
+  const r = e.target.closest(".mrow"); if (!r) return;
+  PP.sel = r.dataset.story !== undefined ? { story: +r.dataset.story } : { side: r.dataset.side, i: +r.dataset.i };
+  ppDraw(); ppFocus();
+});
+$("pplist").addEventListener("change", e => {
+  const a = e.target.closest("[data-ppadd]"); if (a && a.value) { ppAdd(a.dataset.ppadd, a.value); return; }
+  const t = e.target.closest("[data-pptog]"); if (t) ppToggle(t.dataset.pptog, t.checked);
+});
+$("pplist").addEventListener("keydown", e => {
+  const r = e.target.closest && e.target.closest(".mrow[data-side]"); if (!r) return;
+  if (e.altKey && e.key === "ArrowUp") { e.preventDefault(); ppMove(-1); return; }
+  if (e.altKey && e.key === "ArrowDown") { e.preventDefault(); ppMove(1); return; }
+  const rows = [...$("pplist").querySelectorAll(".mrow[data-side]")], k = rows.indexOf(r);
+  const go = j => { const t = rows[j]; if (t) { PP.sel = { side: t.dataset.side, i: +t.dataset.i }; ppDraw(); ppFocus(); } };
+  if (e.key === "ArrowDown") { e.preventDefault(); go(k + 1); }
+  if (e.key === "ArrowUp") { e.preventDefault(); go(k - 1); }
+  if (e.key === "Delete") { e.preventDefault(); ppRemove(); }
+});
+$("ppedit").addEventListener("input", e => { const f = e.target.dataset && e.target.dataset.f; if (f && f !== "start") ppSetField(f, e.target.value); });
+$("ppedit").addEventListener("change", e => { const f = e.target.dataset && e.target.dataset.f; if (f === "start") { PP.typing = false; ppSetField("start", e.target.value); ppDrawList(); } });
+$("ppedit").addEventListener("mousedown", e => { if (e.target.closest && e.target.closest("[data-ppw]")) e.preventDefault(); });
+$("ppedit").addEventListener("click", e => { const b = e.target.closest("[data-ppw]"); if (b) ppWordsAct(b.dataset.ppw); });
+// drag and drop within a group
+$("pplist").addEventListener("dragstart", e => {
+  const r = e.target.closest && e.target.closest(".mrow[data-side]"); if (!r) return;
+  PP.drag = { side: r.dataset.side, i: +r.dataset.i }; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", "page"); } catch (err) { /* some browsers */ }
+});
+$("pplist").addEventListener("dragover", e => {
+  const r = e.target.closest && e.target.closest(".mrow[data-side]"); if (!PP.drag || !r || r.dataset.side !== PP.drag.side) return;
+  e.preventDefault(); for (const x of $("pplist").querySelectorAll(".dropb,.dropa")) x.classList.remove("dropb", "dropa");
+  const b = r.getBoundingClientRect(); r.classList.add(e.clientY < b.top + b.height / 2 ? "dropb" : "dropa");
+});
+$("pplist").addEventListener("dragend", () => { PP.drag = null; for (const x of $("pplist").querySelectorAll(".dropb,.dropa")) x.classList.remove("dropb", "dropa"); });
+$("pplist").addEventListener("drop", e => {
+  const r = e.target.closest && e.target.closest(".mrow[data-side]"), d = PP.drag; PP.drag = null;
+  for (const x of $("pplist").querySelectorAll(".dropb,.dropa")) x.classList.remove("dropb", "dropa");
+  if (!d || !r || r.dataset.side !== d.side) return;
+  e.preventDefault();
+  const b = r.getBoundingClientRect(), before = e.clientY < b.top + b.height / 2;
+  ppDropAt(d.side, d.i, +r.dataset.i + (before ? 0 : 1));
+});
+// move entry i of a side to sit before position to (the title and copyright pair, and the half title, stay)
+function ppDropAt(side, i, to) {
+  ppSnapshot(); ppEnsure();
+  const list = ppList(side), e = list[i];
+  if (!e || ppFixed(e)) { PP.undo.pop(); ppStatus("The half title, title page and copyright page stay where they are."); return; }
+  if (to === i || to === i + 1) { PP.undo.pop(); return; }
+  const next = list.slice(); next.splice(i, 1); const at = to > i ? to - 1 : to; next.splice(at, 0, e);
+  const t = next.findIndex(x => x.kind === "title"), h = next.findIndex(x => x.kind === "half_title");
+  if ((t >= 0 && next[t + 1] && next[t + 1].kind !== "copyright") || (h > 0)) { PP.undo.pop(); ppStatus("The copyright page stays on the back of the title page, and the half title stays first: drop it somewhere else.", true); return; }
+  list.splice(0, list.length, ...next); PP.sel = { side, i: at };
+  ppAfter("Moved."); ppFocus();
+}
+$("ppup").addEventListener("click", () => ppMove(-1));
+$("ppdown").addEventListener("click", () => ppMove(1));
+$("ppdel").addEventListener("click", ppRemove);
+$("ppundo").addEventListener("click", ppUndo);
+$("ppsave").addEventListener("click", async () => { await designerSave(); ppStatus($("dstatus").textContent || "Saved."); });
+document.addEventListener("keydown", e => {
+  if (!ED.raw || Steps.cur !== "pages" || !PP.open || /INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); ppUndo(); }
+});
 // ==== book text and pages: end
 
 // For a page served from inside the book folder (or for testing): read the folder over http.
@@ -9183,6 +9879,7 @@ window.BookBuilder = {
     parseManuscript, smartText, encodeGrayJpeg, subsetForEpub, layoutProse, proseSettings },
   designer: { state: ED, render: designerRender, json: designerJson, startFromSettings, addLayer, duplicateLayer, copyLayerTo, reread: rereadFiles, panel: drawPanel },
   text: { state: TE, open: textEditorOpen, render: teRender, panel: tePanel, apply: teApply, make: teMakeTemplate, saveAs: teSaveAs, undo: teUndo, load: teLoadFile, setPic: teSetPic, setProse: teSetProse, setProseFont: teSetProseFont, canvas: teProseCanvas },
+  prosePages: { state: PP, open: proseEditorOpen, render: ppRender, add: ppAdd, move: ppMove, dropAt: ppDropAt, remove: ppRemove, toggle: ppToggle, setField: ppSetField, words: ppWordsAct, undo: ppUndo, ensure: ppEnsure, matter: ppMatter },
   pages: { state: PG, open: pagesEditorOpen, draw: pgDraw, groups: pgGroups, units: pgUnits, move: pgMove, moveSection: pgMoveSection, moveBlock: pgMoveBlock, insertBlank: pgInsertBlank, del: pgDelete, undo: pgUndo, checks: pgChecks, after: pgAfterChange, toggleSection: pgToggleSection },
   comic: { layoutComicPage, comicFit, parseComicLayout, comicLayoutRects, comicAlt, editor: { state: CE, open: comicEditorOpen, render: ceRender, panel: cePanel, add: ceAdd, del: ceDelete, undo: ceUndo } },
   get outputs() { return lastOutputs; },

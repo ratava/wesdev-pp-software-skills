@@ -2,7 +2,7 @@
 name: artistly-books
 description: Turn a story, manuscript, comic script or recipes into a book made with Artistly (app.artistly.ai, by PaulPonna.com) for Amazon KDP (paperback, hardcover, Kindle eBook): picture books for ages 0-8, middle-grade and YA chapter books, comics and manga, cookbooks. Covers intake by book type and age band, manuscripts written chapter by chapter, layout from templates or a book the user likes, the character and prop bible, Consistent Characters, image prompts in the VideoExpress Scripting style sheets or a style matched from the user's artwork, generating and reviewing images in Artistly (or driving it in the browser), a client review copy, and a bundled browser book builder: picture pages, real-text chapter books with a reflowable EPUB, comics with builder-set balloons, translated editions. Use whenever the user wants to make a picture book, children's book, chapter book, novel, comic, manga or cookbook with Artistly, publish it on KDP or Kindle, or fix book images whose characters drift.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Brent Wesley
 ---
 
@@ -58,7 +58,9 @@ The pack is a living document. Expect many revision rounds while pages are gener
 
 **Language first.** Settle the user's language from their first message, or from earlier in the conversation, saved memory, custom instructions or the platform. Talk to them in it for the whole project. If nothing shows a language, use English.
 
-**What's new, before anything else.** The first time this skill is used in a conversation, whatever the user's first message is (a script, a new book, a question about the skill, a reported problem), ask this before anything else, straight after settling the language: before the book-language note, the Chat check, the Artistly and KDP questions, and intake. Ask it as a yes/no question (question widget where available; numbered options where there is none).
+**Version check.** The first time this skill is used in a conversation, before the what's-new question, check GitHub for a newer release of this skill as `references/updating.md` says: fetch `https://raw.githubusercontent.com/ratava/wesdev-pp-software-skills/main/chatgpt-artistly/skills/artistly-books/SKILL.md` and compare its `metadata.version` with this file's. If GitHub has a newer one, tell the user and give the update steps for their platform; if the check can't be done or finds nothing newer, say nothing about it. Development builds (a version ending in `-dev`) skip it.
+
+**What's new, before anything else.** The first time this skill is used in a conversation, whatever the user's first message is (a script, a new book, a question about the skill, a reported problem), ask this before anything else, straight after settling the language and the version check: before the book-language note, the Chat check, the Artistly and KDP questions, and intake. Ask it as a yes/no question (question widget where available; numbered options where there is none).
 
 - **Development builds skip this.** If this skill's `metadata.version` (in the frontmatter above) ends in `-dev`, skip the question altogether: don't ask it and don't save the memory note.
 - **Once per version where memory allows.** First check any persistent memory you can read (the assistant's saved memories, a project memory file) for the note "Artistly Books [version]: what's-new shown." If it's there, skip the question. If not, ask it; then, if memory is on, save that note and tell the user once: "I'll remember you've seen this, so I won't ask again for this version." Without memory, or when no note is found, ask: asking again is the safe fallback.

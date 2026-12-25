@@ -2,7 +2,7 @@
 name: videoexpress-prompt
 description: Use when the user wants a single VideoExpress image or clip prompt, a one-off shot, an image plus its clip, or help improving one existing prompt. For a multi-clip video, a script, a prompt pack, chaining across clips or operating VideoExpress in the browser, use videoexpress-scripting instead. A question-by-question wizard that writes one paste-ready VideoExpress (VE) 3.5+ prompt or a matched image-and-clip pair, walking through look and style (with links to the Creative mode style catalogue), what happens, dialogue, sound, camera, light and image, and negatives, with the same prompt rules, multishot format, styles, Consistent Character advice and lip-sync methods as the VideoExpress Scripting skill.
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   author: Brent Wesley
 ---
 
@@ -39,6 +39,8 @@ The references were written for multi-clip projects. For one shot, read them thi
 **Language first.** Before the first question, settle the user's language: the language of their first message, or, when it has no words of its own (only the skill's name or slash command), the language they have used earlier in this conversation, in saved memory or custom instructions, or set in the platform. Ask every question from here on in that language, translating the wording quoted below, and keep to it for the whole project (Work in the user's language). If nothing shows a language, use English.
 
 **Translated copy (users who don't work in English).** Once the language is settled and it isn't English, check any persistent memory you can read (Claude's memory, a project memory file) for a "VideoExpress translated prompts" note; if there is one, use it and don't ask. If not, ask once (yes/no, question widget where available), in the user's language: "VideoExpress prompts are always written in English, because VideoExpress doesn't reliably understand other languages. Would you like me to also show each prompt translated into [language], so you can check what it does? You would still paste only the English version." Don't assume from the user's language that they need it: many users read English well. If memory is on, save one line whatever the answer: "VideoExpress translated prompts: yes ([language])." or "VideoExpress translated prompts: no.", and tell the user once: "I'll remember this, so I won't ask next time." Update the note if they change their mind. Without memory, ask once per conversation. On yes, show every image and clip prompt both ways (`multishot-template.md`, Translated copy for reading). This question is asked in development builds too.
+
+**Version check.** The first time this skill is used in a conversation, before the what's-new question, check GitHub for a newer release of this skill as `references/updating.md` says: fetch `https://raw.githubusercontent.com/ratava/wesdev-pp-software-skills/main/chatgpt-prompt/skills/videoexpress-prompt/SKILL.md` and compare its `metadata.version` with this file's. If GitHub has a newer one, tell the user and give the update steps for their platform; if the check can't be done or finds nothing newer, say nothing about it. Development builds (a version ending in `-dev`) skip it.
 
 The first time this skill is used in a conversation, whatever the user's first message is, ask this before anything else, as a yes/no question, with numbered options where the platform has no question widget:
 

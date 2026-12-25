@@ -4,6 +4,21 @@ Release notes for the skills in this repo. Full notes for each release are on th
 
 Each skill also carries its latest notes in `references/changelog.md`, and offers a short summary of what's new the first time it's used in a conversation.
 
+## 4.0.1: update checks, chapter-book front and back matter (2026-12-26)
+
+VideoExpress Scripting 2.9.1, VideoExpress Prompt 1.5.1, Artistly Books 1.0.1, combined plugin 4.0.1.
+
+### All three skills
+
+- **Checks for updates.** At the start of each conversation each skill checks GitHub for a newer version. If there is one, it tells you and gives the update steps for your app: useful when automatic updates are off, the skill was installed from a zip, or Grok hasn't done its weekly check yet.
+- **One line to install or update.** Paste `set up https://install.wesdev.com.au/pp-skills/setup.md` into your assistant and it installs the skills from the marketplace for your app (or walks you through it), so updates keep arriving.
+
+### Artistly Books 1.0.1
+
+- **Title and author up front.** Intake asks the title and author with the book type, with Decide later as an option, and asks again before anything is signed off. A working title is fine.
+- **Front and back matter for chapter books.** The book builder sets dedication, epigraph, foreword, preface, introduction, acknowledgements, afterword, appendix, glossary, notes, About the Author and Also by pages in the print book and the eBook (`prose.front_matter.pages`, `prose.back_matter.pages`). Books without the lists build as before.
+- **Pages step for chapter books.** Front matter, the chapters and back matter in one list with page numbers: add, remove and reorder pages, type their words, choose where each starts, switch the half title and contents on or off, with a facing-pages preview.
+
 ## 4.0.0: Artistly Books 1.0.0 (2026-12-24)
 
 VideoExpress Scripting 2.9.0, VideoExpress Prompt 1.5.0, Artistly Books 1.0.0, combined plugin 4.0.0.

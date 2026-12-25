@@ -1,6 +1,15 @@
 # Artistly Books: what's new
 
-The current release notes are the 1.0 section below.
+The current release notes are the 1.0.1 and 1.0.0 sections below.
+
+## 1.0.1
+
+### New
+- **Checks for updates.** At the start of each conversation the skill checks GitHub for a newer version. If there is one, it tells you and gives the update steps for your app: useful when automatic updates are off, the skill was installed from a zip, or Grok hasn't done its weekly check yet.
+- **One line to install or update.** Paste `set up https://install.wesdev.com.au/pp-skills/setup.md` into your assistant and it installs the skills from the marketplace for your app (or walks you through it), so updates keep arriving.
+- **Title and author up front.** Intake asks the book's title and author with the book type, with **Decide later** as an option, and asks again before anything is signed off if they were put off. A working title is fine.
+- **Front and back matter for chapter books.** The book builder sets a dedication, epigraph, foreword, preface, introduction, acknowledgements, afterword, appendix, glossary, notes, About the Author and Also by pages, in the print book (each starting on a right-hand page or the next page, the headed ones in the contents) and in the eBook's navigation. Headings follow the book's language.
+- **Pages step for chapter books.** The front matter, the chapters (from the manuscript) and the back matter in one list with their page numbers: add, remove and reorder pages, type their words, choose where each starts, switch the half title and contents on or off, and see the facing pages as they'll print.
 
 ## 1.0.0
 

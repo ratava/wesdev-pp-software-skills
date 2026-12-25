@@ -32,6 +32,8 @@ Read the whole script before asking anything. Then work through this checklist i
 
    Other genres for teenagers (romance, adventure) take the nearest row: a novel is a chapter book. Every type in the table was made as a whole test book in December 2026.
 
+   **Title and author**, asked together with the book type when the script or the user hasn't given them: the title, and the author's name (or pen name), exactly as they'll be printed. A working title is fine and can change later. Offer **Decide later** as one of the options: then call the book by its type and idea until they're given ("the dragon picture book"), let the layout sample use a placeholder title, offer the demo cover (item 11) once the title is set, and ask again before the bible sign-off (Step 5). Once there's a title, name the conversation after it (SKILL.md).
+
 2. **Languages**: the book's own language, and whether it will also have translated editions (each its own KDP book with the same pictures; `kdp.md`, Translated editions). Translations change the plan: text areas sized for the longest language, a font with every letter each language needs, and, with a title lettered into the cover art, one cover per language. Check each language against KDP's list when KDP is picked (`kdp.md`, Languages): some are eBook only (Hindi and the other Indian languages, Arabic) or print only. Right-to-left languages are only partly built (`kdp.md`, Translated editions); say so before promising one. Manga reads right to left in any language (`comics.md`).
 
 3. **Manuscript**: where the words come from. Ask when the user has no finished text; skip when they pasted one.
@@ -75,7 +77,7 @@ Read the whole script before asking anything. Then work through this checklist i
 
 14. **Locations and major props**: each recurring place, with its landmarks and where they sit relative to each other; each major prop (a vehicle, a building, a machine, a story object), with how its parts fit together and its size against a character (`bible.md`, Prop blocks). Ask the user about any part they care about (which way a door opens, where a seat sits) rather than leaving it to the model.
 
-15. **Author name, title, blurb, ISBN**: author name (or pen name) and title exactly as printed; blurb now or later; ISBN their own or KDP's free one (needed only at upload).
+15. **Blurb and ISBN** (the title and author are asked with the book type, item 1): blurb now or later; ISBN their own or KDP's free one (needed only at upload).
 
 16. **Images per generation**: how many candidates each Artistly generation makes, from 1 to 4. Suggest **1** (the default): a picture is re-rolled only when it fails its review, with the failed picture's Re-generate, which doesn't count against the daily limit (`artistly.md`, Daily generation limits), and after **5 tries** at one picture stop and ask the user what to do (change the prompt, change one setting, or keep the best try). More candidates give more to choose from but use the daily allowance faster. Tell the user once that Artistly has a fair use policy of 400 image generations a day, with the link: https://artistly.ai/blog/faq/#output-limits. The number applies to every generation in the book (style test, reference sheets, pages, covers); record it in the pack's Overview.
 
@@ -100,6 +102,8 @@ Before the bible is final: one test image of the main character in a typical sce
 Pages are signed off in batches, often by a client as well as the user. After each batch, build the review copy (the user runs the book builder with only Review copy ticked, following `kdp.md`, Building the files) and hand it over: each sheet shows the page's picture, heading and text (a chapter book's pictures beside the passage they sit in), and its status from `book.json` (`approved` shows as APPROVED / LOCKED, `current` as CURRENT REVIEW POINT, `awaiting` as AWAITING FINAL REVIEW, `changes` as CHANGES REQUESTED; a `note` adds a line). Update the statuses from the feedback, regenerate only what's asked, and never change a locked page without the user saying so.
 
 ## Step 5: Sign-off
+
+**Title and author first, if they were put off** (item 1): ask for them again now, before anything is signed off. The bible's sign-off is followed by the covers and the book pack, and the cover lettering, the title and copyright pages and the files' names all need them. A working title is still fine.
 
 Show, in full, for sign-off one at a time:
 1. **The brief**: title, author, book type and reader age, languages, formats, trim, page count, layout, fonts, style, cover lettering.
